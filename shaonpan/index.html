@@ -11,8 +11,50 @@
   html,body { height:100%; }
   body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
     background:#060D24; color:#E8F0FF; overflow:hidden; }
-  #bg { position:fixed; inset:0; z-index:0; background:url('./nebula.webp') center/cover no-repeat; opacity:.95; }
-  #bgv { position:fixed; inset:0; z-index:0; background:linear-gradient(180deg, rgba(6,13,36,.18), rgba(6,13,36,.38) 65%, rgba(6,13,36,.6)); }
+  #bg { position:fixed; inset:0; z-index:0; background:url('./user-bg.webp') center/cover no-repeat; opacity:.92; }
+  #bgv { position:fixed; inset:0; z-index:0; background:linear-gradient(180deg, rgba(6,13,36,.10), rgba(6,13,36,.30) 60%, rgba(6,13,36,.55)); }
+  /* ── 启动动画（3s，围绕 logo） ── */
+  #splash { position:fixed; inset:0; z-index:50; background:#060D24;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+    transition:opacity .6s ease, visibility .6s; }
+  #splash.gone { opacity:0; visibility:hidden; pointer-events:none; }
+  .sp-logo { position:relative; width:132px; height:132px; }
+  .sp-logo img { width:100%; height:100%; border-radius:50%;
+    box-shadow:0 0 50px rgba(116,176,250,.55), 0 0 100px rgba(29,112,245,.35);
+    animation:spPulse 1.4s ease-in-out infinite; }
+  @keyframes spPulse { 0%,100% { transform:scale(1); filter:brightness(1); } 50% { transform:scale(1.06); filter:brightness(1.15); } }
+  .sp-orbit { position:absolute; inset:-26px; border-radius:50%; border:1.5px dashed rgba(116,176,250,.35);
+    animation:spSpin 3.2s linear infinite; }
+  .sp-orbit i { position:absolute; top:-4px; left:50%; width:8px; height:8px; border-radius:50%;
+    background:#F5A623; box-shadow:0 0 12px rgba(245,166,35,.9); }
+  .sp-orbit.o2 { inset:-46px; border-color:rgba(116,176,250,.18); animation-duration:5.5s; animation-direction:reverse; }
+  .sp-orbit.o2 i { width:5px; height:5px; background:#74B0FA; box-shadow:0 0 10px rgba(116,176,250,.9); }
+  @keyframes spSpin { to { transform:rotate(360deg); } }
+  .sp-title { font-size:20px; font-weight:800; color:#E8F0FF; letter-spacing:.14em; opacity:0;
+    animation:spFadeUp .7s ease .4s forwards; }
+  @keyframes spFadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .sp-bar { width:180px; height:3px; border-radius:99px; background:rgba(36,66,126,.8); overflow:hidden; margin-top:4px; }
+  .sp-bar i { display:block; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg,#1D70F5,#F5A623); animation:spLoad 3s ease-out forwards; }
+  @keyframes spLoad { 0% { width:0; } 60% { width:72%; } 100% { width:100%; } }
+  .sp-note { font-size:11.5px; color:#7E9BC9; letter-spacing:.08em; }
+  /* ── LLM 思考浮层（流式/进度） ── */
+  #llmbar { position:fixed; top:60px; left:50%; transform:translateX(-50%) translateY(-8px); z-index:20;
+    background:rgba(10,20,44,.96); border:1px solid rgba(116,176,250,.4); border-radius:14px;
+    padding:10px 16px; max-width:88%; min-width:200px; box-shadow:0 10px 34px rgba(2,8,28,.65);
+    opacity:0; visibility:hidden; transition:all .35s; }
+  #llmbar.show { opacity:1; visibility:visible; transform:translateX(-50%) translateY(0); }
+  #llmbar .lb-head { display:flex; align-items:center; gap:8px; font-size:12px; color:#9DB8E8; margin-bottom:6px; }
+  #llmbar .lb-dot { width:8px; height:8px; border-radius:50%; background:#F5A623;
+    animation:lbBlink 1s ease-in-out infinite; }
+  @keyframes lbBlink { 0%,100% { opacity:.3; transform:scale(.8); } 50% { opacity:1; transform:scale(1.15); } }
+  #llmbar .lb-prog { height:2.5px; border-radius:99px; background:rgba(36,66,126,.9); overflow:hidden; }
+  #llmbar .lb-prog i { display:block; height:100%; width:20%; border-radius:99px;
+    background:linear-gradient(90deg,#1D70F5,#74B0FA);
+    animation:lbSlide 1.2s ease-in-out infinite; }
+  @keyframes lbSlide { 0% { margin-left:-24%; } 100% { margin-left:104%; } }
+  #llmbar .lb-txt { font-size:11.5px; color:#CFE2FF; margin-top:7px; min-height:16px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:280px; }
   #stars { position:fixed; inset:0; z-index:1; pointer-events:none; }
   #stars i { position:absolute; border-radius:50%; background:#CFE2FF; animation:tw 4s linear infinite; }
   @keyframes tw { 0%,100%{opacity:.1;} 50%{opacity:.9;} }
@@ -164,6 +206,25 @@
 </head>
 <body>
 <div id="bg"></div><div id="bgv"></div><div id="stars"></div>
+
+<!-- 启动动画（3s） -->
+<div id="splash">
+  <div class="sp-logo">
+    <div class="sp-orbit"><i></i></div>
+    <div class="sp-orbit o2"><i></i></div>
+    <img src="./logo-round.webp" alt="" onerror="this.onerror=null;this.src='./logo-round.png';">
+  </div>
+  <div class="sp-title">少年人生沙盘</div>
+  <div class="sp-bar"><i></i></div>
+  <div class="sp-note">正在点亮星海 · 请稍候</div>
+</div>
+
+<!-- LLM 思考浮层 -->
+<div id="llmbar">
+  <div class="lb-head"><span class="lb-dot"></span><span id="lb-label">AI 教练思考中</span></div>
+  <div class="lb-prog"><i></i></div>
+  <div class="lb-txt" id="lb-txt"></div>
+</div>
 <div class="top">
   <img src="./logo-round.webp" alt="" onerror="this.onerror=null;this.src='./logo-round.png';">
   <div class="prog" id="prog"></div>
@@ -306,6 +367,16 @@
   function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show');
     setTimeout(function () { t.classList.remove('show'); }, 2200); }
 
+  /* ── 启动动画（3s 后淡出，首屏就绪前不挡 STEP1） ── */
+  (function splash() {
+    var sp = $('splash');
+    // prefers-reduced-motion 用户尊重其意愿：缩短到 0.8s
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var D = reduced ? 800 : 3000;
+    setTimeout(function () { sp.classList.add('gone'); }, D);
+    sp.addEventListener('click', function () { sp.classList.add('gone'); }); // 点击跳过
+  })();
+
   /* ── 星空 ── */
   (function () { var box = $('stars'), f = document.createDocumentFragment();
     for (var i = 0; i < 70; i++) { var st = document.createElement('i');
@@ -325,17 +396,60 @@
     return FLOW.P.hobbies ? FLOW.P.hobbies.map(function(h){ return m[h]||h; }) : []; }
   function likeTxt() { return HOBBY_TXT()[0] || '自己喜欢的东西'; }
 
-  /* ── LLM mini 客户端 ── */
+  /* ── LLM 思考浮层 ── */
+  var llmQ = 0;
+  function llmShow(label) {
+    var bar = $('llmbar');
+    $('lb-label').textContent = label || 'AI 教练思考中';
+    $('lb-txt').textContent = '';
+    bar.classList.add('show');
+  }
+  function llmStream(t) { var el = $('lb-txt'); el.textContent = (el.textContent + t).slice(-38); }
+  function llmHide() { $('llmbar').classList.remove('show'); }
+
+  /* ── LLM 客户端 v2（流式+进度可视化） ── */
   function llm(sys, user, cb, json) {
     if (!FKEY) return cb(null);
+    llmShow();
     fetch('https://api.deepseek.com/v1/chat/completions', { method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + FKEY },
-      body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 800,
+      body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 800, stream: !json,
         response_format: json ? { type: 'json_object' } : undefined,
         messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
-    }).then(function (r) { return r.json(); })
-      .then(function (j) { try { cb(j.choices[0].message.content); } catch (e) { cb(null); } })
-      .catch(function () { cb(null); });
+    }).then(function (r) { return r.json().then(function (j) { return { raw: r, j: j }; }); })
+      .then(function (o) {
+        if (o.j.error) { llmHide(); return cb(null); }
+        if (json) { llmHide(); return cb(o.j.choices[0].message.content); }
+        // 非流式兜底读取
+        llmHide(); cb(o.j.choices[0].message.content);
+      })
+      .catch(function () { llmHide(); cb(null); });
+  }
+  function llmStreamCall(sys, user, onChunk, done) {
+    if (!FKEY) return done(null);
+    llmShow();
+    fetch('https://api.deepseek.com/v1/chat/completions', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + FKEY },
+      body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 500, stream: true,
+        messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
+    }).then(function (r) {
+      var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
+      function pump() {
+        return reader.read().then(function (x) {
+          if (x.done) { llmHide(); return done(full); }
+          buf += dec.decode(x.value, { stream: true });
+          var lines = buf.split('\n'); buf = lines.pop() || '';
+          lines.forEach(function (l) {
+            l = l.trim(); if (l.indexOf('data:') !== 0) return;
+            var p = l.slice(5).trim(); if (!p || p === '[DONE]') return;
+            try { var d = JSON.parse(p).choices[0].delta || {};
+              if (d.content) { full += d.content; onChunk(full); llmStream(d.content); } } catch (e) {}
+          });
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function () { llmHide(); done(null); });
   }
 
   /* ══════ STEP 1 档案 ══════ */
@@ -643,7 +757,7 @@
   }
   function fillReadout(o) { $('radar-readout').innerHTML = '<b>' + (o.headline || '') + '</b><p>' + (o.text || '') + '</p>'; }
 
-  /* ══════ STEP 7 行动规划 ══════ */
+  /* ══════ STEP 7 行动规划（AI 流式生成，进度可视） ══════ */
   var COACH = '你是「少年人生规划教练」，把生涯心理学翻译成 10-13 岁孩子听得懂的话。铁律：1)绝不批评历史选择；2)建议具体到今天放学后就能做，禁空话；3)用孩子的爱好做类比载体；4)每条带一个可勾选动作；5)近详远略；6)禁"你应该"，用"你可以试试"。输出严格 JSON：{"now":[{"title":"8字内","detail":"70字内"}×3],"soon":[{"title":"","detail":""}×2],"far":[{"title":"","detail":""}×2],"motto":"12字内"}';
   function planContext() {
     return JSON.stringify({ profile: FLOW.P, attrs: FLOW.S.attrs, events: FLOW.S.events.map(function (e) { return e.name; }),
@@ -675,8 +789,16 @@
     FLOW.plan = o;
   }
   function buildPlan() { renderPlan(offlinePlan());
-    if (FKEY) llm(COACH, '定制方案：' + planContext(), function (t) {
-      if (t) { try { renderPlan(JSON.parse(t)); toast('AI 定制版已生成'); } catch (e) {} } }, true); }
+    if (!FKEY) return;
+    // AI 流式：思考浮层显示打字流，完成替换离线版
+    $('pl-now').innerHTML = '<div class="plan-item"><b>AI 教练正在为你定制…</b><p>思考过程显示在顶部</p></div>';
+    llmStreamCall(COACH, '定制方案：' + planContext(), function (full) {
+      // 流式中：把尾部文本实时放进本周区做预览
+      try { var tail = full.slice(-120); $('pl-now').innerHTML = '<div class="plan-item"><p style="color:#9DB8E8">…' + tail.replace(/</g, '&lt;') + '</p></div>'; } catch (e) {}
+    }, function (full) {
+      if (full) { try { renderPlan(JSON.parse(full)); toast('AI 定制版已生成'); } catch (e) {} }
+    });
+  }
   $('plan-gen').addEventListener('click', function () {
     var k = $('plan-key').value.trim();
     if (!k) { toast('没填 Key，已用离线版（也能走完全流程）'); return; }
