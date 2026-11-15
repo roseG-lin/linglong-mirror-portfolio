@@ -11,13 +11,40 @@
   html,body { height:100%; }
   body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
     background:#060D24; color:#E8F0FF; overflow:hidden; }
-  #bg { position:fixed; inset:0; z-index:0; background:url('./user-bg.webp') center/cover no-repeat; opacity:.92; }
-  #bgv { position:fixed; inset:0; z-index:0; background:linear-gradient(180deg, rgba(6,13,36,.10), rgba(6,13,36,.30) 60%, rgba(6,13,36,.55)); }
-  /* ── 启动动画（3s，围绕 logo） ── */
+  #bg { position:fixed; inset:0; z-index:0; background:url('./user-bg.webp?v=2') center/cover no-repeat; opacity:.95; }
+  #bgv { position:fixed; inset:0; z-index:0; background:linear-gradient(180deg, rgba(6,13,36,.08), rgba(6,13,36,.25) 60%, rgba(6,13,36,.5)); }
+  /* ── 启动动画（CSS-only 3.5s 自动消失，不依赖 JS） ── */
   #splash { position:fixed; inset:0; z-index:50; background:#060D24;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
-    transition:opacity .6s ease, visibility .6s; }
+    animation: splashAutoHide 3.5s ease forwards; }
+  @keyframes splashAutoHide {
+    0%, 72% { opacity:1; visibility:visible; }
+    100% { opacity:0; visibility:hidden; pointer-events:none; }
+  }
   #splash.gone { opacity:0; visibility:hidden; pointer-events:none; }
+  /* 启动屏星布满（CSS 多层 box-shadow 星点） */
+  #splash::before { content:''; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 15% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 85% 15%, #CFE2FF, transparent),
+      radial-gradient(1.5px 1.5px at 35% 65%, #fff, transparent),
+      radial-gradient(1px 1px at 65% 80%, #BFD9FF, transparent),
+      radial-gradient(1px 1px at 10% 50%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 75% 40%, #CFE2FF, transparent),
+      radial-gradient(1px 1px at 50% 10%, #fff, transparent),
+      radial-gradient(1px 1px at 25% 85%, #BFD9FF, transparent),
+      radial-gradient(1px 1px at 90% 60%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 45% 35%, #CFE2FF, transparent),
+      radial-gradient(1px 1px at 5% 75%, #fff, transparent),
+      radial-gradient(1px 1px at 95% 90%, #BFD9FF, transparent),
+      radial-gradient(1px 1px at 40% 55%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 25%, #CFE2FF, transparent),
+      radial-gradient(1.5px 1.5px at 80% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 20% 40%, #BFD9FF, transparent),
+      radial-gradient(1px 1px at 55% 95%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 5%, #CFE2FF, transparent);
+    opacity:.7; animation: spTwinkle 2.5s ease-in-out infinite alternate; }
+  @keyframes spTwinkle { from { opacity:.4; } to { opacity:.85; } }
   .sp-logo { position:relative; width:132px; height:132px; }
   .sp-logo img { width:100%; height:100%; border-radius:50%;
     box-shadow:0 0 50px rgba(116,176,250,.55), 0 0 100px rgba(29,112,245,.35);
@@ -90,10 +117,24 @@
   .brand-mini { position:fixed; bottom:14px; left:0; right:0; text-align:center;
     font-size:10px; color:#465A8A; z-index:6; pointer-events:none; }
 
-  /* 步骤卡（毛玻璃透底图） */
-  .card { background:rgba(13,25,54,.74); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  /* 步骤卡（毛玻璃透底图，紧凑化） */
+  .card { background:rgba(13,25,54,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
     border:1px solid rgba(116,176,250,.28);
-    border-radius:18px; padding:22px 16px; box-shadow:0 14px 40px rgba(2,8,28,.5); margin-top:8px; }
+    border-radius:18px; padding:18px 14px; box-shadow:0 14px 40px rgba(2,8,28,.5); margin-top:8px; }
+  /* 内嵌底部大按钮（显眼，贴合内容尾部） */
+  .inline-go { display:block; width:100%; min-height:56px; margin-top:16px; border:0; border-radius:16px;
+    font-size:17px; font-weight:800; cursor:pointer; color:#fff;
+    background:linear-gradient(135deg,#2B82F7,#1D5EDB);
+    box-shadow:0 8px 28px rgba(29,112,245,.5), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:transform .12s cubic-bezier(.3,1.4,.5,1), filter .2s;
+    position:relative; overflow:hidden; }
+  .inline-go:not(:disabled)::after { content:''; position:absolute; inset:0;
+    background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,.25) 50%, transparent 60%);
+    transform:translateX(-100%); animation:btnShimmer 2.8s ease-in-out infinite; }
+  .inline-go:active { transform:scale(.95); filter:brightness(1.2); }
+  .inline-go:disabled { opacity:.45; box-shadow:none; }
+  .inline-go .arrow { display:inline-block; margin-left:6px; transition:transform .2s; }
+  .inline-go:not(:disabled):active .arrow { transform:translateX(4px); }
   h1 { font-size:21px; margin-bottom:4px; }
   h1 em { font-style:normal; color:var(--gold); }
   .sub { font-size:12.5px; color:#9DB8E8; line-height:1.7; margin-bottom:18px; }
@@ -110,7 +151,9 @@
   input[type=text], input[type=number], textarea {
     width:100%; min-height:48px; padding:12px 14px; border-radius:12px; border:1px solid #2A4A8F;
     background:rgba(8,16,38,.9); color:#E8F0FF; font-size:16px; font-family:inherit; }
-  textarea { min-height:96px; line-height:1.6; resize:vertical; }
+  textarea { min-height:80px; line-height:1.6; resize:vertical; }
+  input[type=password]#f-key, input[type=password]#plan-key {
+    background:#fff !important; color:#000 !important; border:2px solid #1D70F5; font-size:15px; }
 
   /* 底部按钮条 */
   .navbtn { position:fixed; left:0; right:0; bottom:0; z-index:6; padding:10px 16px 14px;
@@ -273,11 +316,12 @@
     <div class="avatar-wrap"><img id="avatar-preview" src="./char-boy-primary-cut.webp" alt="训练家形象">
       <div class="av-note">你的训练家形象 · 选上面性别自动换装</div></div>
     <div class="fld"><label>今年几岁</label><input type="number" id="f-age" min="8" max="15" value="10" inputmode="numeric" placeholder="8-15"></div>
-    <div class="fld"><label>住在哪类地方</label><div class="chips" id="f-city"><div class="chip" data-v="big">大城市</div><div class="chip" data-v="mid">小城市</div><div class="chip" data-v="town">县城乡镇</div></div></div>
-    <div class="fld"><label>现在学业跟得上吗</label><div class="chips" id="f-acad"><div class="chip" data-v="ok">跟得上</div><div class="chip" data-v="mid">有点吃力</div><div class="chip" data-v="low">被落下</div></div></div>
-    <div class="fld"><label>最爱做的事<i>选 1-3 个</i></label><div class="chips" id="f-hobby"><div class="chip" data-v="game">游戏</div><div class="chip" data-v="anime">动漫</div><div class="chip" data-v="draw">画画</div><div class="chip" data-v="sport">运动</div><div class="chip" data-v="lego">积木搭建</div><div class="chip" data-v="animal">小动物</div><div class="chip" data-v="read">看书</div><div class="chip" data-v="music">音乐</div><div class="chip" data-v="code">编程/AI</div></div></div>
+    <div class="fld"><label>住在哪类地方</label><div class="chips" id="f-city"><div class="chip" data-v="big">大城市</div><div class="chip" data-v="mid">小城市</div><div class="chip" data-v="town">县城乡镇</div><div class="chip gold" data-v="other">其他</div></div></div>
+    <div class="fld"><label>现在学业跟得上吗</label><div class="chips" id="f-acad"><div class="chip" data-v="ok">跟得上</div><div class="chip" data-v="mid">有点吃力</div><div class="chip" data-v="low">被落下</div><div class="chip gold" data-v="other">其他</div></div></div>
+    <div class="fld"><label>最爱做的事<i>选 1-3 个</i></label><div class="chips" id="f-hobby"><div class="chip" data-v="game">游戏</div><div class="chip" data-v="anime">动漫</div><div class="chip" data-v="draw">画画</div><div class="chip" data-v="sport">运动</div><div class="chip" data-v="lego">积木搭建</div><div class="chip" data-v="animal">小动物</div><div class="chip" data-v="read">看书</div><div class="chip" data-v="music">音乐</div><div class="chip" data-v="code">编程/AI</div><div class="chip gold" data-v="other">其他</div></div></div>
     <div class="fld"><label>用一句话说说现在的自己<i>选填，但填了后面更准</i></label><textarea id="f-self" maxlength="80" placeholder="一句话介绍你自己……"></textarea>
       <div class="example-box"><b>示例：</b>成绩中等，爱打游戏，妈妈老催我写作业；其实我打游戏挺厉害的，还会自己研究攻略，做过一个很酷的基地</div></div>
+    <button class="inline-go" id="inline-next-1">进入试炼场 <span class="arrow">→</span></button>
   </section>
 
   <!-- STEP 2 时间线推演 -->
@@ -400,15 +444,8 @@
   function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show');
     setTimeout(function () { t.classList.remove('show'); }, 2200); }
 
-  /* ── 启动动画（3s 后淡出，首屏就绪前不挡 STEP1） ── */
-  (function splash() {
-    var sp = $('splash');
-    // prefers-reduced-motion 用户尊重其意愿：缩短到 0.8s
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var D = reduced ? 800 : 3000;
-    setTimeout(function () { sp.classList.add('gone'); }, D);
-    sp.addEventListener('click', function () { sp.classList.add('gone'); }); // 点击跳过
-  })();
+  /* ── 启动动画消失（CSS animation 是主保险，JS 是副保险） ── */
+  setTimeout(function () { var sp = $('splash'); if (sp) sp.classList.add('gone'); }, 3100);
 
   /* ── 星空 ── */
   (function () { var box = $('stars'), f = document.createDocumentFragment();
@@ -425,7 +462,7 @@
   var CITYX = { big: 1.2, mid: 1.0, town: 0.85 };
   var ATTR_NAMES = [['logic','逻辑'],['create','创造'],['emotion','共情'],['social','协作'],['learn','学习'],['grit','毅力']];
 
-  function HOBBY_TXT() { var m = { game:'游戏', anime:'动漫', draw:'画画', sport:'球类运动', lego:'积木', animal:'小动物', read:'书', music:'音乐', code:'编程' };
+  function HOBBY_TXT() { var m = { game:'游戏', anime:'动漫', draw:'画画', sport:'球类运动', lego:'积木', animal:'小动物', read:'书', music:'音乐', code:'编程', other:'自己独特的爱好' };
     return FLOW.P.hobbies ? FLOW.P.hobbies.map(function(h){ return m[h]||h; }) : []; }
   function likeTxt() { return HOBBY_TXT()[0] || '自己喜欢的东西'; }
 
@@ -510,6 +547,10 @@
   });
 
   // STEP1 实时校验：按钮文案=还差什么（用户不用猜「为什么没反应」）
+  // 内嵌按钮 = 底部按钮同逻辑
+  var inlineBtn1 = $('inline-next-1');
+  if (inlineBtn1) inlineBtn1.addEventListener('click', function () { $('btn-next').click(); });
+
   function updateS1Btn() {
     if (FLOW.step !== 1) return;
     var missing = [];
@@ -517,9 +558,10 @@
     var ageV = parseInt($('f-age').value, 10);
     if (!ageV || ageV < 8 || ageV > 15) missing.push('年龄');
     if ($('f-hobby').querySelectorAll('.on').length === 0) missing.push('爱好');
-    var b = $('btn-next');
-    if (missing.length) { b.disabled = true; b.textContent = '还差：' + missing.join('、'); }
-    else { b.disabled = false; b.textContent = '进入试炼场 →'; }
+    var b = $('btn-next'), ib = $('inline-next-1');
+    var txt = missing.length ? '还差：' + missing.join('、') : '进入试炼场 →';
+    b.disabled = !!missing.length; b.textContent = txt;
+    if (ib) { ib.disabled = !!missing.length; ib.innerHTML = missing.length ? txt : '进入试炼场 <span class="arrow">→</span>'; }
   }
   ['f-gender', 'f-city', 'f-acad', 'f-hobby'].forEach(function (id) { $(id).addEventListener('click', updateS1Btn); });
   $('f-age').addEventListener('input', updateS1Btn);
@@ -532,7 +574,9 @@
     P.age = Math.min(15, Math.max(8, parseInt($('f-age').value, 10) || 0));
     var c = $('f-city').querySelector('.on'); P.city = c ? c.dataset.v : 'mid';
     var ac = $('f-acad').querySelector('.on'); P.acad = ac ? ac.dataset.v : 'mid';
-    P.hobbies = Array.prototype.map.call($('f-hobby').querySelectorAll('.on'), function (x) { return x.dataset.v; });
+    P.hobbies = Array.prototype.map.call($('f-hobby').querySelectorAll('.on'), function (x) { return x.dataset.v; }).filter(function (v) { return v !== 'other'; });
+    // 如果选了「其他」但没实际爱好，也算没填
+    if (P.hobbies.length === 0 && $('f-hobby').querySelector('.gold.on')) { P.hobbies = ['other']; }
     P.self = $('f-self').value.trim();
     if (P.hobbies.length === 0) return null;
     return P;
@@ -729,7 +773,8 @@
     animal: [{ n: '养一只猫（含年度开销）', p: 8000, m: 88 }],
     read: [{ n: '一整面墙的书+ Kindle', p: 6000, m: 90 }],
     music: [{ n: '心仪的乐器+一年课程', p: 8000, m: 90 }],
-    code: [{ n: '编程笔记本+一年云服务', p: 9000, m: 92 }]
+    code: [{ n: '编程笔记本+一年云服务', p: 9000, m: 92 }],
+    other: [{ n: '专属于你的梦想装备', p: 5000, m: 85 }]
   };
   function dreamDefaults() {
     var list = [{ n: '一套自己的小房子（首付）', p: 600000, m: 99, on: false },
