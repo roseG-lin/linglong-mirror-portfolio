@@ -2417,7 +2417,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-start-sandbox').addEventListener('click', () => {
     syncProfileLabels();
-    navigateToPage(2);
+    location.href = './theater.html';
   });
   document.getElementById('btn-home-to-api').addEventListener('click', () => {
     syncProfileLabels();
@@ -2674,7 +2674,7 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script>
-/* ==== P1 星空层 v2：圆形发光点精灵 + 星云雾尘层 + 视差跟手 + 触点吸附连线 ==== */
+/* ==== P1 星空层 v3：纯观赏星系（去跟手/去吸附）——星云底图为主体，星系为点缀 ==== */
 (function () {
   'use strict';
   window.__p1_stage = 'start';
@@ -2700,7 +2700,7 @@ window.addEventListener('DOMContentLoaded', () => {
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 200);
 
-  /* ── 质感核心：程序化圆形发光贴图（方形点→圆形光点） ── */
+  /* 圆形发光贴图（方形点→圆形光点） */
   function dotTexture(size, stops) {
     var c = document.createElement('canvas'); c.width = c.height = size;
     var x = c.getContext('2d');
@@ -2710,10 +2710,9 @@ window.addEventListener('DOMContentLoaded', () => {
     return new THREE.CanvasTexture(c);
   }
   var TEX_DOT = dotTexture(128, [[0, 'rgba(255,255,255,1)'], [0.22, 'rgba(255,244,214,.92)'], [0.5, 'rgba(150,190,255,.35)'], [1, 'rgba(80,110,200,0)']]);
-  var TEX_FOG = dotTexture(256, [[0, 'rgba(110,140,230,.32)'], [0.5, 'rgba(80,100,200,.10)'], [1, 'rgba(40,50,120,0)']]);
+  var TEX_FOG = dotTexture(256, [[0, 'rgba(110,140,230,.30)'], [0.5, 'rgba(80,100,200,.08)'], [1, 'rgba(40,50,120,0)']]);
 
-  var camTarget = { x: 0, y: 1.35, z: 4.3, spin: 1 };
-  var parX = 0, parY = 0; // 视差跟手目标（NDC ±0.4）
+  var camTarget = { y: 1.35, z: 4.3, spin: 1 };
 
   function makeRing(count, rMin, rMax, spin, size, colIn, colOut, yJit, tex, opacity) {
     var geo = new THREE.BufferGeometry();
@@ -2739,38 +2738,12 @@ window.addEventListener('DOMContentLoaded', () => {
     return new THREE.Points(geo, mat);
   }
 
-  var inner = makeRing(9000, 0.18, 1.7, 1.2, 0.036, 0xfff3c9, 0x5ea0ff, 0.5, TEX_DOT, 1);
-  var outer = makeRing(15000, 1.1, 4.8, 0.85, 0.026, 0xbfd9ff, 0x2a4a9f, 0.85, TEX_DOT, 0.95);
-  var fog = makeRing(900, 0.2, 4.5, 0.9, 0.55, 0x8ea6ff, 0x1c2f6e, 1.6, TEX_FOG, 0.5); // 星云雾尘层
+  var inner = makeRing(9000, 0.18, 1.7, 1.2, 0.040, 0xfff3c9, 0x5ea0ff, 0.5, TEX_DOT, 1);
+  var outer = makeRing(15000, 1.1, 4.8, 0.85, 0.028, 0xbfd9ff, 0x2a4a9f, 0.85, TEX_DOT, 0.9);
+  var fog = makeRing(900, 0.2, 4.5, 0.9, 0.55, 0x8ea6ff, 0x1c2f6e, 1.6, TEX_FOG, 0.45);
   scene.add(inner); scene.add(outer); scene.add(fog);
 
-  /* ── 触点吸附 + 星尘连线 ── */
-  var MAXL = 42;
-  var lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(MAXL * 6), 3));
-  var lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: 0xcfe0ff, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
-  lines.frustumCulled = false; scene.add(lines);
-
-  var ray = new THREE.Raycaster();
-  var plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  var ndc = new THREE.Vector2(9, 9), target = new THREE.Vector3(9, 0, 9), hasTouch = false;
-  function toPlane(x, y) {
-    ndc.x = (x / window.innerWidth) * 2 - 1;
-    ndc.y = -(y / window.innerHeight) * 2 + 1;
-    // 视差跟手：星系随指尖整体轻移（跟手感的主体）
-    parX = ndc.x * 0.42; parY = -ndc.y * 0.26;
-    ray.setFromCamera(ndc, camera);
-    return ray.ray.intersectPlane(plane, target);
-  }
-  window.addEventListener('pointermove', function (e) { hasTouch = !!toPlane(e.clientX, e.clientY); }, { passive: true });
-  window.addEventListener('pointerdown', function (e) { hasTouch = !!toPlane(e.clientX, e.clientY); }, { passive: true });
-  window.addEventListener('touchmove', function (e) {
-    if (e.touches[0]) hasTouch = !!toPlane(e.touches[0].clientX, e.touches[0].clientY);
-  }, { passive: true });
-  window.addEventListener('touchend', function () { hasTouch = false; }, { passive: true });
-  window.addEventListener('pointerup', function () { hasTouch = false; }, { passive: true });
-
-  /* ── 页面色板：tint 层 + 相机/转速 ── */
+  /* 页面色板：tint 层 + 相机/转速（轮询 currentPage，覆盖全部导航入口） */
   var tint = document.createElement('div');
   tint.id = 'p0-tint'; tint.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(tint, canvas.nextSibling);
@@ -2781,16 +2754,16 @@ window.addEventListener('DOMContentLoaded', () => {
   var lastPage = -1;
   function onPage(p) {
     tint.style.background = TINTS[p] || TINTS[1];
-    if (p === 3) camTarget = { x: 0, y: 1.9, z: 5.4, spin: 0.55 };
-    else if (p === 5) camTarget = { x: 0, y: 0.9, z: 3.6, spin: 1.25 };
-    else camTarget = { x: 0, y: 1.35, z: 4.3, spin: 1 };
+    if (p === 3) camTarget = { y: 1.9, z: 5.4, spin: 0.55 };
+    else if (p === 5) camTarget = { y: 0.9, z: 3.6, spin: 1.25 };
+    else camTarget = { y: 1.35, z: 4.3, spin: 1 };
   }
   setInterval(function () {
     var p = (typeof sessionState !== 'undefined') && sessionState.currentPage;
     if (p && p !== lastPage) { lastPage = p; onPage(p); }
   }, 120);
 
-  /* ── 尺寸 & 上下文丢失兜底 ── */
+  /* 尺寸 & 上下文丢失兜底 */
   window.addEventListener('resize', function () {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -2803,56 +2776,17 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   var stopped = false, clock = new THREE.Clock();
-  var origInner = inner.geometry.attributes.position.array.slice();
-  var lp = lineGeo.attributes.position.array;
-
   function tick() {
     requestAnimationFrame(tick);
     if (!window.__p1_firstFrame) window.__p1_firstFrame = Date.now();
     if (stopped) return;
     var dt = Math.min(clock.getDelta(), 0.05);
-    inner.rotation.y += dt * 0.16 * camTarget.spin;
-    outer.rotation.y += dt * 0.06 * camTarget.spin;
-    fog.rotation.y += dt * 0.045 * camTarget.spin;
-    // 视差跟手 + 页面机位：双目标 lerp
-    camera.position.x += (camTarget.x + parX - camera.position.x) * 0.07;
-    camera.position.y += (camTarget.y + parY - camera.position.y) * 0.07;
-    camera.position.z += (camTarget.z - camera.position.z) * 0.05;
+    inner.rotation.y += dt * 0.10 * camTarget.spin;
+    outer.rotation.y += dt * 0.045 * camTarget.spin;
+    fog.rotation.y += dt * 0.035 * camTarget.spin;
+    camera.position.y += (camTarget.y - camera.position.y) * 0.05;
+    camera.position.z += (camTarget.z - camera.position.z) * 0.04;
     camera.lookAt(0, 0, 0);
-
-    // 吸附：触点附近粒子向指尖聚拢（lerp 0.24 爽快跟手），松手回弹
-    var arr = inner.geometry.attributes.position.array, o = origInner;
-    var li = 0, dx, dy, dz, d2, i;
-    if (hasTouch) {
-      for (i = 0; i < 9000; i++) {
-        dx = target.x - arr[i * 3]; dy = target.y - arr[i * 3 + 1]; dz = target.z - arr[i * 3 + 2];
-        d2 = dx * dx + dy * dy + dz * dz;
-        if (d2 < 1.15) {
-          arr[i * 3] += dx * 0.24; arr[i * 3 + 1] += dy * 0.24; arr[i * 3 + 2] += dz * 0.24;
-          if (li < MAXL) {
-            lp[li * 6] = target.x; lp[li * 6 + 1] = target.y; lp[li * 6 + 2] = target.z;
-            lp[li * 6 + 3] = arr[i * 3]; lp[li * 6 + 4] = arr[i * 3 + 1]; lp[li * 6 + 5] = arr[i * 3 + 2];
-            li++;
-          }
-        } else if (d2 < 2.6) {
-          arr[i * 3] += (o[i * 3] - arr[i * 3]) * 0.05;
-          arr[i * 3 + 1] += (o[i * 3 + 1] - arr[i * 3 + 1]) * 0.05;
-          arr[i * 3 + 2] += (o[i * 3 + 2] - arr[i * 3 + 2]) * 0.05;
-        }
-      }
-      inner.geometry.attributes.position.needsUpdate = true;
-      for (i = li; i < MAXL; i++) { lp[i * 6 + 3] = lp[i * 6]; lp[i * 6 + 4] = lp[i * 6 + 1]; lp[i * 6 + 5] = lp[i * 6 + 2]; }
-      lineGeo.attributes.position.needsUpdate = true;
-      lines.material.opacity = 0.4;
-    } else {
-      lines.material.opacity *= 0.88; // 松手连线淡出
-      for (i = 0; i < 9000; i += 3) {
-        arr[i * 3] += (o[i * 3] - arr[i * 3]) * 0.04;
-        arr[i * 3 + 1] += (o[i * 3 + 1] - arr[i * 3 + 1]) * 0.04;
-        arr[i * 3 + 2] += (o[i * 3 + 2] - arr[i * 3 + 2]) * 0.04;
-      }
-      inner.geometry.attributes.position.needsUpdate = true;
-    }
     renderer.render(scene, camera);
   }
   tick();
@@ -2989,7 +2923,7 @@ window.addEventListener('DOMContentLoaded', () => {
     '#quest-theater .qt-end .btn.ghost{background:rgba(20,32,66,.8);color:#9DB8E8;border:1px solid #2A4A8F}' +
     '#quest-theater .qt-report{font-size:13.5px;color:#CFE2FF;line-height:1.75;background:rgba(10,18,40,.6);border:1px dashed #2A4A8F;border-radius:12px;padding:12px 14px;margin:12px 0;display:none;white-space:pre-wrap}' +
     '</style>' +
-    '<div class="qt-head"><span class="qt-badge">模拟人生推演</span><span class="qt-badge" style="background:rgba(245,166,35,.12);color:#F5A623;border-color:rgba(245,166,35,.35)">AI 播报中</span></div>' +
+    '<div class="qt-head"><span class="qt-badge">模拟人生推演</span><a href="./theater.html" style="margin-left:auto;font-size:12px;color:#F5A623;text-decoration:none;border:1px solid rgba(245,166,35,.4);border-radius:99px;padding:4px 12px">进入全屏剧场 →</a>' +<span class="qt-badge" style="background:rgba(245,166,35,.12);color:#F5A623;border-color:rgba(245,166,35,.35)">AI 播报中</span></div>' +
     '<div class="qt-title">人生推演剧场</div>' +
     '<div class="qt-sub" style="font-size:12.5px;color:#9DB8E8;margin-bottom:6px">你的每个选择，都在改写 25 岁的你。答完 10 题，揭晓属于你的结局卡。</div>' +
     '<div class="qt-track"></div>' +
