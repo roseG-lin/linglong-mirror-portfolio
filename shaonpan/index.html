@@ -2,21 +2,136 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>少年沙盘 · 建设中</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>少年人生沙盘 · 星海训练家</title>
+<link rel="icon" href="./logo-192.png">
 <style>
-  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0A1630;color:#E8F0FF;
-       font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center}
-  .t{font-size:22px;font-weight:700;margin:0 0 10px}
-  .s{font-size:13px;color:#9DB8E8;line-height:1.9}
-  a{color:#74B0FA;text-decoration:none;border:1px solid #2A4A8F;border-radius:10px;padding:10px 18px;display:inline-block;margin-top:16px}
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #16295C 0%, #0C1B42 42%, #060D24 100%);
+    color: #E8F0FF; overflow: hidden;
+    display: grid; place-items: center;
+  }
+  /* ── 程序化星空（JS 播种，三层视差闪烁） ── */
+  .stars { position: fixed; inset: 0; pointer-events: none; }
+  .stars i { position: absolute; border-radius: 50%; background: #CFE2FF; animation: twinkle linear infinite; }
+  @keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: .95; } }
+  .shooting { position: fixed; top: 12%; left: -10%; width: 120px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, #BFD9FF 40%, #FFF);
+    transform: rotate(18deg); opacity: 0; animation: shoot 9s ease-in 2.5s infinite; pointer-events: none; }
+  @keyframes shoot { 0% { opacity: 0; transform: rotate(18deg) translateX(0); }
+    4% { opacity: 1; } 12% { opacity: 0; transform: rotate(18deg) translateX(60vw); } 100% { opacity: 0; } }
+
+  main { position: relative; text-align: center; padding: 24px; max-width: 520px; width: 100%; }
+
+  /* ── 圆形 logo + 呼吸光晕 ── */
+  .logo-wrap { position: relative; display: inline-block; cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .logo-wrap::before {
+    content: ""; position: absolute; inset: -14px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(116,176,250,.38) 0%, rgba(116,176,250,0) 68%);
+    animation: glow 3.2s ease-in-out infinite;
+  }
+  @keyframes glow { 0%,100% { transform: scale(1); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+  .logo {
+    position: relative; display: block; width: min(46vw, 190px); height: min(46vw, 190px);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(232,240,255,.14), 0 0 0 8px rgba(29,112,245,.16), 0 18px 50px rgba(2,8,28,.6);
+    transition: transform .18s ease;
+  }
+  .logo-wrap:active .logo { transform: scale(.94); }
+  /* 点击扩散的星尘圈 */
+  .burst { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(191,217,255,.85);
+    opacity: 0; pointer-events: none; }
+  .burst.go { animation: burst .7s ease-out; }
+  @keyframes burst { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.85); } }
+
+  h1 {
+    margin: 26px 0 8px; font-size: clamp(26px, 7vw, 34px); font-weight: 800; letter-spacing: .06em;
+    background: linear-gradient(180deg, #FFFFFF 30%, #FFD98A 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 30px rgba(255, 217, 138, .18);
+  }
+  .sub { font-size: 13.5px; color: #9DB8E8; letter-spacing: .12em; }
+  .pills { margin: 18px 0 6px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .pill { font-size: 11.5px; padding: 5px 12px; border-radius: 99px; border: 1px solid #24427E; color: #9DB8E8; }
+  .pill.ok { border-color: rgba(52,211,153,.5); color: #34D399; background: rgba(52,211,153,.08); }
+
+  .btn {
+    display: inline-block; margin-top: 22px; min-height: 52px; line-height: 52px; padding: 0 30px;
+    border-radius: 16px; font-size: 16px; font-weight: 700; color: #fff; text-decoration: none;
+    background: linear-gradient(180deg, #2B82F7, #1D5EDB);
+    box-shadow: 0 10px 26px rgba(29,112,245,.4), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn:active { transform: translateY(1px); }
+  .foot { margin-top: 26px; font-size: 11px; color: #5E76A8; letter-spacing: .06em; }
+  #toast { position: fixed; left: 50%; bottom: 9dvh; transform: translateX(-50%) translateY(8px);
+    background: rgba(14,26,58,.92); border: 1px solid #2A4A8F; color: #BFD9FF;
+    padding: 10px 18px; border-radius: 12px; font-size: 13px; opacity: 0; transition: all .3s ease; pointer-events: none; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
-<div>
-  <p class="t">⭐ 少年人生沙盘 · 建设中</p>
-  <p class="s">AI时代·少年人生沙盘推演系统<br>星海训练家，即将启航</p>
-  <a href="./stream-test.html">P0.5 真机流式复核页 →</a>
-</div>
+<div class="stars" id="sky1"></div>
+<div class="stars" id="sky2"></div>
+<div class="shooting"></div>
+
+<main>
+  <div class="logo-wrap" id="logoWrap" role="button" aria-label="少年沙盘徽标">
+    <img class="logo" src="./logo-round.webp" alt="少年沙盘训练家徽标" width="190" height="190"
+         onerror="this.onerror=null;this.src='./logo-round.png';">
+  </div>
+  <h1>少年人生沙盘</h1>
+  <p class="sub">AI 时代 · 少年人生沙盘推演系统</p>
+  <div class="pills">
+    <span class="pill ok">P0.5 流式直连 · 已放行</span>
+    <span class="pill">星海训练家 · 筹备中</span>
+  </div>
+  <a class="btn" href="./stream-test.html">进入复核页 →</a>
+  <p class="foot">www.remifei.cn/shaonpan · 为最棒的小训练家而建</p>
+</main>
+<div id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  window.onerror = function (m, s, l) { return false; };
+  // 三层星空播种
+  [[54, 'sky1', 1.6, 2.4], [34, 'sky2', 1.1, 1.9], [20, 'sky1', .7, 1.3]].forEach(function (cfg) {
+    var n = cfg[0], box = document.getElementById(cfg[1]), mn = cfg[2], mx = cfg[3];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < n; i++) {
+      var st = document.createElement('i');
+      var size = (mn + Math.random() * (mx - mn)).toFixed(2);
+      st.style.cssText = 'left:' + (Math.random() * 100).toFixed(2) + '%;top:' + (Math.random() * 100).toFixed(2) +
+        '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + (2 + Math.random() * 4).toFixed(2) +
+        's;animation-delay:-' + (Math.random() * 5).toFixed(2) + 's;opacity:' + (Math.random() * .5 + .2).toFixed(2);
+      frag.appendChild(st);
+    }
+    box.appendChild(frag);
+  });
+  // 点 logo：星尘圈 + 彩蛋 toast（首屏可点的第一颗「星」）
+  var idx = 0, lines = [
+    '叮！训练家徽标已激活',
+    '星宠蛋孵化中……敬请期待',
+    '你的沙盘，你说了算。',
+    '明天，这里会有一片星海。'
+  ];
+  var wrap = document.getElementById('logoWrap');
+  wrap.addEventListener('click', function () {
+    var b = document.createElement('div');
+    b.className = 'burst go';
+    wrap.appendChild(b);
+    setTimeout(function () { b.remove(); }, 720);
+    var t = document.getElementById('toast');
+    t.textContent = lines[idx++ % lines.length];
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  });
+})();
+</script>
 </body>
 </html>
