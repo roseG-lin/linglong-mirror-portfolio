@@ -146,6 +146,8 @@
     box-shadow:0 4px 16px rgba(29,112,245,.35); }
   .opts .opt .bar { width:4px; align-self:stretch; border-radius:2px; background:linear-gradient(180deg,var(--sky),#1D70F5); }
   .opts .opt.picked { border-color:var(--green); background:rgba(52,211,153,.12); }
+  .opts .opt-other { border-style:dashed; border-color:rgba(245,166,35,.35); color:#F5A623; }
+  .opts .opt-other:active { box-shadow:0 4px 16px rgba(245,166,35,.2); }
   /* 翻转卡 */
   .flipwrap { perspective:1200px; }
   .flipcard { position:relative; transition:transform .65s cubic-bezier(.2,.7,.3,1); transform-style:preserve-3d; }
@@ -594,6 +596,27 @@
         b.addEventListener('click', function () { chooseTL(q, op.fx, op.t, b); });
         o.appendChild(b);
       });
+      // 「其他」填空选项：写自己真实的情况
+      var other = document.createElement('button'); other.className = 'opt opt-other';
+      other.innerHTML = '<span class="bar" style="background:linear-gradient(180deg,#F5A623,#B47316)"></span><span>其他（写你自己会怎么做）</span>';
+      var ow = document.createElement('div'); ow.className = 'hide'; ow.style.cssText = 'margin-bottom:10px';
+      ow.innerHTML = '<textarea id="other-input" maxlength="80" placeholder="写下你最真实的反应——没有对错" style="min-height:64px;font-size:14px"></textarea>' +
+        '<button class="chip gold" style="width:100%;min-height:44px;margin-top:6px">✓ 就这样选</button>';
+      other.addEventListener('click', function () {
+        other.classList.add('picked');
+        Array.prototype.forEach.call(o.querySelectorAll('.opt'), function (x) { if (x !== other) x.classList.remove('picked'); });
+        ow.classList.remove('hide');
+        $('other-input').focus();
+      });
+      ow.querySelector('.chip').addEventListener('click', function () {
+        var v = $('other-input').value.trim();
+        if (!v) { toast('写一两句你的真实做法～'); return; }
+        var fx = { ti: '「' + v.slice(0, 8) + (v.length > 8 ? '…' : '') + '」', pe: '星宠记住了你的独门路线',
+          tx: '你选了一条自己的路——这本身就是最重要的能力。AI 教练已把这条路线记入档案，后面的分析会考虑它。真实的人生没有标准选项，敢写出自己的想法的人，走的路往往比选项更宽。', dx: { emotion: 1, create: 1 }, ev: '自定义路线' };
+        FLOW.S.openAns.push({ q: q.title, a: v });
+        chooseTL(q, fx, '其他：' + v.slice(0, 20), other);
+      });
+      o.appendChild(other); o.appendChild(ow);
       $('btn-next').disabled = true; // 选择题：选完才解禁
     } else {
       o.classList.add('hide'); $('open-wrap').classList.remove('hide');
