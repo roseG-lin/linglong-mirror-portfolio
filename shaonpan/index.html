@@ -926,19 +926,57 @@
 
   /* ══════ STEP 1 聊天式建档 ══════ */
   var CHAT = { step: 0, data: {}, done: false, spoke: -1, curId: 'nick' };
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; } // 问法变体随机抽
   var SCRIPT = [
-    { id: 'nick', ai: function () { return '嗨！我是你的星海导师⭐ 在开始推演之前，我想先认识你。你叫什么名字呀？（或者给自己起个超酷的代号！）'; }, type: 'text', placeholder: '输入你的名字或代号…' },
-    { id: 'age', ai: function () { return (CHAT.data.nick || '小伙伴') + '，好名字！你今年几岁了？'; }, type: 'quick', opts: ['9岁', '10岁', '11岁', '12岁', '13岁'] },
-    { id: 'grade', ai: function () { return CHAT.data.age + '啊！那你现在读几年级？'; }, type: 'quick', opts: ['三年级', '四年级', '五年级', '六年级', '初一', '初二'] },
-    { id: 'gender', ai: function () { return '了解啦。你是男生还是女生？（我要给你配正确的训练家形象）'; }, type: 'quick', opts: ['男生', '女生'] },
-    { id: 'city', ai: function () { return '你住在深圳哪个类型的区域呀？'; }, type: 'quick', opts: ['大城市中心', '郊区/新区', '县城或乡镇'] },
-    { id: 'acad', ai: function () { return '说说你的学习情况——现在跟得上吗？说实话就好，我不会告诉任何人的'; }, type: 'quick', opts: ['跟得上', '有点吃力', '被落下了'] },
-    { id: 'weakSub', ai: function () { var a = CHAT.data.acad; if (a === '跟得上') return '不错！那有没有哪一科你觉得最难搞？'; if (a === '有点吃力') return '哪一科最让你头疼？'; return '哪一科让你觉得最吃力？'; }, type: 'quick', opts: ['数学', '英语', '语文', '物理/科学', '都有点'] },
-    { id: 'hobby', ai: function () { var w = CHAT.data.weakSub; return (w && w !== '都有点' ? w + '啊，了解。' : '') + '换个话题——你最喜欢做什么？选 1-3 个你最爱的！'; }, type: 'multi', opts: ['游戏', '动漫', '画画', '运动', '积木', '小动物', '看书', '音乐', '编程/AI'], max: 3 },
-    { id: 'dream', ai: function () { var h = (CHAT.data.hobby || []).join('、'); return (h ? '原来你喜欢' + h + '！' : '') + '那我再问你一个有意思的：长大以后你最想做什么工作？随便说，不用管靠不靠谱！'; }, type: 'text', placeholder: '比如：游戏设计师 / 宇航员 / 开一家猫咖…' },
-    { id: 'change', ai: function () { var d = CHAT.data.dream; return (d ? '「' + d + '」，有想法！' : '') + '那如果给你一个愿望，可以改变现在生活里的一件事，你最想改变什么？'; }, type: 'text', placeholder: '比如：妈妈别催我了 / 想有更多时间玩游戏…' },
-    { id: 'parentSay', ai: function () { return '哈哈了解了。那爸妈最常对你说的一句话是什么？'; }, type: 'quick', opts: ['快去写作业', '别玩手机了', '你看看别人家孩子', '我们都是为你好'] },
-    { id: 'strength', ai: function () { return CHAT.data.parentSay === '你看看别人家孩子' ? '哎，这句话很多孩子都听过。但我想听听你自己怎么评价自己——你觉得自己最大的优点是什么？' : '好的。那你觉得自己最大的优点是什么？凭直觉选！'; }, type: 'quick', opts: ['我很聪明', '我有想象力', '我人缘好', '我很能坚持', '我不太确定'] },
+    { id: 'nick', ai: function () { return pick([
+        '嗨！我是你的星海导师⭐ 在开始推演之前，我想先认识你。你叫什么名字呀？（或者给自己起个超酷的代号！）',
+        '你好呀，训练家！我是星海导师⭐ 每个训练家都有自己的名字——你想让大家怎么叫你？',
+        '欢迎来到星海⭐ 我是陪你推演人生的导师。先自我介绍一下吧？你叫什么（起个酷代号也行）！'
+      ]); }, type: 'text', placeholder: '输入你的名字或代号…' },
+    { id: 'age', ai: function () { var n = CHAT.data.nick || '小伙伴'; return pick([
+        n + '，好名字！你今年几岁了？',
+        n + '！这名字我记住了。今年几岁呀？'
+      ]); }, type: 'quick', opts: ['9岁', '10岁', '11岁', '12岁', '13岁'] },
+    { id: 'grade', ai: function () { return pick([
+        CHAT.data.age + '啊！那你现在读几年级？',
+        CHAT.data.age + '——正是升级打怪的年纪！你在读几年级？'
+      ]); }, type: 'quick', opts: ['三年级', '四年级', '五年级', '六年级', '初一', '初二'] },
+    { id: 'gender', ai: function () { return pick([
+        '了解啦。你是男生还是女生？（我要给你配正确的训练家形象）',
+        '收到！你是男生还是女生？我好给你换上对应的训练家皮肤～'
+      ]); }, type: 'quick', opts: ['男生', '女生'] },
+    { id: 'city', ai: function () { return pick([
+        '你住在深圳哪个类型的区域呀？',
+        '你住的地方更像哪种？选一个最接近的～'
+      ]); }, type: 'quick', opts: ['大城市中心', '郊区/新区', '县城或乡镇'] },
+    { id: 'acad', ai: function () { return pick([
+        '说说你的学习情况——现在跟得上吗？说实话就好，我不会告诉任何人的',
+        '悄悄问一句：功课现在跟得住吗？放心，这里只有星宠在听～',
+        '学习这条赛道，你现在的感觉是哪种？凭真实感觉选就好'
+      ]); }, type: 'quick', opts: ['跟得上', '有点吃力', '被落下了'] },
+    { id: 'weakSub', ai: function () { var a = CHAT.data.acad; if (a === '跟得上') return pick(['不错！那有没有哪一科你觉得最难搞？', '稳！那哪一科偶尔也会让你皱眉头？']); if (a === '有点吃力') return pick(['哪一科最让你头疼？', '懂，那哪一科花时间最多还是学不进去？']); return pick(['哪一科让你觉得最吃力？', '没关系，慢慢来——哪一科落下得最多？']); }, type: 'quick', opts: ['数学', '英语', '语文', '物理/科学', '都有点'] },
+    { id: 'hobby', ai: function () { var w = CHAT.data.weakSub; return (w && w !== '都有点' ? w + '啊，了解。' : '') + pick(['换个话题——你最喜欢做什么？选 1-3 个你最爱的！', '聊点开心的：平时最喜欢干什么？挑 1-3 个！']); }, type: 'multi', opts: ['游戏', '动漫', '画画', '运动', '积木', '小动物', '看书', '音乐', '编程/AI'], max: 3 },
+    { id: 'hobbyDetail', ai: function () { var h = CHAT.data.hobby || []; var q;
+        if (h.indexOf('游戏') >= 0) q = '你最喜欢玩哪款游戏？在里面你最得意的一招是什么？';
+        else if (h.indexOf('编程/AI') >= 0) q = '你有没有自己做过什么小作品或小游戏？说来听听！';
+        else if (h.indexOf('动漫') >= 0) q = '最近在追哪部动漫？最喜欢哪个角色？';
+        else if (h.indexOf('画画') >= 0) q = '你平时最喜欢画什么？形容一下你的得意之作！';
+        else if (h.indexOf('运动') >= 0) q = '你最擅长哪项运动？有没有高光时刻？';
+        else if (h.indexOf('小动物') >= 0) q = '最喜欢什么动物？家里有养吗？';
+        else if (h.indexOf('看书') >= 0) q = '最近在看什么书？哪一段最让你难忘？';
+        else if (h.indexOf('音乐') >= 0) q = '最喜欢谁的歌？你自己会不会玩乐器？';
+        else if (h.indexOf('积木') >= 0) q = '你拼过最得意的作品是什么？';
+        else q = '再多说两句——这件事最让你上头的是哪一刻？';
+        return q; }, type: 'text', placeholder: '随便聊，越具体越好…' },
+    { id: 'dream', ai: function () { var h = (CHAT.data.hobby || []).join('、'); return (h ? '原来你喜欢' + h + '！' : '') + pick(['那我再问个有意思的：长大以后你最想做什么工作？随便说，不用管靠不靠谱！', '那……长大后的你想成为什么样的人？天马行空也可以！']); }, type: 'text', placeholder: '比如：游戏设计师 / 宇航员 / 开一家猫咖…' },
+    { id: 'dreamWhy', ai: function () { var d = CHAT.data.dream || '这个梦想'; return pick([
+        '「' + d + '」听起来超酷！真实现了的话，你最想干的第一件事是什么？',
+        '为了「' + d + '」，你现在手里已经有什么牌了？哪怕很小也算！',
+        '如果明天就能离「' + d + '」近一步，你会做什么？'
+      ]); }, type: 'text', placeholder: '想到什么说什么…' },
+    { id: 'change', ai: function () { var d = CHAT.data.dream; return (d ? '有想法！' : '') + pick(['那如果给你一个愿望，可以改变现在生活里的一件事，你最想改变什么？', '最后一个大胆的问题：如果能让生活里一件事消失或改变，你选什么？']); }, type: 'text', placeholder: '比如：妈妈别催我了 / 想有更多时间玩游戏…' },
+    { id: 'parentSay', ai: function () { return pick(['哈哈了解了。那爸妈最常对你说的一句话是什么？', '懂了～那你猜猜：爸妈嘴里出现频率最高的一句话是哪句？']); }, type: 'quick', opts: ['快去写作业', '别玩手机了', '你看看别人家孩子', '我们都是为你好'] },
+    { id: 'strength', ai: function () { return CHAT.data.parentSay === '你看看别人家孩子' ? '哎，这句话很多孩子都听过。但我想听听你自己怎么评价自己——你觉得自己最大的优点是什么？' : pick(['好的。那你觉得自己最大的优点是什么？凭直觉选！', '那你自己呢？——你身上最亮的一点是什么？别谦虚！']); }, type: 'quick', opts: ['我很聪明', '我有想象力', '我人缘好', '我很能坚持', '我不太确定'] },
     { id: 'keyAsk', ai: function () { return '谢谢你跟我说了这么多！如果想让 AI 导师更聪明地为你定制后面的推演，可以填一个 DeepSeek API Key（问爸爸妈妈要，右上角 ⚙️ 也能随时填）。不填也能玩！'; }, type: 'quick', opts: ['有，我来填', '没有，跳过'], skipIf: function () { return !!FKEY; } },
     { id: 'keyInput', ai: function () { return '把 Key 粘贴到这里（只存手机内存，关掉就消失，很安全）：'; }, type: 'text', placeholder: 'sk-…', skipIf: function () { return !!FKEY || CHAT.data.keyAsk !== '有，我来填'; } },
     { id: 'done', ai: function () {
@@ -947,6 +985,7 @@
           '· ' + (d.age || '?') + ' · ' + (d.grade || '?') + ' · ' + (d.gender || '?') + '\n' +
           '· 居住：' + (d.city || '?') + '　学业：' + (d.acad || '?') + (d.weakSub && d.weakSub !== '都有点' ? '（' + d.weakSub + '最弱）' : '') + '\n' +
           '· 爱好：' + ((d.hobby || []).join('、') || '未填') + '\n' +
+          (d.hobbyDetail ? '· 导师小笔记：' + d.hobbyDetail + '\n' : '') +
           '· 梦想：' + (d.dream || '待发掘') + '　想改变：' + (d.change || '待发掘') + '\n' +
           '· 自认优点：' + (d.strength || '?') + '\n准备好了吗？我们出发！'; }, type: 'done' }
   ];
@@ -1040,7 +1079,7 @@
     var inp = $('chat-input'); if (inp) inp.value = '';
     CHAT.step++;
     if (CHAT.step < SCRIPT.length) {
-      var acks = ['了解了！', '好的～', '有意思！', '收到！', '嗯嗯！'];
+      var acks = ['了解了！', '好的～', '有意思！', '收到！', '嗯嗯！', '记下了！', '这个回答很真实～', '星宠在认真听呢～'];
       showTyping();
       setTimeout(function () { hideTyping(); addMsg('ai', acks[Math.floor(Math.random() * acks.length)]); advanceChat(); }, 420);
     }
@@ -1199,7 +1238,7 @@
     if (!P.hobbies.length) P.hobbies = ['other'];
     P.dream = d.dream || ''; P.change = d.change || '';
     P.parentSay = d.parentSay || ''; P.strength = d.strength || ''; P.weakSub = d.weakSub || '';
-    P.self = [P.strength, P.dream, P.change].filter(Boolean).join('；');
+    P.self = [P.strength, P.dream, d.dreamWhy, d.hobbyDetail, P.change].filter(Boolean).join('；');
     if (d.keyInput && String(d.keyInput).indexOf('sk-') === 0) FKEY = String(d.keyInput).trim();
     return P;
   }
