@@ -382,6 +382,8 @@
   .set-note { font-size:11px; color:#5E76A8; margin-top:16px; line-height:1.7; }
   #settings-btn { flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid #2A4A8F;
     background:rgba(14,26,58,.85); font-size:15px; cursor:pointer; line-height:1; padding:0; }
+  .set-diag { font-size:11.5px; color:#8FA8D8; background:rgba(8,16,38,.6); border:1px dashed #2A4A8F;
+    border-radius:10px; padding:8px 10px; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -556,6 +558,9 @@
     <div class="chips" id="set-tts"><div class="chip on" data-v="on">开</div><div class="chip" data-v="off">关</div></div>
     <label>答完自动进入下一题<i>语音模式下的推进节奏（关掉则全部手动点按钮）</i></label>
     <div class="chips" id="set-auto"><div class="chip on" data-v="on">自动</div><div class="chip" data-v="off">手动</div></div>
+    <label>语音自检<i>朗读和识别出问题时，看这里的状态</i></label>
+    <div class="set-diag" id="set-diag">打开后自动检测…</div>
+    <button class="set-minor" id="set-mic-test" type="button">🎤 测试麦克风（说一句话试试识别）</button>
     <p class="set-note">声音和推进偏好会记住（Key 除外——安全起见只存内存，不落盘）。</p>
   </div>
 </div>
@@ -657,6 +662,7 @@
      TTS: DeepSeek stella(有Key) → speechSynthesis 兜底 → 静默
      ASR: 麦克风 PCM WAV → DeepSeek /v1/tools/asr → voiceRoute 路由到当前阶段 */
   var VOICE = { on: false, state: 'idle', log: [], q: [], playing: false, spent: 0, ttsCache: {}, _autoT: 0, _curAudio: null, lastAutoDelay: 0,
+    unlocked: false, synthDead: false, zhVoice: null, micOk: null, lastMicErr: '', lastAsrText: '', lastEngine: 'none', ac: null, dsFail: 0,
     synth: ('speechSynthesis' in window) ? speechSynthesis : null,       // TTS 引擎接缝（测试可注入 mock）
     U: ('SpeechSynthesisUtterance' in window) ? SpeechSynthesisUtterance : null };
   var REC = { chunks: [], stream: null, ctx: null, proc: null, rate: 44100 };
@@ -679,10 +685,12 @@
   function voiceSpeak(text, done) {
     var clean = String(text).replace(/[✧★⭐#*`>|\[\]{}（）()]/g, '').replace(/\s+/g, ' ').slice(0, 180);
     if (!clean) { done(); return; }
-    if (FKEY && VOICE.spent < 6000) { // 引擎1: DeepSeek TTS（音质好，限流保护）
+    if (FKEY && VOICE.spent < 6000 && VOICE.dsFail < 3) { // 引擎1: DeepSeek TTS（音质好，限流+连败熔断）
       VOICE.spent += clean.length;
-      dsTTS(clean).then(function (url) { if (url) playURL(url, done); else synthSpeak(clean, done); },
-                        function () { synthSpeak(clean, done); });
+      dsTTS(clean).then(function (url) {
+        if (url) { VOICE.dsFail = 0; VOICE.lastEngine = 'ds'; playURL(url, done); }
+        else { VOICE.dsFail++; synthSpeak(clean, done); }
+      }, function () { VOICE.dsFail++; synthSpeak(clean, done); });
       return;
     }
     synthSpeak(clean, done); // 引擎2: 浏览器本地合成
@@ -703,18 +711,60 @@
       a.play().catch(function () { if (!fin) { fin = true; done(); } });
     } catch (e) { done(); }
   }
+  function pickZhVoice() { // 系统朗读必须挑中文音色，否则读中文是静音/乱码
+    try {
+      var vs = VOICE.synth && VOICE.synth.getVoices ? VOICE.synth.getVoices() : [];
+      var zh = vs.filter(function (v) { return /^zh|^cmn/i.test(v.lang || ''); });
+      var best = null;
+      for (var i = 0; i < zh.length; i++) { if (/CN|cmn/i.test(zh[i].lang)) { best = zh[i]; break; } }
+      VOICE.zhVoice = best || zh[0] || null;
+    } catch (e) { VOICE.zhVoice = null; }
+    return VOICE.zhVoice;
+  }
   function synthSpeak(text, done) {
     var syn = VOICE.synth;
-    if (!syn) { done(); return; }
+    if (!syn || VOICE.synthDead) { done(); return; } // 已判定坏死：直接跳过，不卡队列
     try {
+      pickZhVoice();
       var u = new (VOICE.U || SpeechSynthesisUtterance)(text);
       u.lang = 'zh-CN'; u.rate = 1.02;
-      var fin = false;
-      function end() { if (!fin) { fin = true; done(); } }
+      if (VOICE.zhVoice) u.voice = VOICE.zhVoice;
+      var fin = false, started = false;
+      function end() { if (!fin) { fin = true; VOICE.lastEngine = 'sys'; done(); } }
+      u.onstart = function () { started = true; };
       u.onend = end; u.onerror = end;
       syn.speak(u);
+      setTimeout(function () { // 假可用检测：speak 了却迟迟不开口 = 这个内核没真 TTS
+        if (!started && !fin) { VOICE.synthDead = true; end(); }
+      }, 2500);
       setTimeout(end, 60000); // 兜底：万一 onend 不触发
     } catch (e) { done(); }
+  }
+  function audioUnlock() { // iOS/微信：异步回来的 Audio.play 只在手势解锁后才出声
+    if (VOICE.unlocked) return;
+    VOICE.unlocked = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { VOICE.ac = VOICE.ac || new AC(); if (VOICE.ac.state === 'suspended') VOICE.ac.resume(); }
+    } catch (e) {}
+    try {
+      var SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+      var a = new Audio(SILENT); a.volume = 0;
+      var p = a.play(); if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  try { if (VOICE.synth && VOICE.synth.addEventListener) VOICE.synth.addEventListener('voiceschanged', pickZhVoice); pickZhVoice(); } catch (e) {}
+  function renderDiag() { // 语音自检面板：朗读/解锁/麦克风/识别 四行状态
+    var el = $('set-diag'); if (!el) return;
+    var synthLine = VOICE.synthDead ? '系统合成不可用✖'
+      : (VOICE.synth ? '系统合成可用' : '无系统合成') + (VOICE.zhVoice ? '·中文音色✓' : '·未找到中文音色');
+    var lines = [
+      '朗读引擎：' + (VOICE.lastEngine === 'ds' ? 'DeepSeek 高清音' : VOICE.lastEngine === 'sys' ? '系统合成' : '尚未朗读') + '（' + synthLine + '）',
+      '音频解锁：' + (VOICE.unlocked ? '已解锁' : '未触摸屏幕'),
+      '麦克风：' + (VOICE.micOk === true ? '可用' : VOICE.micOk === false ? '不可用（' + (VOICE.lastMicErr || '未知') + '）' : '未测试'),
+      '上次识别：' + (VOICE.lastAsrText ? '「' + VOICE.lastAsrText.slice(0, 18) + '」' : (VOICE.lastMicErr ? VOICE.lastMicErr : '—'))
+    ];
+    el.innerHTML = lines.map(function (l) { return '<div>· ' + l + '</div>'; }).join('');
   }
   function mentorInterrupt() { // 用户要说话：立即闭嘴
     try { if (VOICE._curAudio) { VOICE._curAudio.pause(); VOICE._curAudio = null; } } catch (e) {}
@@ -723,6 +773,7 @@
   }
   function voiceOn() {
     VOICE.on = true; voiceUI(); voiceSet('idle');
+    try { audioUnlock(); } catch (e) {}
     var tip = document.querySelector('#voice-orb .vo-tip'); if (tip) tip.classList.remove('show');
     chatSpeakCurrent();
   }
@@ -745,13 +796,18 @@
   /* ── 麦克风: PCM 录音 → WAV → DeepSeek ASR ── */
   function micToggle() {
     if (VOICE.state === 'listening') { stopListen(); return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('这个浏览器暂时不支持语音输入，点选项或打字也可以哦'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      VOICE.micOk = false; VOICE.lastMicErr = '浏览器不支持录音'; renderDiag();
+      toast('这个浏览器暂时不支持语音输入，点选项或打字也可以哦'); return;
+    }
     if (!FKEY) toast('提示：语音识别需要 DeepSeek Key，没填的话只能打字/点选项');
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       mentorInterrupt();
       REC.stream = stream; REC.chunks = [];
       var AC = window.AudioContext || window.webkitAudioContext;
       REC.ctx = new AC(); REC.rate = REC.ctx.sampleRate;
+      VOICE.ac = REC.ctx; // 记录到诊断
+      if (REC.ctx.state === 'suspended') { try { REC.ctx.resume(); } catch (e) {} } // X5 常见挂起点
       var src = REC.ctx.createMediaStreamSource(stream);
       REC.proc = REC.ctx.createScriptProcessor(4096, 1, 1);
       REC.proc.onaudioprocess = function (e) {
@@ -760,9 +816,19 @@
       };
       var g = REC.ctx.createGain(); g.gain.value = 0;
       src.connect(REC.proc); REC.proc.connect(g); g.connect(REC.ctx.destination);
+      VOICE.micOk = true; VOICE.lastMicErr = ''; renderDiag();
       voiceSet('listening');
       var mb = $('mic-btn'); if (mb) mb.classList.add('rec');
-    }).catch(function () { toast('麦克风没打开，检查一下权限，或直接点选项'); voiceSet(VOICE.on ? 'idle' : 'idle'); });
+    }).catch(function (err) {
+      var name = (err && err.name) || '';
+      var msg = name.indexOf('NotAllowed') >= 0 || name.indexOf('Permission') >= 0
+        ? '麦克风权限被拒绝：微信内点右上角···→设置→打开麦克风；浏览器里请在地址栏允许麦克风'
+        : name.indexOf('NotFound') >= 0 ? '没找到麦克风设备'
+        : name.indexOf('NotReadable') >= 0 ? '麦克风被其他应用占用'
+        : '麦克风打开失败：' + (name || '未知');
+      VOICE.micOk = false; VOICE.lastMicErr = msg; renderDiag();
+      toast(msg); voiceSet('idle');
+    });
   }
   function stopListen() {
     if (VOICE.state !== 'listening') return;
@@ -770,20 +836,27 @@
     try { REC.proc && REC.proc.disconnect(); REC.stream.getTracks().forEach(function (t) { t.stop(); }); REC.ctx.close(); } catch (e) {}
     var mb = $('mic-btn'); if (mb) mb.classList.remove('rec');
     voiceSet('thinking');
-    if (!REC.chunks.length) { toast('没录到声音，再试一次'); voiceSet('idle'); return; }
-    if (!FKEY) { toast('语音识别需要 DeepSeek Key（可在档案里补填）'); voiceSet('idle'); return; }
+    if (!REC.chunks.length) { VOICE.lastMicErr = '没录到声音'; renderDiag(); toast('没录到声音，再试一次'); voiceSet('idle'); return; }
+    if (!FKEY) { VOICE.lastMicErr = '缺 Key'; renderDiag(); toast('语音识别需要 DeepSeek Key（右上角 ⚙️ 可补填）'); voiceSet('idle'); return; }
     var wav = encodeWAV(REC.chunks, rate);
     if (!wav) { toast('录音太短啦'); voiceSet('idle'); return; }
     var fd = new FormData(); fd.append('file', wav, 'speech.wav');
     fetch('https://api.deepseek.com/v1/tools/asr', { method: 'POST',
       headers: { 'Authorization': 'Bearer ' + FKEY }, body: fd })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (o) {
         voiceSet('idle');
-        if (j && j.text) { toast('你说：' + j.text); voiceRoute(j.text); }
-        else toast('没听清，再说一次或点屏幕上的选项');
+        if (o.ok && o.j && o.j.text) {
+          VOICE.lastAsrText = o.j.text; VOICE.lastMicErr = ''; renderDiag();
+          toast('你说：' + o.j.text); voiceRoute(o.j.text);
+        } else if (o.status === 401 || o.status === 403) {
+          VOICE.lastMicErr = 'Key 无效或过期'; renderDiag(); toast('Key 无效，右上角 ⚙️ 检查一下');
+        } else {
+          VOICE.lastMicErr = '识别失败(' + o.status + ')'; renderDiag();
+          toast('没听清，再说一次或点屏幕上的选项');
+        }
       })
-      .catch(function () { voiceSet('idle'); toast('识别失败，检查网络，或直接点选项'); });
+      .catch(function () { VOICE.lastMicErr = '网络不通'; renderDiag(); voiceSet('idle'); toast('网络不通，稍后再试或直接点选项'); });
   }
   function encodeWAV(chunks, rate) {
     try {
@@ -1184,6 +1257,7 @@
     setChips('set-voice', SET.voiceId);
     setChips('set-tts', VOICE.on ? 'on' : 'off');
     setChips('set-auto', SET.auto ? 'on' : 'off');
+    renderDiag();
   }
   $('settings-btn').addEventListener('click', openSettings);
   $('set-close').addEventListener('click', function () { $('settings').classList.add('hide'); });
@@ -1214,6 +1288,12 @@
     SET.auto = c.dataset.v === 'on'; VOICE.auto = SET.auto; setChips('set-auto', c.dataset.v);
     try { localStorage.setItem('sp_set_auto', c.dataset.v); } catch (err) {}
     toast(SET.auto ? '答完自动进入下一题' : '已切换为手动推进');
+  });
+  $('set-mic-test').addEventListener('click', function () { // 一键测麦：录→识别→结果回填自检面板
+    $('settings').classList.add('hide');
+    toast('正在开麦——说一句话，再点一下导师球停止');
+    if (!VOICE.on) voiceOn();
+    micToggle();
   });
   // 首次触摸自动开语音（满足 iOS 音频手势要求）
   document.addEventListener('pointerdown', function once() {
@@ -1818,6 +1898,8 @@
   window.__VOICE = VOICE; window.__CHAT = CHAT; window.__FLOW = FLOW;
   window.__getFKEY = function () { return FKEY; };
   window.__getTL = function () { return TL; };
+  window.__ttsTest = function (t) { return new Promise(function (res) { synthSpeak(String(t || '测试'), function () { res(VOICE.synthDead ? 'dead' : 'ok'); }); }); };
+  window.__pickZh = function () { pickZhVoice(); return VOICE.zhVoice ? VOICE.zhVoice.lang : ''; };
   window.__voiceSim = function (t) { try { return voiceRoute(t); } catch (e) { return false; } };
 
   /* ── 启动 ── */
