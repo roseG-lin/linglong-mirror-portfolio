@@ -114,8 +114,8 @@
   .top .pl { flex:1; height:2px; background:#1E3A70; }
   .top .pl.done { background:rgba(52,211,153,.5); }
   .top .pt { font-size:11px; color:#9DB8E8; white-space:nowrap; }
-  .brand-mini { position:fixed; bottom:14px; left:0; right:0; text-align:center;
-    font-size:10px; color:#465A8A; z-index:6; pointer-events:none; }
+  .brand-mini { position:fixed; bottom:88px; left:0; right:0; text-align:center;
+    font-size:11px; color:#6278B0; z-index:6; pointer-events:none; }
 
   /* 步骤卡（毛玻璃透底图，紧凑化） */
   .card { background:rgba(13,25,54,.52); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
@@ -219,8 +219,8 @@
   .route-card .rdesc { font-size:12px; color:#CFE2FF; line-height:1.55; margin-top:4px; display:-webkit-box;
     -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .route-card.on { border:2px solid var(--gold); box-shadow:0 0 22px rgba(245,166,35,.4); }
-  .route-card .tag { position:absolute; top:10px; right:12px; z-index:1; font-size:10.5px; padding:3px 10px; border-radius:99px;
-    background:rgba(13,25,54,.8); border:1px solid rgba(116,176,250,.3); color:#9DB8E8; }
+  .route-card .tag { position:absolute; top:10px; right:12px; z-index:1; font-size:12px; padding:3px 10px; border-radius:99px;
+    background:rgba(13,25,54,.92); border:1px solid rgba(116,176,250,.3); color:#9DB8E8; }
 
   /* 盘点梦想项 */
   .dream-item { display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:12px;
@@ -251,9 +251,9 @@
   .con-fld input, .con-fld textarea { min-height:44px; }
   .sign-row { display:flex; gap:10px; margin:8px 0; }
   .sign-pad { flex:1; background:#F5EFE2; border-radius:12px; border:2px solid #D6C3A5; position:relative; height:140px; touch-action:none; }
-  .sign-pad small { position:absolute; top:6px; left:10px; color:#9B7A4E; font-size:10px; }
+  .sign-pad small { position:absolute; top:6px; left:10px; color:#9B7A4E; font-size:11.5px; }
   .sign-pad canvas { width:100%; height:100%; display:block; }
-  .sign-clear { position:absolute; bottom:4px; right:6px; font-size:10px; background:transparent; border:0; color:#9B7A4E; }
+  .sign-clear { position:absolute; bottom:2px; right:6px; font-size:12px; padding:10px 14px; min-height:44px; min-width:52px; border-radius:10px; background:rgba(20,32,66,.55); border:0; color:#C9A36B; }
 
   #toast { position:fixed; top:64px; left:50%; transform:translateX(-50%) translateY(-10px);
     background:rgba(14,26,58,.96); border:1px solid rgba(116,176,250,.4); color:#CFE2FF; padding:11px 20px;
@@ -278,7 +278,7 @@
     background:rgba(20,32,66,.85); color:#9DB8E8; border:1px solid #2A4A8F; font-size:13px; cursor:pointer; }
 
   /* ══════ 语音导师球 ══════ */
-  #voice-orb { position:fixed; right:14px; bottom:98px; z-index:8; width:56px; height:56px; border-radius:50%;
+  #voice-orb { position:fixed; right:14px; bottom:190px; z-index:8; width:56px; height:56px; border-radius:50%;
     border:0; cursor:pointer; overflow:visible; touch-action:none; -webkit-user-select:none; user-select:none;
     background:radial-gradient(circle at 32% 28%, #7FC0FF, #1D5EDB 66%, #12367F);
     box-shadow:0 6px 26px rgba(29,110,245,.55), inset 0 1px 6px rgba(255,255,255,.4);
@@ -314,7 +314,7 @@
     opacity:0; transform:translateY(6px); transition:all .35s; }
   #voice-orb .vo-tip.below { bottom:auto; top:64px; transform:translateY(-6px); }
   #voice-orb .vo-tip.show { opacity:1; transform:none; }
-  #voice-tg { flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid #2A4A8F;
+  #voice-tg { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:1px solid #2A4A8F;
     background:rgba(14,26,58,.85); font-size:15px; cursor:pointer; line-height:1; padding:0; }
   /* ══════ 聊天式建档 ══════ */
   #chat-msgs { min-height:44vh; max-height:50vh; overflow-y:auto; padding:4px 2px 8px; -webkit-overflow-scrolling:touch; }
@@ -324,7 +324,7 @@
   .msg .avatar { width:30px; height:30px; border-radius:50%; flex:0 0 auto; box-shadow:0 2px 8px rgba(0,0,0,.4); align-self:flex-start; }
   .msg .bubble { max-width:78%; padding:10px 12px; font-size:14px; line-height:1.65; border-radius:14px; white-space:pre-wrap; word-break:break-word; }
   .msg.ai .bubble { background:rgba(29,112,245,.16); border:1px solid rgba(116,176,250,.3); color:#E2ECFF; border-top-left-radius:4px; }
-  .msg.kid .bubble { background:linear-gradient(135deg,#2B82F7,#1D5EDB); color:#fff; border-top-right-radius:4px; }
+  .msg.kid .bubble { background:linear-gradient(135deg,#2B82F7,#1A4EC0); color:#fff; border-top-right-radius:4px; }
   .bubble.typing { display:flex; gap:4px; padding:13px 15px; }
   .bubble.typing i { width:6px; height:6px; border-radius:50%; background:#9DB8E8; animation:tyDot 1s ease-in-out infinite; }
   .bubble.typing i:nth-child(2) { animation-delay:.15s; } .bubble.typing i:nth-child(3) { animation-delay:.3s; }
@@ -368,8 +368,8 @@
     padding:18px 16px 30px; overflow-y:auto; animation:drawerIn .3s cubic-bezier(.2,.7,.3,1) both; }
   @keyframes drawerIn { from { transform:translateX(40px); opacity:0; } to { transform:none; opacity:1; } }
   .set-head { display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:800; color:#E8F0FF; margin-bottom:6px; }
-  #set-close { width:32px; height:32px; border-radius:50%; border:1px solid #2A4A8F;
-    background:rgba(20,32,66,.85); color:#9DB8E8; font-size:14px; cursor:pointer; padding:0; }
+  #set-close { width:44px; height:44px; border-radius:50%; border:1px solid #2A4A8F;
+    background:rgba(20,32,66,.85); color:#9DB8E8; font-size:17px; cursor:pointer; padding:0; }
   .set-card label { display:block; font-size:12.5px; color:#BFD9FF; margin:16px 0 8px; font-weight:600; }
   .set-card label i { font-style:normal; color:#5E76A8; font-size:11px; margin-left:4px; display:block; margin-top:3px; font-weight:400; }
   .set-keyrow { display:flex; gap:8px; }
@@ -379,11 +379,18 @@
     background:linear-gradient(135deg,#F5A623,#DB8B0E); color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
   .set-minor { margin-top:8px; width:100%; min-height:38px; border-radius:10px; border:1px solid #2A4A8F;
     background:rgba(20,32,66,.7); color:#9DB8E8; font-size:12.5px; cursor:pointer; }
-  .set-note { font-size:11px; color:#5E76A8; margin-top:16px; line-height:1.7; }
-  #settings-btn { flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid #2A4A8F;
+  .set-note { font-size:11px; color:#7B93C4; margin-top:16px; line-height:1.7; }
+  #settings-btn { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:1px solid #2A4A8F;
     background:rgba(14,26,58,.85); font-size:15px; cursor:pointer; line-height:1; padding:0; }
   .set-diag { font-size:11.5px; color:#8FA8D8; background:rgba(8,16,38,.6); border:1px dashed #2A4A8F;
     border-radius:10px; padding:8px 10px; line-height:1.9; }
+  #chat-row { margin-right:62px; }
+  .cb { display:inline-block; width:13px; height:13px; border:2px solid #7FC0FF; border-radius:4px; margin-right:8px; vertical-align:-2px; flex:0 0 auto; }
+  .fx-pick { font-size:13px; color:#9DB8E8; background:rgba(20,32,66,.6); border:1px dashed rgba(116,176,250,.35); border-radius:10px; padding:7px 12px; margin:8px 0 4px; }
+  .fx-pick.hide { display:none; }
+  #set-key-clear, #set-mic-test { min-height:44px; }
+  .sp-at-sign .brand-mini { display:none; }
+  #fx-continue { margin-top:16px; }
 </style>
 </head>
 <body>
@@ -451,6 +458,7 @@
           <div class="stage-tag" id="fx-tag">后果揭晓</div>
           <div class="fx-title" id="fx-title"></div>
           <div class="pet-line" id="fx-pet"></div>
+          <div class="fx-pick hide" id="fx-pick"></div>
           <div class="fx-text" id="fx-text"></div>
           <div class="fx-chips" id="fx-chips"></div>
           <div class="events" id="fx-events"></div>
@@ -501,7 +509,7 @@
   <section id="s7" class="card hide">
     <h1>属于你的<em>行动方案</em></h1>
     <p class="sub">把梦想清单 + 人生轨迹 + 路线 + 雷达全揉在一起，排出从近到远的行动。</p>
-    <div class="keyrow"><input type="password" id="plan-key" placeholder="粘贴 DeepSeek Key 解锁 AI 定制版（可跳过）">
+    <div class="keyrow" id="plan-keyrow"><input type="password" id="plan-key" placeholder="粘贴 DeepSeek Key 解锁 AI 定制版（可跳过）">
       <button id="plan-gen">生成</button></div>
     <div class="plan-sec"><h3 style="font-size:14px;color:var(--sky);margin-bottom:8px">本周<i style="font-size:11px;color:#5E76A8;margin-left:6px">今天放学后就能做</i></h3><div id="pl-now"></div></div>
     <div class="plan-sec"><h3 style="font-size:14px;color:var(--sky);margin-bottom:8px">这学期</h3><div id="pl-soon"></div></div>
@@ -559,7 +567,7 @@
     <label>答完自动进入下一题<i>语音模式下的推进节奏（关掉则全部手动点按钮）</i></label>
     <div class="chips" id="set-auto"><div class="chip on" data-v="on">自动</div><div class="chip" data-v="off">手动</div></div>
     <label>连续对话<i>开启后：导师说完自动听你说，说完自动识别回复，全程免手点（需 Key）</i></label>
-    <div class="chips" id="set-conv"><div class="chip on" data-v="off">关</div><div class="chip" data-v="on">开</div></div>
+    <div class="chips" id="set-conv"><div class="chip" data-v="on">开</div><div class="chip on" data-v="off">关</div></div>
     <label>语音自检<i>朗读和识别出问题时，看这里的状态</i></label>
     <div class="set-diag" id="set-diag">打开后自动检测…</div>
     <button class="set-minor" id="set-mic-test" type="button">🎤 测试麦克风（说一句话试试识别）</button>
@@ -717,6 +725,7 @@
     if (!text) { if (opts && opts.then) opts.then(); return; }
     if (!VOICE.on || VOICE.heard === 'manual') { if (opts && opts.then) opts.then(); return; } // 手动点选=静音模式（零延迟感）；then 立即执行不等待
     VOICE.log.push(String(text));
+    if (VOICE.log.length > 300) VOICE.log.splice(0, VOICE.log.length - 300);
     VOICE.lastSayAt = Date.now(); // 自动开麦的“导师安静期”从最后一次说话算起
     var item = { text: String(text), then: opts && opts.then };
     if (!VOICE.unlocked && ('ontouchstart' in window)) { VOICE.pq.push(item); return; } // 触屏：未解锁先排队，首次触摸后一句不少地播
@@ -767,7 +776,7 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: text, voice_id: VOICE.voiceId || 'stella', format: 'wav' }) })
       .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
-      .then(function (b) { var u = URL.createObjectURL(b); VOICE.ttsCache[text] = u; return u; })
+      .then(function (b) { var u = URL.createObjectURL(b); VOICE.ttsCache[text] = u; var ks = Object.keys(VOICE.ttsCache); while (ks.length > 40) { delete VOICE.ttsCache[ks[0]]; ks = Object.keys(VOICE.ttsCache); } return u; })
       .catch(function () { return null; });
   }
   function playURL(url, done) {
@@ -833,10 +842,10 @@
       'Key 策略：' + (FKEY ? '自己的 Key（直连）' : SPKEY ? '内置兜底 Key（直连）' : '服务端代理') + ' · 代理' + (PROXY_OK ? '正常' : '不可用'),
       '朗读引擎：' + (VOICE.lastEngine === 'ds' ? 'DeepSeek 高清音' : VOICE.lastEngine === 'sys' ? '系统合成' : '尚未朗读') + '（' + synthLine + '）',
       '音频解锁：' + (VOICE.unlocked ? '已解锁' : '未触摸屏幕'),
-      '麦克风：' + (VOICE.micOk === true ? '可用' : VOICE.micOk === false ? '不可用（' + (VOICE.lastMicErr || '未知') + '）' : '未测试'),
+      '麦克风：' + (VOICE.micOk === true ? '可用' : VOICE.micOk === false ? '不可用（' + (VOICE.lastMicErr || '未知') + '）' : '还没试过'),
       '上次识别：' + (VOICE.lastAsrText ? '「' + VOICE.lastAsrText.slice(0, 18) + '」' : (VOICE.lastMicErr ? VOICE.lastMicErr : '—'))
     ];
-    el.innerHTML = lines.map(function (l) { return '<div>· ' + l + '</div>'; }).join('');
+    el.innerHTML = lines.map(function (l) { return '<div>· ' + esc(l) + '</div>'; }).join('');
   }
   function mentorInterrupt() { // 用户要说话：立即闭嘴
     try { if (VOICE._curAudio) { VOICE._curAudio.pause(); VOICE._curAudio = null; } } catch (e) {}
@@ -1132,6 +1141,14 @@
 
   /* ══════ STEP 1 聊天式建档 ══════ */
   var CHAT = { step: 0, data: {}, done: false, spoke: -1, curId: 'nick', cur: null, qgenP: null };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function renderDone(big) {
+    $('done-summary').innerHTML = '<b>' + esc(FLOW.P.nick) + ' 的推演完成 ✓</b><p>走完 ' + TL.length +
+      ' 个时间节点 · 触发 ' + big + ' 个轨迹大事件 · 主攻路线 ' + FLOW.route +
+      ' · 梦想清单 ' + FLOW.dreams.filter(function (d) { return d.on; }).length + ' 项 · 契约已签署</p>' +
+      '<p style="margin-top:6px">' + (FLOW.plan && FLOW.plan.motto ? '「' + esc(FLOW.plan.motto) + '」' : '') + '</p>';
+  }
+  function step7UI() { if (FKEY && !$('plan-key').value) $('plan-key').value = FKEY; var kr = $('plan-keyrow'); if (kr) kr.classList.toggle('hide', dsReady()); buildPlan(); }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; } // 问法变体随机抽
   var SCRIPT = [
     { id: 'nick', ai: function () { return pick([
@@ -1429,7 +1446,7 @@
     // 启动还原上次停留位置
     (function orbRestore() {
       try {
-        var p = JSON.parse(localStorage.getItem('sp_orb_pos') || 'null');
+        var p = null; try { p = JSON.parse(localStorage.getItem('sp_orb_pos') || 'null'); } catch (e) {}
         if (p && typeof p.l === 'number' && typeof p.t === 'number') orbPlace(p.l, p.t);
       } catch (e) {}
       orbTipSide();
@@ -1675,6 +1692,7 @@
   var ti = 0; // 题索引
   function renderTL() {
     try { applyTlPers(); } catch (e) {}
+    var fp0 = $('fx-pick'); if (fp0) fp0.classList.add('hide');
     var q = TL[ti];
     $('flip').classList.remove('flipped');
     $('sc-tag').textContent = q.tag + ' · ' + q.age;
@@ -1751,6 +1769,7 @@
       $('fx-tag').textContent = q.tag + ' · 后果揭晓';
       $('fx-title').textContent = fx.ti;
       $('fx-pet').textContent = '✧ ' + fx.pe;
+      var fp = $('fx-pick'); if (fp) { fp.textContent = '你选了 · ' + pickText; fp.classList.remove('hide'); }
       $('fx-text').textContent = fx.tx;
       var fc = $('fx-chips'); fc.innerHTML = '';
       chips.forEach(function (c) { var s = document.createElement('span'); s.innerHTML = c.replace(/\+(\d)$/, '<b>+$1</b>'); fc.appendChild(s); });
@@ -1810,7 +1829,7 @@
     var box = $('ask-box'); box.innerHTML = '';
     asks.forEach(function (a, i) {
       var d = document.createElement('div'); d.className = 'fld';
-      d.innerHTML = '<label>' + (i + 1) + '. ' + a.q + '</label><textarea id="ask-' + i + '" maxlength="100" placeholder="' + (a.ph || '') + '"></textarea>';
+      d.innerHTML = '<label>' + (i + 1) + '. ' + esc(a.q) + '</label><textarea id="ask-' + i + '" maxlength="100" placeholder="' + esc(a.ph || '') + '"></textarea>';
       box.appendChild(d);
     });
   }
@@ -1906,7 +1925,7 @@
     fillReadout(offline);
     if (dsReady()) llm(sys, user, function (t) { if (t) { try { fillReadout(JSON.parse(t)); } catch (e) {} } }, true);
   }
-  function fillReadout(o) { $('radar-readout').innerHTML = '<b>' + (o.headline || '') + '</b><p>' + (o.text || '') + '</p>'; }
+  function fillReadout(o) { $('radar-readout').innerHTML = '<b>' + esc(o.headline || '') + '</b><p>' + esc(o.text || '') + '</p>'; }
 
   /* ══════ STEP 7 行动规划（AI 流式生成，进度可视） ══════ */
   var COACH = '你是「少年人生规划教练」，把生涯心理学翻译成 10-13 岁孩子听得懂的话。铁律：1)绝不批评历史选择；2)建议具体到今天放学后就能做，禁空话；3)用孩子的爱好做类比载体；4)每条带一个可勾选动作；5)近详远略；6)禁"你应该"，用"你可以试试"。输出严格 JSON：{"now":[{"title":"8字内","detail":"70字内"}×3],"soon":[{"title":"","detail":""}×2],"far":[{"title":"","detail":""}×2],"motto":"12字内"}';
@@ -1934,7 +1953,7 @@
   function renderPlan(o) {
     function sec(box, arr) { var b = $(box); b.innerHTML = '';
       (arr || []).forEach(function (it) { var d = document.createElement('div'); d.className = 'plan-item';
-        d.innerHTML = '<b>□ ' + it.title + '</b><p>' + it.detail + '</p>'; b.appendChild(d); }); }
+        d.innerHTML = '<b><i class="cb"></i>' + esc(it.title) + '</b><p>' + esc(it.detail) + '</p>'; b.appendChild(d); }); }
     sec('pl-now', o.now); sec('pl-soon', o.soon); sec('pl-far', o.far);
     if (o.motto) { $('pl-motto').classList.remove('hide'); $('pl-motto').textContent = '「' + o.motto + '」'; }
     FLOW.plan = o;
@@ -2004,6 +2023,7 @@
   }
   function enterStep(n) {
     FLOW.step = n; AUTO_GEN++; clearTimeout(VOICE._autoT);
+    document.body.classList.toggle('sp-at-sign', n === 8);
     STEPS.forEach(function (id, i) { if (id && $(id)) $(id).classList.toggle('hide', i !== n); });
     $('sdone').classList.add('hide');
     $('navbtn').classList.remove('hide');
@@ -2015,7 +2035,7 @@
     if (n === 4) { buildAsks(function (asks) { renderAsks(asks); $('btn-next').disabled = false; }); }
     if (n === 5) { renderDreams(); }
     if (n === 6) { drawRadar(); $('btn-next').disabled = false; }
-    if (n === 7) { if (FKEY && !$('plan-key').value) $('plan-key').value = FKEY; buildPlan(); $('btn-next').disabled = false; }
+    if (n === 7) { step7UI(); $('btn-next').disabled = false; }
     if (n === 8) { $('con-text').textContent = '填好条款、双方签名后，点「完成签订」'; $('btn-next').textContent = STEP_BTNS[8]; }
     if (n === 1) { updateS1Btn(); }
     else if (n < 8) $('btn-next').textContent = STEP_BTNS[n] || '下一步';
@@ -2099,10 +2119,7 @@
     $('sdone').classList.remove('hide');
     $('navbtn').classList.add('hide');
     var big = FLOW.S.events.filter(function (e) { return e.big; }).length;
-    $('done-summary').innerHTML = '<b>' + FLOW.P.nick + ' 的推演完成 ✓</b><p>走完 ' + TL.length +
-      ' 个时间节点 · 触发 ' + big + ' 个轨迹大事件 · 主攻路线 ' + FLOW.route +
-      ' · 梦想清单 ' + FLOW.dreams.filter(function (d) { return d.on; }).length + ' 项 · 契约已签署</p>' +
-      '<p style="margin-top:6px">' + (FLOW.plan && FLOW.plan.motto ? '「' + FLOW.plan.motto + '」' : '') + '</p>';
+    renderDone(big);
     toast('已保存：' + new Date().toLocaleDateString('zh-CN'));
     mentorSay('恭喜你，训练家！十年的时间线全部走完，推演报告和家庭契约都生成好了。你的星海故事，现在正式启航！');
   }
@@ -2122,6 +2139,12 @@
   window.__ttsTest = function (t) { return new Promise(function (res) { synthSpeak(String(t || '测试'), function () { res(VOICE.synthDead ? 'dead' : 'ok'); }); }); };
   window.__pickZh = function () { pickZhVoice(); return VOICE.zhVoice ? VOICE.zhVoice.lang : ''; };
   window.__voiceSim = function (t) { try { return voiceRoute(t); } catch (e) { return false; } };
+  window.__fillReadout = function (o) { fillReadout(o); };
+  window.__renderPlan = function (o) { renderPlan(o); };
+  window.__renderAsks = function (a) { renderAsks(a); };
+  window.__renderDone = function (nick) { FLOW.P.nick = nick; renderDone(0); };
+  window.__dsTTS = function (t) { return dsTTS(t); };
+  window.__step7ui = function () { step7UI(); };
   window.__setHeard = function (v) { VOICE.heard = v === 'manual' ? 'manual' : 'voice'; };
   window.__narrateQ = function () { try { narrateQuestion(); } catch (e) {} };
   window.__testAsks = function (cb) { try { buildAsks(function (a) { cb(a); }); } catch (e) { cb(null); } };
