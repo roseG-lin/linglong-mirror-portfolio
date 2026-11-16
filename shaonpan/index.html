@@ -558,6 +558,8 @@
     <div class="chips" id="set-tts"><div class="chip on" data-v="on">开</div><div class="chip" data-v="off">关</div></div>
     <label>答完自动进入下一题<i>语音模式下的推进节奏（关掉则全部手动点按钮）</i></label>
     <div class="chips" id="set-auto"><div class="chip on" data-v="on">自动</div><div class="chip" data-v="off">手动</div></div>
+    <label>连续对话<i>开启后：导师说完自动听你说，说完自动识别回复，全程免手点（需 Key）</i></label>
+    <div class="chips" id="set-conv"><div class="chip on" data-v="off">关</div><div class="chip" data-v="on">开</div></div>
     <label>语音自检<i>朗读和识别出问题时，看这里的状态</i></label>
     <div class="set-diag" id="set-diag">打开后自动检测…</div>
     <button class="set-minor" id="set-mic-test" type="button">🎤 测试麦克风（说一句话试试识别）</button>
@@ -678,9 +680,21 @@
     voicePump();
   }
   function voicePump() {
-    if (VOICE.playing || !VOICE.q.length) { if (!VOICE.q.length && VOICE.state === 'speaking') voiceSet('idle'); return; }
+    if (VOICE.playing || !VOICE.q.length) {
+      if (!VOICE.q.length && VOICE.state === 'speaking') voiceSet('idle');
+      if (!VOICE.q.length && !VOICE.playing) autoListen(); // 连续对话：导师说完自动开麦
+      return;
+    }
     var item = VOICE.q.shift(); VOICE.playing = true; voiceSet('speaking');
     voiceSpeak(item.text, function () { VOICE.playing = false; if (item.then) { try { item.then(); } catch (e) {} } voicePump(); });
+  }
+  function autoListen() { // 连续对话模式：导师闭嘴 0.5s 后自动开麦听你说
+    if (!VOICE.conv || !FKEY || !VOICE.on) return;
+    if (VOICE.state === 'listening' || VOICE.playing || VOICE.q.length) return;
+    setTimeout(function () {
+      if (!VOICE.conv || VOICE.playing || VOICE.q.length || VOICE.state === 'listening') return;
+      try { micToggle(); } catch (e) {}
+    }, 500);
   }
   function voiceSpeak(text, done) {
     var clean = String(text).replace(/[✧★⭐#*`>|\[\]{}（）()]/g, '').replace(/\s+/g, ' ').slice(0, 180);
@@ -803,7 +817,7 @@
     if (!FKEY) toast('提示：语音识别需要 DeepSeek Key，没填的话只能打字/点选项');
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       mentorInterrupt();
-      REC.stream = stream; REC.chunks = [];
+      REC.stream = stream; REC.chunks = []; REC.speechSeen = false; REC.silence = 0; REC.emptyTurns = 0;
       var AC = window.AudioContext || window.webkitAudioContext;
       REC.ctx = new AC(); REC.rate = REC.ctx.sampleRate;
       VOICE.ac = REC.ctx; // 记录到诊断
@@ -811,8 +825,16 @@
       var src = REC.ctx.createMediaStreamSource(stream);
       REC.proc = REC.ctx.createScriptProcessor(4096, 1, 1);
       REC.proc.onaudioprocess = function (e) {
-        REC.chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
-        if (REC.chunks.length > 330) stopListen(); // ~30s 上限
+        var d = e.inputBuffer.getChannelData(0);
+        REC.chunks.push(new Float32Array(d));
+        if (VOICE.conv) { // 连续对话：能量 VAD 自动断句——说完（1.3s 静音）自动去识别
+          var sum = 0, step = 8;
+          for (var i = 0; i < d.length; i += step) sum += d[i] * d[i];
+          var rms = Math.sqrt(sum / (d.length / step));
+          if (rms > 0.018) { REC.speechSeen = true; REC.silence = 0; }
+          else if (REC.speechSeen) { REC.silence++; if (REC.silence >= 15) { stopListen(); return; } }
+          if (REC.chunks.length >= 140) stopListen(); // 12s 上限
+        } else if (REC.chunks.length > 330) stopListen(); // 手动模式 30s 上限
       };
       var g = REC.ctx.createGain(); g.gain.value = 0;
       src.connect(REC.proc); REC.proc.connect(g); g.connect(REC.ctx.destination);
@@ -837,6 +859,11 @@
     var mb = $('mic-btn'); if (mb) mb.classList.remove('rec');
     voiceSet('thinking');
     if (!REC.chunks.length) { VOICE.lastMicErr = '没录到声音'; renderDiag(); toast('没录到声音，再试一次'); voiceSet('idle'); return; }
+    if (VOICE.conv && !REC.speechSeen) { // 连续对话空轮：不耗 ASR，静默再听
+      REC.emptyTurns = (REC.emptyTurns || 0) + 1;
+      if (REC.emptyTurns <= 1) toast('没听到你说话，靠近一点试试');
+      voiceSet('idle'); autoListen(); return;
+    }
     if (!FKEY) { VOICE.lastMicErr = '缺 Key'; renderDiag(); toast('语音识别需要 DeepSeek Key（右上角 ⚙️ 可补填）'); voiceSet('idle'); return; }
     var wav = encodeWAV(REC.chunks, rate);
     if (!wav) { toast('录音太短啦'); voiceSet('idle'); return; }
@@ -848,7 +875,9 @@
         voiceSet('idle');
         if (o.ok && o.j && o.j.text) {
           VOICE.lastAsrText = o.j.text; VOICE.lastMicErr = ''; renderDiag();
-          toast('你说：' + o.j.text); voiceRoute(o.j.text);
+          var msg = '你说：' + o.j.text;
+          if (!VOICE.convHint) { VOICE.convHint = true; if (!VOICE.conv) msg += ' · ⚙️ 可开启「连续对话」全自动聊'; }
+          toast(msg); voiceRoute(o.j.text);
         } else if (o.status === 401 || o.status === 403) {
           VOICE.lastMicErr = 'Key 无效或过期'; renderDiag(); toast('Key 无效，右上角 ⚙️ 检查一下');
         } else {
@@ -899,8 +928,7 @@
         var n = normTxt(lb);
         if (n === t || n.indexOf(t) >= 0 || t.indexOf(n) >= 0) { chips[i].click(); return true; }
       }
-      mentorSay('没听清这个选项，再说一次或者直接点屏幕上的选项吧。');
-      return false;
+      // 语音说的不在选项里 → 原样收下（开放回答）
     }
     $('chat-input').value = text; $('chat-send').click(); return true;
   }
@@ -1056,7 +1084,7 @@
         var d = CHAT.data;
         return '好了！让我整理一下你的档案——\n【' + (d.nick || '小伙伴') + ' 的训练家档案】\n' +
           '· ' + (d.age || '?') + ' · ' + (d.grade || '?') + ' · ' + (d.gender || '?') + '\n' +
-          '· 居住：' + (d.city || '?') + '　学业：' + (d.acad || '?') + (d.weakSub && d.weakSub !== '都有点' ? '（' + d.weakSub + '最弱）' : '') + '\n' +
+          '· 居住：' + (d.city || '?') + '　学业：' + (d.acad || '?') + (d.weakSub && ['数学','英语','语文','物理/科学'].indexOf(d.weakSub) >= 0 ? '（' + d.weakSub + '最弱）' : '') + '\n' +
           '· 爱好：' + ((d.hobby || []).join('、') || '未填') + '\n' +
           (d.hobbyDetail ? '· 导师小笔记：' + d.hobbyDetail + '\n' : '') +
           '· 梦想：' + (d.dream || '待发掘') + '　想改变：' + (d.change || '待发掘') + '\n' +
@@ -1161,7 +1189,7 @@
     var inp = $('chat-input'); if (!inp) return;
     var v = inp.value.trim(); if (!v) return;
     var sc = SCRIPT[CHAT.step];
-    if (sc && (sc.type === 'quick' || sc.type === 'multi')) { // 打字也能答选择题：尝试匹配选项
+    if (sc && (sc.type === 'quick' || sc.type === 'multi')) { // 选项只是建议：命中就选，没命中也照收
       var t = normTxt(v), chips = document.querySelectorAll('#chat-quick .qchip');
       for (var i = 0; i < chips.length; i++) {
         var lb = chips[i].textContent.trim();
@@ -1169,10 +1197,8 @@
         var n = normTxt(lb);
         if (n === t || n.indexOf(t) >= 0 || t.indexOf(n) >= 0) { chips[i].click(); return; }
       }
-      toast('可以点下面的选项，或打字和选项一样的词');
-      return;
     }
-    handleAnswer(v);
+    handleAnswer(v); // 开放回答：原样入档，不逼孩子违背真实情况选选项
   });
   $('chat-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('chat-send').click(); } });
   $('mic-btn').addEventListener('click', function () { if (!VOICE.on) voiceOn(); micToggle(); });
@@ -1244,10 +1270,11 @@
   if (voiceTg) voiceTg.addEventListener('click', function () { voiceToggle(!VOICE.on); });
 
   /* ── 设置抽屉（右上角 ⚙️：Key / 导师声音 / 朗读 / 自动推进） ── */
-  var SET = { voiceId: 'stella', auto: true };
+  var SET = { voiceId: 'stella', auto: true, conv: false };
   try { SET.voiceId = localStorage.getItem('sp_set_voice') || 'stella';
-        SET.auto = (localStorage.getItem('sp_set_auto') || 'on') === 'on'; } catch (e) {}
-  VOICE.voiceId = SET.voiceId; VOICE.auto = SET.auto;
+        SET.auto = (localStorage.getItem('sp_set_auto') || 'on') === 'on';
+        SET.conv = (localStorage.getItem('sp_set_conv') || 'off') === 'on'; } catch (e) {}
+  VOICE.voiceId = SET.voiceId; VOICE.auto = SET.auto; VOICE.conv = SET.conv;
   function setChips(id, val) {
     Array.prototype.forEach.call($(id).children, function (c) { c.classList.toggle('on', c.dataset.v === val); });
   }
@@ -1257,6 +1284,7 @@
     setChips('set-voice', SET.voiceId);
     setChips('set-tts', VOICE.on ? 'on' : 'off');
     setChips('set-auto', SET.auto ? 'on' : 'off');
+    setChips('set-conv', SET.conv ? 'on' : 'off');
     renderDiag();
   }
   $('settings-btn').addEventListener('click', openSettings);
@@ -1288,6 +1316,13 @@
     SET.auto = c.dataset.v === 'on'; VOICE.auto = SET.auto; setChips('set-auto', c.dataset.v);
     try { localStorage.setItem('sp_set_auto', c.dataset.v); } catch (err) {}
     toast(SET.auto ? '答完自动进入下一题' : '已切换为手动推进');
+  });
+  $('set-conv').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    SET.conv = c.dataset.v === 'on'; VOICE.conv = SET.conv; setChips('set-conv', c.dataset.v);
+    try { localStorage.setItem('sp_set_conv', c.dataset.v); } catch (err) {}
+    if (SET.conv && !FKEY) toast('连续对话需要 DeepSeek Key 才能识别语音（先填 Key）');
+    else toast(SET.conv ? '连续对话开启：导师说完自动听你说，说完自动识别' : '已关闭连续对话');
   });
   $('set-mic-test').addEventListener('click', function () { // 一键测麦：录→识别→结果回填自检面板
     $('settings').classList.add('hide');
