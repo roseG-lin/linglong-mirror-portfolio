@@ -391,6 +391,9 @@
   #set-key-clear, #set-mic-test { min-height:44px; }
   .sp-at-sign .brand-mini { display:none; }
   .cheer { color:#FFD98A; font-size:13px; margin-top:6px; }
+  .parent-note { margin-top:8px; font-size:12.5px; color:#9DB8E8; text-align:left; }
+  .parent-note summary { cursor:pointer; color:#7FC0FF; }
+  .parent-note div { padding:6px 2px; line-height:1.6; }
   #fx-continue { margin-top:16px; }
 </style>
 </head>
@@ -629,14 +632,16 @@
     if (!dsReady()) return cb(null);
     window.__llmCalls = (window.__llmCalls || 0) + 1;
     if (window.__LLM_OFF) return cb(null);
-    var cbw = function (t) { if (cbw.d) return; cbw.d = 1; clearTimeout(cbw.t); cb(t); };
+    if (BUDGET.tripped || BUDGET.wait > 12000 || BUDGET.fail >= 3) { budgetTrip(); cb(null); return; }
+    var t0 = Date.now();
+    var cbw = function (t) { if (cbw.d) return; cbw.d = 1; clearTimeout(cbw.t); budgetOnDone(Date.now() - t0, !t); cb(t); };
     cbw.t = setTimeout(function () { llmHide(); cbw(null); }, 15000); // 网络悬挂兜底：别让界面等一个永远不来的回复
     llmShow();
     dsPost('/v1/chat/completions', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 800, stream: !json,
         response_format: json ? { type: 'json_object' } : undefined,
-        messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
+        messages: [{ role: 'system', content: sys + REDLINE_TXT }, { role: 'user', content: user }] })
     }).then(function (r) { return r.json().then(function (j) { return { raw: r, j: j }; }); })
       .then(function (o) {
         if (o.j.error) { llmHide(); return cbw(null); }
@@ -650,13 +655,15 @@
     if (!dsReady()) return done(null);
     window.__llmCalls = (window.__llmCalls || 0) + 1;
     if (window.__LLM_OFF) return done(null);
-    var donew = function (t) { if (donew.d) return; donew.d = 1; clearTimeout(donew.t); done(t); };
+    if (BUDGET.tripped || BUDGET.wait > 12000 || BUDGET.fail >= 3) { budgetTrip(); done(null); return; }
+    var t0s = Date.now();
+    var donew = function (t) { if (donew.d) return; donew.d = 1; clearTimeout(donew.t); budgetOnDone(Date.now() - t0s, !t); done(t); };
     donew.t = setTimeout(function () { llmHide(); donew(null); }, 20000); // 流式悬挂兜底：触发 STEP7 离线版回退
     llmShow();
     dsPost('/v1/chat/completions', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 500, stream: true,
-        messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
+        messages: [{ role: 'system', content: sys + REDLINE_TXT }, { role: 'user', content: user }] })
     }).then(function (r) {
       var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
       function pump() {
@@ -982,6 +989,7 @@
     VOICE.heard = 'voice'; VOICE.viaVoice = true; // 语音输入：恢复对话播报；本次路由触发的点击不算手动
     setTimeout(function () { VOICE.viaVoice = false; }, 120);
     var t = normTxt(text);
+    if (!t) return false; // 空输入：绝不误触任何控件
     if (t === '继续' || t === '下一题' || t === '下一步' || t === '好的继续' || t === '继续下一题') {
       var b0 = $('btn-next'); if (b0 && !b0.disabled && $('navbtn') && !$('navbtn').classList.contains('hide')) { b0.click(); return true; }
     }
@@ -1119,7 +1127,7 @@
         '\n原题面：' + JSON.stringify(tl.map(function (q) { return { t: q.title, d: typeof q.desc === 'string' ? q.desc : '' }; }));
       llm(sys, user, function (txt) {
         var o = null; try { o = JSON.parse(txt); } catch (e) {}
-        if (o && o.items && o.items.length >= tl.length && window.__FLOW) {
+        if (o && o.items && o.items.length >= tl.length && window.__FLOW && o.items.every(function (x) { return !!sanitizeOut(String((x && x.title) || '') + String((x && x.desc) || '')); })) {
           window.__FLOW.S.tlPers = o.items.slice(0, tl.length).map(function (x) {
             return { title: String(x && x.title || '').slice(0, 24), desc: String(x && x.desc || '').slice(0, 80) };
           });
@@ -1144,11 +1152,24 @@
   /* ══════ STEP 1 聊天式建档 ══════ */
   var CHAT = { step: 0, data: {}, done: false, spoke: -1, curId: 'nick', cur: null, qgenP: null };
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var REDLINE = ['差生', '留级生', '垫底', '拖后腿', '没出息', '不争气', '太笨', '很笨', '蠢货', '跟不上别人', '落后于别人', '被人落下'];
+  var REDLINE_TXT = '\n【红线·最高优先级】这个孩子可能有学业困难或特殊经历（如留级，TA 和家人把这看作「困难模式开局」）。任何输出里：绝不使用负面标签描述孩子（差生/留级生/垫底/拖后腿/没出息/太笨/跟不上别人 等词一律禁止）；绝不把TA的弱点与其他孩子比较；学业困难只能以「正在成长、可以一步步补上」的成长叙事出现；绝不批评历史选择。违反任何一条的输出都不可用。';
+  function sanitizeOut(s) { if (!s) return null; var t = String(s); for (var i = 0; i < REDLINE.length; i++) { if (t.indexOf(REDLINE[i]) >= 0) return null; } return t; }
+  var BUDGET = { wait: 0, fail: 0, tripped: false, toastShown: false };
+  function budgetTrip() { if (!BUDGET.tripped) { BUDGET.tripped = true; if (!BUDGET.toastShown) { BUDGET.toastShown = true; toast('导师切到离线模式，内容照常，不影响使用'); } } }
+  function budgetOnDone(ms, failed) {
+    if (BUDGET.tripped) return;
+    if (failed) BUDGET.fail++; else BUDGET.wait += ms;
+    if (BUDGET.wait > 12000 || BUDGET.fail >= 3) budgetTrip();
+  }
   function renderDone(big) {
     $('done-summary').innerHTML = '<b>' + esc(FLOW.P.nick) + ' 的推演完成 ✓</b><p>走完 ' + TL.length +
       ' 个时间节点 · 触发 ' + big + ' 个轨迹大事件 · 主攻路线 ' + FLOW.route +
       ' · 梦想清单 ' + FLOW.dreams.filter(function (d) { return d.on; }).length + ' 项 · 契约已签署</p>' +
-      '<p style="margin-top:6px">' + (FLOW.plan && FLOW.plan.motto ? '「' + esc(FLOW.plan.motto) + '」' : '') + '</p>';
+      '<p style="margin-top:6px">' + (FLOW.plan && FLOW.plan.motto ? '「' + esc(FLOW.plan.motto) + '」' : '') + '</p>' +
+      '<details class="parent-note"><summary>给爸爸妈妈的一封信（点开看）</summary><div>' +
+      esc(FLOW.P.nick) + ' 的推演主攻了 ' + (FLOW.route || '?') + ' 路线，座右铭「' + esc((FLOW.plan && FLOW.plan.motto) || '') + '」。' +
+      '建议前三天由家长陪同孩子执行契约，之后每周日一起回看完成情况；三周后如果习惯成形，请兑现约定好的奖励。</div></details>';
   }
   function step7UI() { if (FKEY && !$('plan-key').value) $('plan-key').value = FKEY; var kr = $('plan-keyrow'); if (kr) kr.classList.toggle('hide', dsReady()); buildPlan(); }
   function personalizeRoutes() {
@@ -1162,7 +1183,7 @@
       ['A', 'B', 'C'].forEach(function (k, i) {
         var t = String(o[k] || '').slice(0, 60);
         var card = box.children[i];
-        if (t && t.length >= 6 && card) { var d = card.querySelector('.rdesc'); if (d) d.textContent = t; }
+        if (t && t.length >= 6 && sanitizeOut(t) && card) { var d = card.querySelector('.rdesc'); if (d) d.textContent = t; }
       });
     }, true);
   }
@@ -1174,7 +1195,7 @@
       var o = null; try { o = JSON.parse(txt); } catch (e) {}
       var t = String(o && o.tip || '').slice(0, 50);
       var el = $('dream-tip');
-      if (t && t.length >= 6 && el) el.textContent = t;
+      if (t && t.length >= 6 && sanitizeOut(t) && el) el.textContent = t;
     }, true);
   }
   function personalizeDone(big) {
@@ -1184,11 +1205,21 @@
     llm(sys, user, function (txt) {
       var o = null; try { o = JSON.parse(txt); } catch (e) {}
       var t = String(o && o.cheer || '').slice(0, 80);
-      if (!t || t.length < 6) return;
+      if (!t || t.length < 6 || !sanitizeOut(t)) return;
       var p = document.createElement('p'); p.className = 'cheer'; p.textContent = '⭐ ' + t;
       var box = $('done-summary'); if (box) box.appendChild(p);
       mentorSay(t);
     }, true);
+  }
+  function saveArchive(big) {
+    var payload = null;
+    try { payload = JSON.stringify({ v: 1, at: Date.now(), profile: FLOW.P, attrs: FLOW.S.attrs, events: FLOW.S.events, route: FLOW.route, asks: FLOW.asks, dreams: FLOW.dreams.filter(function (d) { return d.on; }), radar: FLOW.radar, plan: FLOW.plan, contract: contractText() }); } catch (e) {}
+    if (!payload) { toast('报告生成出错，请截图保存这一页'); return false; }
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try { localStorage.setItem('shaonpan_flow_v1', payload); return true; } catch (e) {}
+    }
+    toast('报告没能存到本机，请截图保存这一页');
+    return false;
   }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; } // 问法变体随机抽
   var SCRIPT = [
@@ -1284,6 +1315,7 @@
         llm(sys, user, function (txt) {
           if (done) return; done = true; clearTimeout(to);
           var q = null; try { q = JSON.parse(txt); } catch (e) {}
+          if (q && !sanitizeOut(String(q.q || ''))) q = null;
           resolve(qgenValid(q, remaining) ? q : null);
         }, true);
       } catch (e) { if (!done) { done = true; clearTimeout(to); resolve(null); } }
@@ -1862,7 +1894,7 @@
     var sys = '你是「少年人生档案补全官」。基于档案和已答内容，提出 2 个最能补全画像缺口的问题（JSON 数组 [{"q":"问题","ph":"输入提示"}]），口吻亲切、适合10-13岁孩子、每个问题一个具体切口。';
     var user = '档案：' + JSON.stringify({ profile: FLOW.P, attrs: FLOW.S.attrs, tags: FLOW.S.tags });
     if (dsReady()) { llm(sys, user, function (txt) {
-      if (txt) { try { var arr = JSON.parse(txt); if (arr.length >= 1) picks = arr.slice(0, 2).map(function (x) { return { q: x.q, ph: x.ph }; }); } catch (e) {} }
+      if (txt) { try { var arr = JSON.parse(txt); if (arr.length >= 1) { var farr = arr.filter(function (x) { return !!sanitizeOut(String((x && x.q) || '')); }); if (farr.length >= 1) picks = farr.slice(0, 2).map(function (x) { return { q: x.q, ph: x.ph }; }); } } catch (e) {} }
       cb(picks); }, true); } else cb(picks);
   }
   function renderAsks(asks) {
@@ -1966,7 +1998,7 @@
     fillReadout(offline);
     if (dsReady()) llm(sys, user, function (t) { if (t) { try { fillReadout(JSON.parse(t)); } catch (e) {} } }, true);
   }
-  function fillReadout(o) { $('radar-readout').innerHTML = '<b>' + esc(o.headline || '') + '</b><p>' + esc(o.text || '') + '</p>'; }
+  function fillReadout(o) { if (!sanitizeOut(String((o && o.headline) || '') + String((o && o.text) || ''))) return; $('radar-readout').innerHTML = '<b>' + esc(o.headline || '') + '</b><p>' + esc(o.text || '') + '</p>'; }
 
   /* ══════ STEP 7 行动规划（AI 流式生成，进度可视） ══════ */
   var COACH = '你是「少年人生规划教练」，把生涯心理学翻译成 10-13 岁孩子听得懂的话。铁律：1)绝不批评历史选择；2)建议具体到今天放学后就能做，禁空话；3)用孩子的爱好做类比载体；4)每条带一个可勾选动作；5)近详远略；6)禁"你应该"，用"你可以试试"。输出严格 JSON：{"now":[{"title":"8字内","detail":"70字内"}×3],"soon":[{"title":"","detail":""}×2],"far":[{"title":"","detail":""}×2],"motto":"12字内"}';
@@ -1991,7 +2023,7 @@
         { title: '梦想清单对齐', detail: '记住盘点页那个月收入目标数字。它不是吓你，是给你 12 年时间去挣——从现在每攒下的一点专注、每补上的一个漏洞开始复利。' } ],
       motto: route === 'C' ? '你是拿枪的人，不是被瞄准的' : route === 'B' ? '热爱不吃饭，作品才吃' : '你不学，有人替你学；你不要的位子，有人抢着要' };
   }
-  function renderPlan(o) {
+  function renderPlan(o) { if (!sanitizeOut(JSON.stringify(o || {}))) return;
     function sec(box, arr) { var b = $(box); b.innerHTML = '';
       (arr || []).forEach(function (it) { var d = document.createElement('div'); d.className = 'plan-item';
         d.innerHTML = '<b><i class="cb"></i>' + esc(it.title) + '</b><p>' + esc(it.detail) + '</p>'; b.appendChild(d); }); }
@@ -2152,10 +2184,7 @@
     else toast('长按上方文字手动复制');
   });
   function finishFlow() {
-    try { localStorage.setItem('shaonpan_flow_v1', JSON.stringify({ v: 1, at: Date.now(),
-      profile: FLOW.P, attrs: FLOW.S.attrs, events: FLOW.S.events, route: FLOW.route,
-      asks: FLOW.asks, dreams: FLOW.dreams.filter(function (d) { return d.on; }),
-      radar: FLOW.radar, plan: FLOW.plan, contract: contractText() })); } catch (e) {}
+    saveArchive(big);
     STEPS.forEach(function (id) { if (id) $(id).classList.add('hide'); });
     $('sdone').classList.remove('hide');
     $('navbtn').classList.add('hide');
@@ -2181,6 +2210,10 @@
   window.__ttsTest = function (t) { return new Promise(function (res) { synthSpeak(String(t || '测试'), function () { res(VOICE.synthDead ? 'dead' : 'ok'); }); }); };
   window.__pickZh = function () { pickZhVoice(); return VOICE.zhVoice ? VOICE.zhVoice.lang : ''; };
   window.__voiceSim = function (t) { try { return voiceRoute(t); } catch (e) { return false; } };
+  window.__sanitize = function (s) { return sanitizeOut(s); };
+  window.__BUDGET = BUDGET;
+  window.__finishSave = function (big, nick) { FLOW.P.nick = nick || FLOW.P.nick; return saveArchive(big); };
+  window.__pDone = function (big) { personalizeDone(big); };
   window.__fillReadout = function (o) { fillReadout(o); };
   window.__renderPlan = function (o) { renderPlan(o); };
   window.__renderAsks = function (a) { renderAsks(a); };
