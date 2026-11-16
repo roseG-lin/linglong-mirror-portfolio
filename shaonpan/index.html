@@ -334,12 +334,35 @@
   .qchip.go { border-color:rgba(52,211,153,.55); color:#34D399; font-weight:700; }
   #chat-row { display:flex; gap:8px; align-items:center; }
   #chat-row input { flex:1; min-width:0; }
-  #mic-btn { flex:0 0 auto; width:48px; height:48px; border-radius:50%; border:1px solid #2A4A8F;
-    background:rgba(14,26,58,.85); font-size:20px; cursor:pointer; padding:0; transition:all .2s; }
+  #mic-btn { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:1px solid #2A4A8F;
+    background:rgba(14,26,58,.85); font-size:19px; cursor:pointer; padding:0; transition:all .2s; }
   #mic-btn.rec { background:rgba(245,166,35,.3); border-color:var(--gold); animation:voRipple 1s ease-out infinite; }
-  #chat-send { flex:0 0 auto; min-height:48px; padding:0 18px; border-radius:12px; border:0;
+  #chat-send { flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:12px; border:0;
     background:linear-gradient(135deg,#2B82F7,#1D5EDB); color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
   #chat-send:active { transform:scale(.94); }
+  #chat-input.keymode { background:#fff !important; color:#000 !important; border:2px solid #1D70F5 !important; }
+  /* ══════ 设置抽屉 ══════ */
+  #settings { position:fixed; inset:0; z-index:30; background:rgba(4,9,24,.62); }
+  #settings.hide { display:none !important; }
+  .set-card { position:absolute; top:0; right:0; bottom:0; width:min(320px,86vw);
+    background:rgba(10,20,44,.97); border-left:1px solid rgba(116,176,250,.35);
+    padding:18px 16px 30px; overflow-y:auto; animation:drawerIn .3s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes drawerIn { from { transform:translateX(40px); opacity:0; } to { transform:none; opacity:1; } }
+  .set-head { display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:800; color:#E8F0FF; margin-bottom:6px; }
+  #set-close { width:32px; height:32px; border-radius:50%; border:1px solid #2A4A8F;
+    background:rgba(20,32,66,.85); color:#9DB8E8; font-size:14px; cursor:pointer; padding:0; }
+  .set-card label { display:block; font-size:12.5px; color:#BFD9FF; margin:16px 0 8px; font-weight:600; }
+  .set-card label i { font-style:normal; color:#5E76A8; font-size:11px; margin-left:4px; display:block; margin-top:3px; font-weight:400; }
+  .set-keyrow { display:flex; gap:8px; }
+  .set-keyrow input { flex:1; min-width:0; background:#fff !important; color:#000 !important;
+    border:2px solid #1D70F5 !important; font-size:15px; }
+  .set-keyrow button { flex:0 0 auto; min-height:44px; padding:0 16px; border-radius:12px; border:0;
+    background:linear-gradient(135deg,#F5A623,#DB8B0E); color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
+  .set-minor { margin-top:8px; width:100%; min-height:38px; border-radius:10px; border:1px solid #2A4A8F;
+    background:rgba(20,32,66,.7); color:#9DB8E8; font-size:12.5px; cursor:pointer; }
+  .set-note { font-size:11px; color:#5E76A8; margin-top:16px; line-height:1.7; }
+  #settings-btn { flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid #2A4A8F;
+    background:rgba(14,26,58,.85); font-size:15px; cursor:pointer; line-height:1; padding:0; }
 </style>
 </head>
 <body>
@@ -371,6 +394,7 @@
   <div class="prog" id="prog"></div>
   <div class="pt" id="pt">1/8</div>
   <button id="voice-tg" type="button" aria-label="语音开关">🔇</button>
+  <button id="settings-btn" type="button" aria-label="设置">⚙️</button>
 </div>
 <div id="app">
   <!-- STEP 1 档案 -->
@@ -498,6 +522,21 @@
   <button class="next" id="btn-next">下一步</button>
 </div>
 <div class="brand-mini">www.remifei.cn/shaonpan · 少年人生沙盘</div>
+<div id="settings" class="hide">
+  <div class="set-card">
+    <div class="set-head"><span>⚙️ 设置</span><button id="set-close" type="button">✕</button></div>
+    <label>DeepSeek API Key<i>选填：解锁 AI 定制出题 + stella 高音质朗读 + 语音识别。只存手机内存，关页即失。</i></label>
+    <div class="set-keyrow"><input type="password" id="set-key" placeholder="sk-…"><button id="set-key-save" type="button">保存</button></div>
+    <button class="set-minor" id="set-key-clear" type="button">清除已填的 Key</button>
+    <label>导师声音<i>填 Key 后生效（无 Key 用系统音）</i></label>
+    <div class="chips" id="set-voice"><div class="chip on" data-v="stella">stella · 女声</div><div class="chip" data-v="tide">tide · 男声</div></div>
+    <label>导师朗读</label>
+    <div class="chips" id="set-tts"><div class="chip on" data-v="on">开</div><div class="chip" data-v="off">关</div></div>
+    <label>答完自动进入下一题<i>语音模式下的推进节奏（关掉则全部手动点按钮）</i></label>
+    <div class="chips" id="set-auto"><div class="chip on" data-v="on">自动</div><div class="chip" data-v="off">手动</div></div>
+    <p class="set-note">声音和推进偏好会记住（Key 除外——安全起见只存内存，不落盘）。</p>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -630,7 +669,7 @@
     if (VOICE.ttsCache[text]) return Promise.resolve(VOICE.ttsCache[text]);
     return fetch('https://api.deepseek.com/v1/tools/tts', { method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + FKEY },
-      body: JSON.stringify({ text: text, voice_id: 'stella', format: 'wav' }) })
+      body: JSON.stringify({ text: text, voice_id: VOICE.voiceId || 'stella', format: 'wav' }) })
       .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
       .then(function (b) { var u = URL.createObjectURL(b); VOICE.ttsCache[text] = u; return u; })
       .catch(function () { return null; });
@@ -669,8 +708,8 @@
     if (on === VOICE.on) return;
     if (on) voiceOn(); else { VOICE.on = false; voiceUI(); mentorInterrupt(); }
   }
-  function autoNext(delay) { // 语音主导推进：仅在语音开启时自动点「下一步」
-    if (!VOICE.on) return;
+  function autoNext(delay) { // 语音主导推进：语音开启且未选手动时自动点「下一步」
+    if (!VOICE.on || VOICE.auto === false) return;
     clearTimeout(VOICE._autoT);
     VOICE._autoT = setTimeout(function () {
       var b = $('btn-next'); if (b && !b.disabled) b.click();
@@ -835,7 +874,7 @@
   }
 
   /* ══════ STEP 1 聊天式建档 ══════ */
-  var CHAT = { step: 0, data: {}, done: false, spoke: -1 };
+  var CHAT = { step: 0, data: {}, done: false, spoke: -1, curId: 'nick' };
   var SCRIPT = [
     { id: 'nick', ai: function () { return '嗨！我是你的星海导师⭐ 在开始推演之前，我想先认识你。你叫什么名字呀？（或者给自己起个超酷的代号！）'; }, type: 'text', placeholder: '输入你的名字或代号…' },
     { id: 'age', ai: function () { return (CHAT.data.nick || '小伙伴') + '，好名字！你今年几岁了？'; }, type: 'quick', opts: ['9岁', '10岁', '11岁', '12岁', '13岁'] },
@@ -849,8 +888,8 @@
     { id: 'change', ai: function () { var d = CHAT.data.dream; return (d ? '「' + d + '」，有想法！' : '') + '那如果给你一个愿望，可以改变现在生活里的一件事，你最想改变什么？'; }, type: 'text', placeholder: '比如：妈妈别催我了 / 想有更多时间玩游戏…' },
     { id: 'parentSay', ai: function () { return '哈哈了解了。那爸妈最常对你说的一句话是什么？'; }, type: 'quick', opts: ['快去写作业', '别玩手机了', '你看看别人家孩子', '我们都是为你好'] },
     { id: 'strength', ai: function () { return CHAT.data.parentSay === '你看看别人家孩子' ? '哎，这句话很多孩子都听过。但我想听听你自己怎么评价自己——你觉得自己最大的优点是什么？' : '好的。那你觉得自己最大的优点是什么？凭直觉选！'; }, type: 'quick', opts: ['我很聪明', '我有想象力', '我人缘好', '我很能坚持', '我不太确定'] },
-    { id: 'keyAsk', ai: function () { return '谢谢你跟我说了这么多！如果想让 AI 导师更聪明地为你定制后面的推演，可以填一个 DeepSeek API Key（问爸爸妈妈要）。不填也能玩！'; }, type: 'quick', opts: ['有，我来填', '没有，跳过'] },
-    { id: 'keyInput', ai: function () { return '把 Key 粘贴到这里（只存手机内存，关掉就消失，很安全）：'; }, type: 'text', placeholder: 'sk-…', skipIf: function () { return CHAT.data.keyAsk !== '有，我来填'; } },
+    { id: 'keyAsk', ai: function () { return '谢谢你跟我说了这么多！如果想让 AI 导师更聪明地为你定制后面的推演，可以填一个 DeepSeek API Key（问爸爸妈妈要，右上角 ⚙️ 也能随时填）。不填也能玩！'; }, type: 'quick', opts: ['有，我来填', '没有，跳过'], skipIf: function () { return !!FKEY; } },
+    { id: 'keyInput', ai: function () { return '把 Key 粘贴到这里（只存手机内存，关掉就消失，很安全）：'; }, type: 'text', placeholder: 'sk-…', skipIf: function () { return !!FKEY || CHAT.data.keyAsk !== '有，我来填'; } },
     { id: 'done', ai: function () {
         var d = CHAT.data;
         return '好了！让我整理一下你的档案——\n【' + (d.nick || '小伙伴') + ' 的训练家档案】\n' +
@@ -911,12 +950,13 @@
       }
       if (inp) inp.placeholder = '也可以直接打字…';
     } else if (sc.type === 'text') {
-      if (inp) { inp.placeholder = sc.placeholder || '输入你的回答…'; inp.value = ''; }
+      if (inp) { inp.placeholder = sc.placeholder || '输入你的回答…'; inp.value = ''; inp.classList.toggle('keymode', sc.id === 'keyInput'); }
     }
   }
   function advanceChat() {
     var sc = SCRIPT[CHAT.step];
     while (sc && sc.skipIf && sc.skipIf()) { CHAT.step++; sc = SCRIPT[CHAT.step]; }
+    CHAT.curId = sc ? sc.id : 'done';
     if (!sc) return;
     showTyping();
     setTimeout(function () {
@@ -941,6 +981,10 @@
     addMsg('kid', ans);
     if (sc.id === 'hobby') CHAT.data.hobby = String(ans).split(',').map(function (x) { return x.trim(); });
     else CHAT.data[sc.id] = ans;
+    if (sc.id === 'keyInput' && String(ans).trim().indexOf('sk-') === 0) { // Key 即时生效（导师当场换好声音）
+      FKEY = String(ans).trim();
+      toast('Key 已生效！导师音质升级 + 语音识别解锁');
+    }
     var q = $('chat-quick'); if (q) q.innerHTML = '';
     var inp = $('chat-input'); if (inp) inp.value = '';
     CHAT.step++;
@@ -973,6 +1017,52 @@
   if (voiceOrb) voiceOrb.addEventListener('click', function () { if (!VOICE.on) voiceOn(); else micToggle(); });
   var voiceTg = $('voice-tg');
   if (voiceTg) voiceTg.addEventListener('click', function () { voiceToggle(!VOICE.on); });
+
+  /* ── 设置抽屉（右上角 ⚙️：Key / 导师声音 / 朗读 / 自动推进） ── */
+  var SET = { voiceId: 'stella', auto: true };
+  try { SET.voiceId = localStorage.getItem('sp_set_voice') || 'stella';
+        SET.auto = (localStorage.getItem('sp_set_auto') || 'on') === 'on'; } catch (e) {}
+  VOICE.voiceId = SET.voiceId; VOICE.auto = SET.auto;
+  function setChips(id, val) {
+    Array.prototype.forEach.call($(id).children, function (c) { c.classList.toggle('on', c.dataset.v === val); });
+  }
+  function openSettings() {
+    $('settings').classList.remove('hide');
+    $('set-key').value = FKEY || '';
+    setChips('set-voice', SET.voiceId);
+    setChips('set-tts', VOICE.on ? 'on' : 'off');
+    setChips('set-auto', SET.auto ? 'on' : 'off');
+  }
+  $('settings-btn').addEventListener('click', openSettings);
+  $('set-close').addEventListener('click', function () { $('settings').classList.add('hide'); });
+  $('settings').addEventListener('click', function (e) { if (e.target === $('settings')) $('settings').classList.add('hide'); });
+  $('set-key-save').addEventListener('click', function () {
+    var v = $('set-key').value.trim();
+    if (!v) { toast('粘贴 sk- 开头的 Key，或点「清除」'); return; }
+    FKEY = v; $('set-key').value = '';
+    $('settings').classList.add('hide');
+    toast(v.indexOf('sk-') === 0 ? 'Key 已生效！AI 定制 + 高音质朗读 + 语音识别已解锁' : '已保存（正规 Key 以 sk- 开头）');
+    mentorSay('收到！从现在开始，我用最好的声音陪你，语音识别也解锁了。');
+  });
+  $('set-key').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('set-key-save').click(); } });
+  $('set-key-clear').addEventListener('click', function () { FKEY = ''; $('set-key').value = ''; toast('Key 已清除'); });
+  $('set-voice').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    SET.voiceId = c.dataset.v; VOICE.voiceId = c.dataset.v; setChips('set-voice', c.dataset.v);
+    try { localStorage.setItem('sp_set_voice', c.dataset.v); } catch (err) {}
+    toast('导师声音：' + (c.dataset.v === 'stella' ? 'stella 女声' : 'tide 男声'));
+  });
+  $('set-tts').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    voiceToggle(c.dataset.v === 'on');
+    setChips('set-tts', VOICE.on ? 'on' : 'off');
+  });
+  $('set-auto').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    SET.auto = c.dataset.v === 'on'; VOICE.auto = SET.auto; setChips('set-auto', c.dataset.v);
+    try { localStorage.setItem('sp_set_auto', c.dataset.v); } catch (err) {}
+    toast(SET.auto ? '答完自动进入下一题' : '已切换为手动推进');
+  });
   // 首次触摸自动开语音（满足 iOS 音频手势要求）
   document.addEventListener('pointerdown', function once() {
     document.removeEventListener('pointerdown', once, true);
@@ -1476,7 +1566,7 @@
     if (n === 4) { buildAsks(function (asks) { renderAsks(asks); $('btn-next').disabled = false; }); }
     if (n === 5) { renderDreams(); }
     if (n === 6) { drawRadar(); $('btn-next').disabled = false; }
-    if (n === 7) { buildPlan(); $('btn-next').disabled = false; }
+    if (n === 7) { if (FKEY && !$('plan-key').value) $('plan-key').value = FKEY; buildPlan(); $('btn-next').disabled = false; }
     if (n === 8) { $('con-text').textContent = '填好条款、双方签名后，点「完成签订」'; $('btn-next').textContent = STEP_BTNS[8]; }
     if (n === 1) { updateS1Btn(); }
     else if (n < 8) $('btn-next').textContent = STEP_BTNS[n] || '下一步';
@@ -1569,6 +1659,7 @@
   $('restart').addEventListener('click', function () { location.reload(); });
 
   window.__VOICE = VOICE; window.__CHAT = CHAT; window.__FLOW = FLOW;
+  window.__getFKEY = function () { return FKEY; };
   window.__voiceSim = function (t) { try { return voiceRoute(t); } catch (e) { return false; } };
 
   /* ── 启动 ── */
