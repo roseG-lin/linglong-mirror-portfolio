@@ -665,6 +665,7 @@
      ASR: 麦克风 PCM WAV → DeepSeek /v1/tools/asr → voiceRoute 路由到当前阶段 */
   var VOICE = { on: false, state: 'idle', log: [], q: [], playing: false, spent: 0, ttsCache: {}, _autoT: 0, _curAudio: null, lastAutoDelay: 0,
     unlocked: false, synthDead: false, zhVoice: null, micOk: null, lastMicErr: '', lastAsrText: '', lastEngine: 'none', ac: null, dsFail: 0,
+    lastSayAt: 0, playDelayUntil: 0,
     synth: ('speechSynthesis' in window) ? speechSynthesis : null,       // TTS 引擎接缝（测试可注入 mock）
     U: ('SpeechSynthesisUtterance' in window) ? SpeechSynthesisUtterance : null };
   var REC = { chunks: [], stream: null, ctx: null, proc: null, rate: 44100 };
@@ -675,24 +676,33 @@
   function mentorSay(text, opts) {
     if (!text) { if (opts && opts.then) opts.then(); return; }
     VOICE.log.push(String(text));
+    VOICE.lastSayAt = Date.now(); // 自动开麦的“导师安静期”从最后一次说话算起
     if (!VOICE.on) { if (opts && opts.then) opts.then(); return; }
     VOICE.q.push({ text: String(text), then: opts && opts.then });
     voicePump();
   }
   function voicePump() {
-    if (VOICE.playing || !VOICE.q.length) {
-      if (!VOICE.q.length && VOICE.state === 'speaking') voiceSet('idle');
-      if (!VOICE.q.length && !VOICE.playing) autoListen(); // 连续对话：导师说完自动开麦
+    if (VOICE.playing) return;
+    if (!VOICE.q.length) {
+      if (VOICE.state === 'speaking') voiceSet('idle');
+      autoListen(); // 连续对话：导师说完自动开麦
       return;
     }
+    var gap = (VOICE.playDelayUntil || 0) - Date.now(); // 刚关麦：等设备切回扬声器再开口
+    if (gap > 0) { setTimeout(voicePump, gap + 30); return; }
     var item = VOICE.q.shift(); VOICE.playing = true; voiceSet('speaking');
     voiceSpeak(item.text, function () { VOICE.playing = false; if (item.then) { try { item.then(); } catch (e) {} } voicePump(); });
   }
-  function autoListen() { // 连续对话模式：导师闭嘴 0.5s 后自动开麦听你说
+  function autoListen() { // 连续对话：等导师彻底安静 2.5s 才开麦——绝不和它的声音抢麦克风
     if (!VOICE.conv || !FKEY || !VOICE.on) return;
     if (VOICE.state === 'listening' || VOICE.playing || VOICE.q.length) return;
+    if (Date.now() - (VOICE.lastSayAt || 0) < 2500) { // 导师可能还有话在路上（打字延迟等）
+      setTimeout(function () { autoListen(); }, 800);
+      return;
+    }
     setTimeout(function () {
-      if (!VOICE.conv || VOICE.playing || VOICE.q.length || VOICE.state === 'listening') return;
+      if (!VOICE.conv || !VOICE.on || VOICE.playing || VOICE.q.length) return;
+      if (Date.now() - (VOICE.lastSayAt || 0) < 2500) return; // 又开口了：放弃本次，等下一次排空
       try { micToggle(); } catch (e) {}
     }, 500);
   }
@@ -856,6 +866,7 @@
     if (VOICE.state !== 'listening') return;
     var rate = REC.rate;
     try { REC.proc && REC.proc.disconnect(); REC.stream.getTracks().forEach(function (t) { t.stop(); }); REC.ctx.close(); } catch (e) {}
+    VOICE.playDelayUntil = Date.now() + 350; // 关麦→开口：给设备切回扬声器的间隙（真机静音保险）
     var mb = $('mic-btn'); if (mb) mb.classList.remove('rec');
     voiceSet('thinking');
     if (!REC.chunks.length) { VOICE.lastMicErr = '没录到声音'; renderDiag(); toast('没录到声音，再试一次'); voiceSet('idle'); return; }
@@ -1933,6 +1944,7 @@
   window.__VOICE = VOICE; window.__CHAT = CHAT; window.__FLOW = FLOW;
   window.__getFKEY = function () { return FKEY; };
   window.__getTL = function () { return TL; };
+  window.__say = function (t) { mentorSay(String(t || '')); };
   window.__ttsTest = function (t) { return new Promise(function (res) { synthSpeak(String(t || '测试'), function () { res(VOICE.synthDead ? 'dead' : 'ok'); }); }); };
   window.__pickZh = function () { pickZhVoice(); return VOICE.zhVoice ? VOICE.zhVoice.lang : ''; };
   window.__voiceSim = function (t) { try { return voiceRoute(t); } catch (e) { return false; } };
