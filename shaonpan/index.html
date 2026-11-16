@@ -616,10 +616,10 @@
 
   /* ── LLM 客户端 v2（流式+进度可视化） ── */
   function llm(sys, user, cb, json) {
-    if (!FKEY) return cb(null);
+    if (!dsReady()) return cb(null);
     llmShow();
-    fetch('https://api.deepseek.com/v1/chat/completions', { method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + FKEY },
+    dsPost('/v1/chat/completions', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 800, stream: !json,
         response_format: json ? { type: 'json_object' } : undefined,
         messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
@@ -633,10 +633,10 @@
       .catch(function () { llmHide(); cb(null); });
   }
   function llmStreamCall(sys, user, onChunk, done) {
-    if (!FKEY) return done(null);
+    if (!dsReady()) return done(null);
     llmShow();
-    fetch('https://api.deepseek.com/v1/chat/completions', { method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + FKEY },
+    dsPost('/v1/chat/completions', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 500, stream: true,
         messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
     }).then(function (r) {
@@ -669,6 +669,38 @@
     synth: ('speechSynthesis' in window) ? speechSynthesis : null,       // TTS 引擎接缝（测试可注入 mock）
     U: ('SpeechSynthesisUtterance' in window) ? SpeechSynthesisUtterance : null };
   var REC = { chunks: [], stream: null, ctx: null, proc: null, rate: 44100 };
+  /* ── Key 分层路由：用户Key直连官方 → 自家 /api 代理（主Key在服务端） → 内置小额度Key兜底 ── */
+  var SPKEY = '';      // 内置兜底 Key（构建时注入；泄露上限=该账号余额）
+  var PROXY_OK = true; // 自家代理可用性（挂了自动降级，不反复撞墙）
+  window.__lastDsUrl = '';
+  function dsReady() { return !!FKEY || !!SPKEY || PROXY_OK; }
+  function dsPost(path, opts) {
+    opts = opts || {};
+    var headers = Object.assign({}, opts.headers || {});
+    delete headers.Authorization; // Key 永远不出现在前端发出的普通请求头里，由代理/兜底层注入
+    var o2 = Object.assign({}, opts, { headers: headers });
+    if (FKEY) { // ① 用户自己的 Key：直连官方
+      headers.Authorization = 'Bearer ' + FKEY;
+      window.__lastDsUrl = 'https://api.deepseek.com' + path;
+      return fetch('https://api.deepseek.com' + path, Object.assign({}, opts, { headers: headers }));
+    }
+    if (PROXY_OK) { // ② 服务端代理：主 Key 在 Vercel 环境变量里
+      var purl = '/api' + path.replace('/v1', '');
+      window.__lastDsUrl = purl;
+      return fetch(purl, o2).then(function (r) {
+        if (r.status === 403 || r.status >= 500) { PROXY_OK = false; return spDirect(path, o2, headers); }
+        if (!r.ok) { try { return spDirect(path, o2, headers); } catch (e) { return r; } }
+        return r;
+      }).catch(function () { PROXY_OK = false; return spDirect(path, o2, headers); });
+    }
+    return spDirect(path, o2, headers); // ③ 内置 Key 兜底
+  }
+  function spDirect(path, o2, headers) {
+    if (!SPKEY) throw new Error('nokey');
+    headers.Authorization = 'Bearer ' + SPKEY;
+    window.__lastDsUrl = 'https://api.deepseek.com' + path;
+    return fetch('https://api.deepseek.com' + path, Object.assign({}, o2, { headers: headers }));
+  }
 
   function voiceSet(st) { VOICE.state = st; var o = $('voice-orb'); if (o) o.setAttribute('data-state', st); }
   function voiceUI() { var tg = $('voice-tg'); if (tg) tg.textContent = VOICE.on ? '🔊' : '🔇'; }
@@ -695,7 +727,7 @@
     voiceSpeak(item.text, function () { VOICE.playing = false; if (item.then) { try { item.then(); } catch (e) {} } voicePump(); });
   }
   function autoListen() { // 连续对话：等导师彻底安静 2.5s 才开麦——绝不和它的声音抢麦克风
-    if (!VOICE.conv || !FKEY || !VOICE.on) return;
+    if (!VOICE.conv || !dsReady() || !VOICE.on) return;
     if (VOICE.state === 'listening' || VOICE.playing || VOICE.q.length) return;
     if (Date.now() - (VOICE.lastSayAt || 0) < 2500) { // 导师可能还有话在路上（打字延迟等）
       setTimeout(function () { autoListen(); }, 800);
@@ -710,7 +742,7 @@
   function voiceSpeak(text, done) {
     var clean = String(text).replace(/[✧★⭐#*`>|\[\]{}（）()]/g, '').replace(/\s+/g, ' ').slice(0, 180);
     if (!clean) { done(); return; }
-    if (FKEY && VOICE.spent < 6000 && VOICE.dsFail < 3) { // 引擎1: DeepSeek TTS（音质好，限流+连败熔断）
+    if (dsReady() && VOICE.spent < 6000 && VOICE.dsFail < 3) { // 引擎1: DeepSeek TTS（音质好，限流+连败熔断）
       VOICE.spent += clean.length;
       dsTTS(clean).then(function (url) {
         if (url) { VOICE.dsFail = 0; VOICE.lastEngine = 'ds'; playURL(url, done); }
@@ -722,8 +754,8 @@
   }
   function dsTTS(text) {
     if (VOICE.ttsCache[text]) return Promise.resolve(VOICE.ttsCache[text]);
-    return fetch('https://api.deepseek.com/v1/tools/tts', { method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + FKEY },
+    return dsPost('/v1/tools/tts', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: text, voice_id: VOICE.voiceId || 'stella', format: 'wav' }) })
       .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
       .then(function (b) { var u = URL.createObjectURL(b); VOICE.ttsCache[text] = u; return u; })
@@ -789,6 +821,7 @@
     var synthLine = VOICE.synthDead ? '系统合成不可用✖'
       : (VOICE.synth ? '系统合成可用' : '无系统合成') + (VOICE.zhVoice ? '·中文音色✓' : '·未找到中文音色');
     var lines = [
+      'Key 策略：' + (FKEY ? '自己的 Key（直连）' : SPKEY ? '内置兜底 Key（直连）' : '服务端代理') + ' · 代理' + (PROXY_OK ? '正常' : '不可用'),
       '朗读引擎：' + (VOICE.lastEngine === 'ds' ? 'DeepSeek 高清音' : VOICE.lastEngine === 'sys' ? '系统合成' : '尚未朗读') + '（' + synthLine + '）',
       '音频解锁：' + (VOICE.unlocked ? '已解锁' : '未触摸屏幕'),
       '麦克风：' + (VOICE.micOk === true ? '可用' : VOICE.micOk === false ? '不可用（' + (VOICE.lastMicErr || '未知') + '）' : '未测试'),
@@ -831,7 +864,7 @@
       VOICE.micOk = false; VOICE.lastMicErr = '浏览器不支持录音'; renderDiag();
       toast('这个浏览器暂时不支持语音输入，点选项或打字也可以哦'); return;
     }
-    if (!FKEY) toast('提示：语音识别需要 DeepSeek Key，没填的话只能打字/点选项');
+    if (!dsReady()) toast('提示：语音识别需要 DeepSeek Key（右上角 ⚙️ 填写）');
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       mentorInterrupt();
       REC.stream = stream; REC.chunks = []; REC.speechSeen = false; REC.silence = 0; REC.emptyTurns = 0;
@@ -882,12 +915,11 @@
       if (REC.emptyTurns <= 1) toast('没听到你说话，靠近一点试试');
       voiceSet('idle'); autoListen(); return;
     }
-    if (!FKEY) { VOICE.lastMicErr = '缺 Key'; renderDiag(); toast('语音识别需要 DeepSeek Key（右上角 ⚙️ 可补填）'); voiceSet('idle'); return; }
+    if (!dsReady()) { VOICE.lastMicErr = '缺 Key'; renderDiag(); toast('语音识别需要 DeepSeek Key（右上角 ⚙️ 可补填）'); voiceSet('idle'); return; }
     var wav = encodeWAV(REC.chunks, rate);
     if (!wav) { toast('录音太短啦'); voiceSet('idle'); return; }
     var fd = new FormData(); fd.append('file', wav, 'speech.wav');
-    fetch('https://api.deepseek.com/v1/tools/asr', { method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + FKEY }, body: fd })
+    dsPost('/v1/tools/asr', { method: 'POST', headers: {}, body: fd })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (o) {
         voiceSet('idle');
@@ -1096,7 +1128,7 @@
     { id: 'change', ai: function () { var d = CHAT.data.dream; return (d ? '有想法！' : '') + pick(['那如果给你一个愿望，可以改变现在生活里的一件事，你最想改变什么？', '最后一个大胆的问题：如果能让生活里一件事消失或改变，你选什么？']); }, type: 'text', placeholder: '比如：妈妈别催我了 / 想有更多时间玩游戏…' },
     { id: 'parentSay', ai: function () { return pick(['哈哈了解了。那爸妈最常对你说的一句话是什么？', '懂了～那你猜猜：爸妈嘴里出现频率最高的一句话是哪句？']); }, type: 'quick', opts: ['快去写作业', '别玩手机了', '你看看别人家孩子', '我们都是为你好'] },
     { id: 'strength', ai: function () { return CHAT.data.parentSay === '你看看别人家孩子' ? '哎，这句话很多孩子都听过。但我想听听你自己怎么评价自己——你觉得自己最大的优点是什么？' : pick(['好的。那你觉得自己最大的优点是什么？凭直觉选！', '那你自己呢？——你身上最亮的一点是什么？别谦虚！']); }, type: 'quick', opts: ['我很聪明', '我有想象力', '我人缘好', '我很能坚持', '我不太确定'] },
-    { id: 'keyAsk', ai: function () { return '谢谢你跟我说了这么多！如果想让 AI 导师更聪明地为你定制后面的推演，可以填一个 DeepSeek API Key（问爸爸妈妈要，右上角 ⚙️ 也能随时填）。不填也能玩！'; }, type: 'quick', opts: ['有，我来填', '没有，跳过'], skipIf: function () { return !!FKEY; } },
+    { id: 'keyAsk', ai: function () { return '谢谢你跟我说了这么多！如果想让 AI 导师更聪明地为你定制后面的推演，可以填一个 DeepSeek API Key（问爸爸妈妈要，右上角 ⚙️ 也能随时填）。不填也能玩！'; }, type: 'quick', opts: ['有，我来填', '没有，跳过'], skipIf: function () { return !!FKEY || !!SPKEY || PROXY_OK; } },
     { id: 'keyInput', ai: function () { return '把 Key 粘贴到这里（只存手机内存，关掉就消失，很安全）：'; }, type: 'text', placeholder: 'sk-…', skipIf: function () { return !!FKEY || CHAT.data.keyAsk !== '有，我来填'; } },
     { id: 'done', ai: function () {
         var d = CHAT.data;
@@ -1955,6 +1987,13 @@
   window.__VOICE = VOICE; window.__CHAT = CHAT; window.__FLOW = FLOW;
   window.__getFKEY = function () { return FKEY; };
   window.__getTL = function () { return TL; };
+  window.__setSP = function (k) { SPKEY = k || ''; };
+  window.__setProxy = function (ok) { PROXY_OK = !!ok; };
+  window.__getSP = function () { return SPKEY; };
+  window.__setFKEY = function (k) { FKEY = k || ''; };
+  window.__dsState = function () { return { proxyOk: PROXY_OK, sp: !!SPKEY, f: !!FKEY }; };
+  window.__dsProbe = function (path) { return dsPost(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); };
+  window.__keySkip = function () { var k = null; for (var i = 0; i < SCRIPT.length; i++) if (SCRIPT[i].id === 'keyAsk') k = SCRIPT[i]; return k ? k.skipIf() : null; };
   window.__say = function (t) { mentorSay(String(t || '')); };
   window.__ttsTest = function (t) { return new Promise(function (res) { synthSpeak(String(t || '测试'), function () { res(VOICE.synthDead ? 'dead' : 'ok'); }); }); };
   window.__pickZh = function () { pickZhVoice(); return VOICE.zhVoice ? VOICE.zhVoice.lang : ''; };
