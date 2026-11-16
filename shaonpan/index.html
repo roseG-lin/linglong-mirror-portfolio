@@ -344,6 +344,22 @@
     background:linear-gradient(135deg,#2B82F7,#1D5EDB); color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
   #chat-send:active { transform:scale(.94); }
   #chat-input.keymode { background:#fff !important; color:#000 !important; border:2px solid #1D70F5 !important; }
+  /* ══════ 推演翻面卡反馈 ══════ */
+  #fx-burst { position:absolute; inset:0; pointer-events:none; overflow:hidden; border-radius:18px; }
+  .spark { position:absolute; top:72%; font-size:19px; opacity:0; animation:sparkFly 1.35s ease-out forwards; }
+  .spark.g { font-size:23px; }
+  @keyframes sparkFly { 0% { opacity:0; transform:translateY(0) scale(.6); }
+    15% { opacity:1; } 100% { opacity:0; transform:translateY(-95px) scale(1.25); } }
+  #fx-continue { display:block; width:calc(100% - 0px); min-height:50px; margin-top:14px; border:0; border-radius:14px;
+    font-size:16px; font-weight:800; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg,#F5A623,#DB8B0E);
+    box-shadow:0 6px 22px rgba(245,166,35,.45), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:transform .12s cubic-bezier(.3,1.4,.5,1); }
+  #fx-continue:active { transform:scale(.95); filter:brightness(1.15); }
+  #fx-cd { position:absolute; left:0; right:0; bottom:0; height:3px; border-radius:0 0 18px 18px; overflow:hidden; }
+  #fx-cd i { display:block; height:100%; width:0; background:linear-gradient(90deg,#34D399,#F5A623); opacity:.85; }
+  #fx-cd.go i { animation:fxCd linear forwards; }
+  @keyframes fxCd { from { width:0; } to { width:100%; } }
   /* ══════ 设置抽屉 ══════ */
   #settings { position:fixed; inset:0; z-index:30; background:rgba(4,9,24,.62); }
   #settings.hide { display:none !important; }
@@ -436,6 +452,9 @@
           <div class="fx-text" id="fx-text"></div>
           <div class="fx-chips" id="fx-chips"></div>
           <div class="events" id="fx-events"></div>
+          <div id="fx-burst"></div>
+          <button id="fx-continue" type="button">继续推演 →</button>
+          <div id="fx-cd"><i></i></div>
         </div>
       </div>
     </div>
@@ -637,7 +656,7 @@
      状态机: idle(呼吸) → listening(金环) → thinking(旋转) → speaking(律动条)
      TTS: DeepSeek stella(有Key) → speechSynthesis 兜底 → 静默
      ASR: 麦克风 PCM WAV → DeepSeek /v1/tools/asr → voiceRoute 路由到当前阶段 */
-  var VOICE = { on: false, state: 'idle', log: [], q: [], playing: false, spent: 0, ttsCache: {}, _autoT: 0, _curAudio: null,
+  var VOICE = { on: false, state: 'idle', log: [], q: [], playing: false, spent: 0, ttsCache: {}, _autoT: 0, _curAudio: null, lastAutoDelay: 0,
     synth: ('speechSynthesis' in window) ? speechSynthesis : null,       // TTS 引擎接缝（测试可注入 mock）
     U: ('SpeechSynthesisUtterance' in window) ? SpeechSynthesisUtterance : null };
   var REC = { chunks: [], stream: null, ctx: null, proc: null, rate: 44100 };
@@ -711,13 +730,17 @@
     if (on === VOICE.on) return;
     if (on) voiceOn(); else { VOICE.on = false; voiceUI(); mentorInterrupt(); }
   }
-  function autoNext(delay) { // 语音主导推进：语音开启且未选手动时自动点「下一步」
+  var AUTO_GEN = 0; // 推进代际：手动走一步就换代，旧语音回调挂的自动推进全部作废
+  function autoNextGen(g, delay) { // 只在题目未被手动推进时生效
+    if (g !== AUTO_GEN) return;
     if (!VOICE.on || VOICE.auto === false) return;
     clearTimeout(VOICE._autoT);
     VOICE._autoT = setTimeout(function () {
+      if (g !== AUTO_GEN) return;
       var b = $('btn-next'); if (b && !b.disabled) b.click();
     }, delay || 1200);
   }
+  function autoNext(delay) { return autoNextGen(AUTO_GEN, delay); }
 
   /* ── 麦克风: PCM 录音 → WAV → DeepSeek ASR ── */
   function micToggle() {
@@ -871,9 +894,34 @@
     var d = typeof q.desc === 'function' ? q.desc() : q.desc;
     mentorSay(q.tag + '，' + q.title + '。' + String(d).replace(/\s/g, '').slice(0, 70));
   }
-  function narrateFx(fx) {
-    mentorSay(fx.ti + '。' + String(fx.tx).slice(0, 80));
-    autoNext(3800); // 讲完后果，稍等片刻自动进入下一题
+  function narrateFx(fx) { // 翻面后：导师读后果 + 按文本长度留阅读时间 + 倒计时条
+    var g = AUTO_GEN; // 记住本题代际：手动推进后这个回调即作废
+    var txLen = String(fx.tx).length;
+    var readDelay = Math.min(15000, 2200 + txLen * 55);
+    VOICE.lastAutoDelay = (VOICE.on && VOICE.auto !== false) ? readDelay : 0;
+    mentorSay(fx.ti + '。' + fx.tx, { then: function () { autoNextGen(g, readDelay); } });
+    fxCountdown(readDelay);
+  }
+  function fxCountdown(delay) { // 翻面卡底部倒计时条（自动模式才显示）
+    var cd = $('fx-cd'); if (!cd) return;
+    var bar = cd.firstElementChild;
+    cd.classList.remove('go'); void cd.offsetWidth;
+    if (VOICE.on && VOICE.auto !== false && delay >= 1000) {
+      bar.style.animationDuration = (delay / 1000) + 's';
+      cd.classList.add('go');
+    }
+  }
+  function spawnBurst(good) { // 星光迸发：选得好 ✨ 多，需注意 💫 少
+    var box = $('fx-burst'); if (!box) return;
+    box.innerHTML = '';
+    var n = good ? 7 : 4;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.className = 'spark' + (good ? ' g' : '');
+      s.textContent = good ? '✨' : '💫';
+      s.style.cssText = 'left:' + (8 + Math.random() * 80) + '%;animation-delay:' + (Math.random() * 0.3).toFixed(2) + 's';
+      box.appendChild(s);
+    }
   }
 
   /* ══════ STEP 1 聊天式建档 ══════ */
@@ -1016,6 +1064,12 @@
   });
   $('chat-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('chat-send').click(); } });
   $('mic-btn').addEventListener('click', function () { if (!VOICE.on) voiceOn(); micToggle(); });
+  var fxc = $('fx-continue');
+  if (fxc) fxc.addEventListener('click', function () { // 卡上继续：换代并清计时再走
+    AUTO_GEN++; clearTimeout(VOICE._autoT);
+    var cd = $('fx-cd'); if (cd) cd.classList.remove('go');
+    var b = $('btn-next'); if (b && !b.disabled) b.click();
+  });
   var voiceOrb = $('voice-orb');
   if (voiceOrb) {
     voiceOrb.addEventListener('click', function () {
@@ -1165,122 +1219,122 @@
     var base = [
       /* ──── T1 现在每天的选择 ──── */
       { age: P.age + '岁 · 此刻', tag: 'T1', title: '周一晚八点，数学作业还剩最后两页', type: 'choice',
-        desc: '窗外天黑透了。手机就在手边，那道你不会的题盯着你。你做的每一个小选择——写不写、怎么写、什么时候写——都在悄悄决定五年后的你站在哪个考场里。',
+        desc: '天黑了，手机就在手边，那道不会做的题正盯着你。这个小选择，正在悄悄改写五年后的你。',
         opts: [
-          { t: '先刷完手机再说', fx: { ti: '一晚上溜走了', pe: '星宠打了个哈欠',
-            tx: '你刷到十点半才动笔，两页作业写到凌晨。第二天上课，你睡着了半节。那道不会的题——你还是不会。它在考试里等你，下周就到。你以为只是浪费了一个晚上，其实是给五年后的自己挖了第一个坑。',
+          { t: '先刷完手机再说', fx: { ti: '一晚上溜走了', pe: '星宠打了个大哈欠',
+            tx: '刷到十点半才动笔，作业写到半夜，第二天上课都睡着了。那道题还是不会——它会在考试里等你。这就像对战时一直发呆，回合白白过去了。',
             dx: {}, tag: 'procrast', ev: '小滑坡·第一环' } },
           { t: '先干掉作业再玩', fx: { ti: '今晚你赢了', pe: '星宠解锁「先苦后甜」',
-            tx: '你有没有发现一件事？写完作业再玩手机，比边写边玩爽多了。因为你不用心里惦记着"还有作业"，玩的时候是真正的放松。这叫"先苦后甜"——不是大道理，是你今晚亲身验证过的。深圳中考数学 100 分，你今晚多弄懂一道题，就是给 15 岁的自己多存了一分底气。就像宝可梦升一级，看起来只多了一点，但打 Boss 的时候就是差这一级。',
+            tx: '写完作业再玩手机，玩得特别痛快——心里没有惦记的事了。这叫先苦后甜，是你今晚亲手验证的超能力。宝可梦升一级看不出变化，打 Boss 时就差这一级。',
             dx: { grit: 2, learn: 2 }, tag: 'focus', ev: '好习惯·第一块砖' } },
-          { t: '边写边摸鱼到十点', fx: { ti: '薛定谔的夜晚', pe: '星宠原地转圈',
-            tx: '玩没玩够，学没学好。你以为「至少写了」，但效率不到一半。深圳每年 14 万考生，排在最后 30% 的人——他们的初中三年，就是无数个这样的夜晚堆出来的。',
+          { t: '边写边摸鱼到十点', fx: { ti: '薛定谔的夜晚', pe: '星宠原地转圈圈',
+            tx: '玩没玩够，学没学好，效率不到一半。一场 14 万人的大比赛里，最后 30% 的人，就是被无数个这样的夜晚慢慢落下的。',
             dx: {}, tag: 'drift', ev: '温水·正在煮' } } ] },
 
       /* ──── T2 六年级·关键一年 ──── */
       { age: '六年级 · 毕业班', tag: 'T2', title: '班主任在家长会上说了三次"关键的一年"', type: 'choice',
-        desc: function () { var s2 = FLOW.S.tags.focus ? '你的好习惯开始积累复利，班主任注意到你了。' : FLOW.S.tags.procrast ? '上学期的滑坡跟进了毕业班。第一次周测，你的分数有点扎眼。' : '节奏明显变快了。'; return s2 + ' 深圳「小升初」不靠考试——靠学区房积分、民办摇号、或对口直升。你现在读的初中，大概率决定了你中考的起点。但你的习惯，决定你中考的终点。'; },
+        desc: function () { var s2 = FLOW.S.tags.focus ? '好习惯开始攒分，连班主任都注意到你了。' : FLOW.S.tags.procrast ? '上次的滑坡跟进了毕业班，第一次周测分数有点扎眼。' : '节奏明显变快了。'; return s2 + ' 小升初不考试——靠积分或直升。初中定了起点，但你的习惯，才定终点。'; },
         opts: [
           { t: '被催一下动一下', fx: { ti: '外挂发动机', pe: '星宠的引擎装在别人手里',
-            tx: '妈妈催，你才动。问题是：初中没人这样催了。深圳中考 610 分，60% 的题是基础题——只要跟上就能拿 366 分。但「跟上」两个字，需要你自己点火。靠别人催的孩子，初三时发动机熄火的概率超过一半。',
+            tx: '妈妈催一下动一下。可初中没人这样催了。深圳中考 610 分，六成是基础题——跟得上就能拿到。但「跟上」这把火，得自己点。',
             dx: {}, tag: 'pushed', ev: '隐患·外驱模式' } },
           { t: '自己定个每日小计划', fx: { ti: '自己点火', pe: '星宠的引擎装进了自己身体',
-            tx: '哪怕计划只完成七成，你在练的是一项超能力：自己给自己下指令。深圳中考体育占 50 分——你顺便定了个跳绳计划，从 140 练到满分 185。这种「定目标→拆任务→逐周逼近」的能力，比任何补习班都值钱。',
+            tx: '哪怕计划只完成七成，你都在练一个超能力：自己给自己下指令。顺便定个跳绳计划，从 140 练到满分。这比补习班值钱多了。',
             dx: { grit: 2, logic: 1 }, tag: 'selfdriven', ev: '好习惯·自动巡航' } },
           { t: '直接摆烂，能拖就拖', fx: { ti: '隐身模式', pe: '星宠的光暗了一格',
-            tx: '六年级知识开始爬坡，你选择隐身。半年后你想追的时候，发现台阶已经比原来高了三层。深圳中考非深户公办录取率只有 24%——如果你还不是深户，每一分浪费都是在赌那 24% 里的位置。',
+            tx: '六年级知识开始爬坡，你选择躲起来。等你想追的时候，台阶已经比原来高了三层。每躲一天，坑就深一点。',
             dx: {}, tag: 'procrast', ev: '大滑坡·第二环' } } ] },
 
       /* ──── T3 初一·新世界 ──── */
       { age: '初一 · 开学第一个月', tag: 'T3', title: '第一次月考成绩出来了', type: 'choice',
-        desc: function () { return (FLOW.S.tags.selfdriven ? '带着自驱习惯进初中，你稳住了。但' : FLOW.S.tags.pushed ? '没人再像妈妈那样催你了。' : '初中和小学最大的区别：') + ' 科目从 3 门变成 7 门，物理化学还在路上。你发现一个残酷事实：深圳中考不是「考得好就行」，而是「14 万人里排前 52% 才有公办普高读」。'; },
+        desc: function () { return (FLOW.S.tags.selfdriven ? '带着自驱习惯进初中，你稳住了。但' : FLOW.S.tags.pushed ? '没人再像妈妈那样催你了。' : '初中和小学最大的不同：') + '科目从 3 门变 7 门。还有个残酷规则——深圳 14 万考生，约一半人能上公办高中。'; },
         opts: [
           { t: '砸东西，关房间三天', fx: { ti: '三天黑洞', pe: '星宠在黑暗里陪你坐了三天',
-            tx: '愤怒是正常的。但三天后你面对的还是同一个分数。深圳中考 610 分制下，四大名校需要 93% 得分率——深中 574、实验 570、高级 569、外语 568。差一分就是差一个梯队。你现在浪费的每一天，都在让那道线更远。',
+            tx: '生气很正常。但三天后，分数还是那个分数。四大名校的录取线，差一两分就是差一个档——浪费的每一天都在把那条线推远。',
             dx: { emotion: 1 }, tag: 'storm', ev: '情绪风暴' } },
           { t: '当晚就开始研究错题', fx: { ti: '跌倒看地图', pe: '星宠把伤口变成勋章',
-            tx: '你把每道错题标注「当时怎么想的」，发现 80% 的错误来自三个知识漏洞。三个月后期末，你回来了 15 分。更重要的是：你学会了一辈子都用得上的技能——跌倒了，先看地图，再站起来。',
+            tx: '你给每道错题写「当时怎么想的」，发现八成错误来自三个漏洞。三个月后你涨回 15 分。跌倒了先看地图再站起来——这招一辈子有用。',
             dx: { grit: 2, learn: 2 }, tag: 'rebound', ev: '大事件·触底反弹' } },
           { t: '找老师聊一次', fx: { ti: '借专业的眼睛', pe: '星宠学会了请教',
-            tx: '老师说了一句话点醒你：「不是笨，是方法错。」你换了笔记方式，从抄板书变成记「自己的理解」。期中你爬回了中上。主动求助不丢人——深圳四大名校的学生，最厉害的不是智商，是知道什么时候该问。',
+            tx: '老师说：「不是笨，是方法错。」你换了笔记方式，期中就爬回中上。主动求助不丢人——高手都是这样变强的。',
             dx: { social: 2, learn: 1 }, tag: 'ask', ev: '关键的请教' } } ] },
 
       /* ──── T4 初二·分水岭 ──── */
       { age: '初二 · 物理来了', tag: 'T4', title: '物理第一次月考，你考了不及格', type: 'choice',
-        desc: function () { var bits = []; if (FLOW.S.tags.rebound) bits.push('你的反弹习惯还在。'); if (FLOW.S.tags.storm) bits.push('上次的风暴之后，你还需要一个答案。'); if (FLOW.S.tags.herd) bits.push('那个热闹的圈子，这学期安静了不少。'); return (bits[0] || '物理——很多深圳孩子的噩梦。') + ' 初二被叫做「分水岭」：物理化学一起压上来，去年同水平的人开始拉开差距。深圳中考物理 70 分+化学 50 分=120 分，占总分 20%。这一关怎么过，直接影响你最后站在哪条线上。'; },
+        desc: function () { var bits = []; if (FLOW.S.tags.rebound) bits.push('你的反弹习惯还在。'); if (FLOW.S.tags.storm) bits.push('上次的风暴，还需要一个答案。'); return (bits[0] || '物理——很多同学的噩梦。') + ' 初二叫「分水岭」：物化两科占中考 120 分。这一关怎么过，决定你最后站哪条线。'; },
         opts: [
           { t: '遇到难题就跳过', fx: { ti: '绕行的代价', pe: '星宠学会了绕路',
-            tx: '你绕过的每一道物理题，都会在中考原样等你。深圳中考 610 分里，物化合卷 120 分。如果物化丢 60 分，你最高只有 550——这个分数在 2025 年连十大都进不了（十大最低科高 560）。你说「我其他科补」，但其他科也在竞争。绕行不是省时间，是欠高利贷。',
+            tx: '你绕过的每道题，中考都会原样等你。物化丢 60 分，你最高只有 550——这个分数进不了前十的高中。绕行不是省时间，是欠债，利滚利。',
             dx: {}, tag: 'avoid', ev: '知识漏洞·物化' } },
-          { t: '和两三个同学组「攻坚小队」', fx: { ti: '组队打 Boss', pe: '星宠找到了训练小组',
-            tx: '你发现：被卡住 20 分钟再讨论，解出的题一周不忘。这就是深圳名校初中部（深外、深中、百外）学生已经在用的方法。深圳一职的「中本贯通班」录取线 512-547，超过 30 所公办普高——他们赢的原因不是更聪明，是更早学会用对方法。',
+          { t: '和同学组「攻坚小队」', fx: { ti: '组队打 Boss', pe: '星宠找到了训练小组',
+            tx: '卡住 20 分钟再讨论，解出的题一周不忘。深圳名校的学生早就在用这招——他们赢的不是聪明，是方法。',
             dx: { logic: 2, social: 2, grit: 1 }, tag: 'team', ev: '组队攻坚' } },
           { t: '把物理当 Boss 打，硬磕', fx: { ti: '硬磕精神', pe: '星宠眉头皱成山',
-            tx: '你把课本重读三遍，把每道例题亲手推一遍。期中你从 58 分考到 82。中考物理 70 分制，你现在大概能拿 60+。深圳中考是排位赛——你每多拿一分，就超过几百人。四大和八大的差距，有时候就是物理一道大题。',
+            tx: '课本重读三遍，例题亲手推一遍，期中从 58 考到 82。中考是排位赛——你每多拿一分，就超过几百人。',
             dx: { grit: 3, logic: 2 }, tag: 'grind', ev: '物理翻身' } } ] },
 
       /* ──── T5 初三·中考百日 ──── */
       { age: '初三 · 中考倒计时 100 天', tag: 'T5', title: '最后一百天，墙上的倒计时每天撕一页', type: 'choice',
-        desc: function () { var grit = FLOW.S.attrs.grit || 0, bits = []; if (grit >= 5) bits.push('三年攒下的自驱底子，这时候开始真正发力。'); if ((FLOW.S.attrs.create || 0) >= 4) bits.push('你的特长功底已经是班里公认的。'); if (FLOW.S.tags.avoid) bits.push('初二绕过的那些物理题，此刻全都回来了。'); return (bits[0] || '最后一百天。') + ' 深圳中考 610 分：语文 120/数学 100/英语 100/物理 70/化学 50/历史 70/体育 50。公办普高率约 52%，约 14 万考生。你的每一分，都是在跟 14 万人竞争位次。'; },
+        desc: function () { var grit = FLOW.S.attrs.grit || 0, bits = []; if (grit >= 5) bits.push('三年攒的自驱底子，现在真正发力了。'); if ((FLOW.S.attrs.create || 0) >= 4) bits.push('你的特长功底，全班都认。'); if (FLOW.S.tags.avoid) bits.push('初二绕过的题，此刻全回来了。'); return (bits[0] || '最后一百天。') + ' 语数英各 100 分，物化历史体育都算分——每一分都在和 14 万人抢位次。'; },
         opts: [
           { t: '全力冲刺，砍掉一切', fx: { ti: '燃烧的一百天', pe: '星宠进入战斗形态',
-            tx: '你考出了三年最好成绩。但注意：深圳中考体育占 50 分——如果为了刷题把身体搞垮，体育丢 10 分就等于白多做 20 道数学题。真正的冲刺是：学习+锻炼+睡眠，三线平衡。四大名校线 574（深中），你现在的水平差多少？每一分都有名字。',
+            tx: '你考出三年最好成绩。但别把身体搞垮——体育占 50 分，丢 10 分等于白做 20 道数学题。真冲刺 = 学习 + 锻炼 + 睡眠，三线平衡。',
             dx: { grit: 2, learn: 1 }, tag: 'sprint', ev: '百天冲刺' } },
           { t: '稳节奏，可持续冲刺', fx: { ti: '节奏大师', pe: '星宠呼吸平稳',
-            tx: '你每天保留 40 分钟做自己的事，其余时间高效学习。这不是偷懒——是可持续策略。深圳中考是一个马拉松冲刺，不是百米。指标生政策：公办普高把 50% 名额直接分配到各初中，控制线比正取低最多 20 分。你的校内排名，比绝对分数更重要。',
+            tx: '每天留 40 分钟做自己的事，其余时间高效学习。这不是偷懒，是马拉松跑法。你的校内排名，比绝对分数更重要。',
             dx: { grit: 1, learn: 1, emotion: 1 }, tag: 'steady', ev: '可持续冲刺' } },
           { t: '尽力就好', fx: { ti: '顺流的代价', pe: '星宠随波逐流',
-            tx: '"尽力就好"如果真的尽了力，是智慧。但大部分人说这句话时，意思是"我不太想拼了"。深圳中考约 28% 的考生进入中职。这不是世界末日——深圳一职的热门专业录取线 512 分，毕业平均月薪超 7000 元。但你要知道：你此刻的选择，正在决定你走哪条路。普高→高考→大学，还是中职→技能→直接工作。两条路都能走通，但风景完全不同。',
+            tx: '「尽力就好」——真尽了力是智慧，嘴上说说的话，最后约三成人去了中职。中职也能走通，但你要知道：这个选择正在决定你走哪条路。',
             dx: { emotion: 1 }, tag: 'flow', ev: '分流·路口' } } ] },
 
       /* ──── T6 中考出分 ──── */
       { age: '中考出分那天', tag: 'T6', title: '你盯着屏幕上的分数', type: 'choice',
-        desc: function () { var grit = FLOW.S.attrs.grit || 0, learn = FLOW.S.attrs.learn || 0; var score; if (grit >= 6 && learn >= 5) score = 570; else if (grit >= 4 && learn >= 3) score = 530; else if (grit >= 2) score = 480; else score = 420; var result; if (score >= 568) result = '四大名校线（568-574）！你赢了。'; else if (score >= 560) result = '十大以内（科高 560）。非常强。'; else if (score >= 500) result = '中坚公办普高（500-557 一档）。不错的位置。'; else if (score >= 462) result = '尾部公办普高（最低布吉中学 462）。你上了公办线。'; else if (score >= 325) result = '民办普高（最低 325）。学费三年 18-25 万。'; else result = '没上普高线。你将进入中职体系。'; return '你考了 ' + score + ' 分（满分 610）。' + result + ' 这是深圳 14 万考生里的排位赛——你做的每一个选择，从 T1 那晚的作业到 T5 的百日冲刺，都写在了这个数字里。'; },
+        desc: function () { var grit = FLOW.S.attrs.grit || 0, learn = FLOW.S.attrs.learn || 0; var score; if (grit >= 6 && learn >= 5) score = 570; else if (grit >= 4 && learn >= 3) score = 530; else if (grit >= 2) score = 480; else score = 420; var result; if (score >= 568) result = '四大名校线！你赢了绝大多数人。'; else if (score >= 560) result = '十大以内。非常强。'; else if (score >= 500) result = '中坚公办高中。不错的位置。'; else if (score >= 462) result = '公办线尾巴，你上线了。'; else if (score >= 325) result = '民办高中线，学费三年要 18 万+。'; else result = '没上普高线，将进入中职体系。'; return '你考了 ' + score + ' 分（满分 610）。' + result + ' 这是一场 14 万人的排位赛——从 T1 那晚到 T5 的冲刺，全写在这个数字里。'; },
         opts: [
           { t: '接受这个结果，往前走', fx: { ti: '接受与出发', pe: '星宠与你并肩',
-            tx: '不管进了哪所学校，游戏还没结束。深圳一职的「中本贯通班」录取线 512-547——超过 30 所公办普高。选择比分数更能决定未来。你现在要做的是：在新的起点上，做对下一个选择。',
+            tx: '不管进了哪所学校，游戏都没结束。选对下一个动作，比上一个分数更重要。',
             dx: { emotion: 1, grit: 1 }, tag: 'accept', ev: '新起点' } },
           { t: '复读一年', fx: { ti: '勇气型选项', pe: '星宠选择再战',
-            tx: '深圳允许初三复读（以社会考生身份）。一年时间重掷骰子：赢了，一切重来；输了，也练出了最稀缺的品质——直面失败。但代价是：你的同学已经进入高中，你还在初中。心理压力是最大的敌人。',
+            tx: '复读一年重掷骰子：赢了重新来过，输了也练出直面失败的勇气。但同学已经上高中了，心理压力是最大的 Boss。',
             dx: { grit: 3 }, tag: 'retry', ev: '复读的决定' } },
           { t: '如果分数不理想：直接去打工', fx: { ti: '十六岁的工厂', pe: '星宠站在了车间门口',
-            tx: '法律规定：最低就业年龄 16 岁。初中毕业 15 岁不能合法打工，你得等到 16 岁。然后：电子厂流水线，底薪按深圳最低工资 2520 元/月，加加班到手 4000-5000（未成年工不许加班，所以只有底薪）。你每个月存不下钱。你不是不努力——是你手里没有可以跟世界交换的筹码。技能、学历、作品——这三个筹码，你一个都没有。',
+            tx: '法律要 16 岁才能打工。流水线底薪 2520 元一个月——深圳最低工资，交完房租基本存不下钱。不是不努力，是手里还没有能跟世界交换的筹码。',
             dx: {}, tag: 'idle', ev: '大事件·零技能进厂', big: true } } ] },
 
       /* ──── T7 十八岁 ──── */
       { age: '十八岁 · 出新手村', tag: 'T7', title: '夏天结束了，你要交出答卷', type: 'choice',
-        desc: function () { var t6 = FLOW.S.tags; if (t6.idle) return '你没有高中文凭。你手里有的是：一张初中毕业证，和三年流水线/餐厅/工地的工作经验。你 18 岁了——终于可以合法加班了。'; if (t6.retry) return '复读一年，你考上了一所更好的学校。现在你 18 岁，手里多了一张更好的牌。'; return (t6.accept ? '你接受了中考结果，在高中度过了三年。' : '高中三年过去了。') + ' 现在，高考出分了。广东特控线（约等于一本线）物理类 534 分。你考了多少？取决于你在高中三年做了什么。'; },
+        desc: function () { var t6 = FLOW.S.tags; if (t6.idle) return '你没有高中文凭，只有三年打工经验。18 岁了——终于可以合法加班。现在，人生要你出牌。'; if (t6.retry) return '复读一年，你考上了更好的学校。18 岁，手里多了一张好牌。高考出分了。'; return (t6.accept ? '你接受了中考结果，高中三年好好走过。' : '高中三年过去了。') + '高考出分了。考多少，取决于这三年你做了什么。'; },
         opts: [
           { t: '在家躺着，等家里安排', fx: { ti: '「没牌」的十八岁', pe: '星宠睡着了',
-            tx: '你不选，时间替你选了：没技能、没成绩、没作品。18 岁能找到的工作：电子厂普工（月薪 5000-7000，需月工时 300 小时=每天 12 小时月休 2 天）、外卖骑手（美团高频骑手月均 7629-10865 元，日均 10 小时+，风雨无阻）、餐厅传菜（4000-6000，包吃住月休 4 天）。不是嘲笑这些工作——是说：这些是唯一不需要你「有什么本事」的工作。你没得选。当年同班的那个同学，正在大学宿舍里选社团。',
+            tx: '你不选，时间替你选：没技能没作品，只能进厂或送外卖——一天 10 小时起步，风雨无阻。不是嘲笑这些工作，是它们不需要「本事」，所以你没得选。当年同桌，正在大学里挑社团。',
             dx: {}, tag: 'idle', ev: '大事件·零技能进入社会', big: true } },
           { t: '打两个月工，尝真实世界', fx: { ti: '第一战', pe: '星宠打了人生第一场野战',
-            tx: '你在奶茶店/快递站干了两个月，赚到第一笔钱。你发现一个残酷事实：用体力换钱有天花板——深圳最低时薪 23.7 元，你一天干 10 小时也就 237 元。而隔壁写代码的实习生，时薪 100+。你第一次明白：脑子和技能，才是让你不用出卖时间的筹码。',
+            tx: '两个月赚到第一笔钱。你发现体力换钱有天花板——一天干 10 小时约 237 元；隔壁写代码的实习生，时薪 100+。脑子和技能，才是真正的筹码。',
             dx: { social: 1, grit: 1, emotion: 1 }, tag: 'work', ev: '真实世界初体验' } },
           { t: '带着攒的东西去闯', fx: { ti: '主动出击', pe: '星宠独自进化',
-            tx: '你带着作品集/技能/成绩单主动敲门。18 岁的主动权是有利息的：你越早开始主动，25 岁时手里的选项越多。深圳是一个奖励主动者的城市——它不问你从哪来，只问你能做什么。你现在能做什么，取决于你在过去八年里攒了什么。',
+            tx: '带着作品和技能主动敲门。18 岁的主动权有利息：越早开始，25 岁时手里的选项越多。深圳这座城市，专门奖励主动的人。',
             dx: { grit: 2, create: 1 }, tag: 'bold', ev: '主动出击' } } ] },
 
       /* ──── T8 22岁·工作第一年 ──── */
       { age: '22 岁 · 工作第一年', tag: 'T8', title: '你发现 AI 能干你一半的活', type: 'choice',
-        desc: function () { return (FLOW.S.tags.idle ? '你已经在流水线上站了四年。' : FLOW.S.tags.work ? '打工攒的钱交了培训费，你学了门技能。' : FLOW.S.tags.bold ? '你带着攒的东西闯出了一个小位置。' : '入职半年，') + ' 公司上了新 AI 系统。你的岗位任务清单，AI 十分钟完成一半。这个场景正在每一个行业发生。'; },
+        desc: function () { return (FLOW.S.tags.idle ? '你已经在流水线上站了四年。' : FLOW.S.tags.work ? '打工攒的钱交了培训费，你学了门技能。' : FLOW.S.tags.bold ? '你带着攒的东西闯出了一个小位置。' : '入职半年，') + '公司上了新 AI，你的活它十分钟能干一半。这件事正在每个行业发生。'; },
         opts: [
           { t: '焦虑，但不知道怎么办', fx: { ti: '被时代碾过', pe: '星宠感到了寒意',
-            tx: '你有没有发现，"担心"和"行动"是两件事？你担心了两年，但有没有花两天学一个 AI 工具？如果没有，那两年后会发生什么：公司来了一台 AI，你做的那一半活它一分钟搞定。裁员的名单上有你的名字。你 24 岁，手里没有存款、没有作品、没有一样是机器替代不了的。而隔壁那个比你小两岁的人，用 AI 把你的活干了，还比你好。他赢在哪里？不是更聪明——是他在你"担心"的时候，动了手。',
+            tx: '你担心了两年，却没花两天学一个 AI 工具。两年后，你的活它一分钟搞定。那个比你小两岁的人赢在哪？他在你「担心」的时候，动了手。',
             dx: {}, tag: 'anxious', ev: '职业危机' } },
           { t: '立刻学，把 AI 变成下属', fx: { ti: '你成了持枪的人', pe: '星兽展开星舰之翼',
-            tx: '你用 AI 帮你整理、出方案、跑数据，省下的时间做更有判断力的活。深圳是全中国 AI 应用最快的城市之一。25 岁那年，你的收入是同届的两倍——不是你更拼，是你站的坡更陡。AI 不是你的敌人——不会用 AI 的人才是。',
+            tx: '你用 AI 整理资料、出方案、跑数据，省下时间做更值钱的判断。25 岁你的收入是同届的两倍——不是更拼，是站的坡更陡。淘汰你的从来不是 AI，是会用 AI 的人。',
             dx: { logic: 2, create: 1 }, tag: 'ai', ev: '大事件·转型AI操盘手', big: true } },
           { t: '往 AI 干不了的深度钻', fx: { ti: '挖护城河', pe: '星宠甲壳变厚',
-            tx: '你选了最需要「人对人的信任」和「复杂判断」的方向深钻。深圳中考里那些错题教会你的——直面困难、拆解问题——现在变成了你的职业护城河。AI 越强，能定义问题、拍板负责的人越贵。你选了硬币的另一面。',
+            tx: '你选了 AI 干不了的方向深钻：人对人的信任、复杂问题的拍板。AI 越强，能拍板负责的人越贵。你选了硬币的另一面。',
             dx: { emotion: 2, logic: 1 }, tag: 'deep', ev: '深钻不可替代性', big: true } } ] },
 
       /* ──── T9 25岁·回望 ──── */
       { age: '25 岁 · 工作两三年', tag: 'T9', title: '回望从' + P.age + '岁走到这里的你', type: 'open',
-        desc: '十年时间线走完了。从 T1 那晚的作业到 T8 的 AI 冲击，每一步都是你选的。这是最后一题——写给你自己的。',
+        desc: '十年时间线走完了。每一步都是你选的。最后一题——写给你自己。',
         placeholder: '写给十年前那个正在写作业/刷手机的自己……',
         opts: [], openFx: { ti: '时间线终点', pe: '星宠与十岁的你击掌',
-          tx: '推演结束。你现在有两个选择：第一，把刚才看到的当没看到，关掉网页继续原来的活法——十年后你会在 T7 或 T8 的那个版本里。第二，从今晚的作业开始，把那条轨迹掰弯一度。一度不多，但十年后就是两个完全不同的地方。',
+          tx: '推演结束。你有两个选择：一，关掉网页当没看过——十年后你会在 T7/T8 那个版本里。二，从今晚的作业开始，把轨迹掰弯一度。一度不多，十年后就是两个完全不同的地方。',
           dx: { emotion: 1 }, ev: '时间线·完整走完' } }
     ];
     return base;
@@ -1335,6 +1389,8 @@
       $('open-input').value = '';
       $('btn-next').disabled = false; // 开放/填空题：直接可点（canLeave 校验非空）
     }
+    AUTO_GEN++; clearTimeout(VOICE._autoT);
+    var fb = $('fx-burst'); if (fb) fb.innerHTML = '';
     narrateQuestion();
     renderEvents();
   }
@@ -1370,6 +1426,8 @@
       if (fx.big) { var b = document.createElement('span'); b.className = 'big'; b.textContent = '★ 轨迹大事件'; fc.appendChild(b); }
       $('flip').classList.add('flipped');
       $('btn-next').disabled = false;
+      spawnBurst(Object.keys(fx.dx || {}).length > 0);
+      try { navigator.vibrate && navigator.vibrate(25); } catch (e) {}
       narrateFx(fx);
     }, 420);
   }
@@ -1613,7 +1671,7 @@
     $('pt').textContent = FLOW.step + '/8';
   }
   function enterStep(n) {
-    FLOW.step = n;
+    FLOW.step = n; AUTO_GEN++; clearTimeout(VOICE._autoT);
     STEPS.forEach(function (id, i) { if (id && $(id)) $(id).classList.toggle('hide', i !== n); });
     $('sdone').classList.add('hide');
     $('navbtn').classList.remove('hide');
@@ -1655,6 +1713,7 @@
       $('flip').classList.add('flipped');
       renderEvents();
       $('btn-next').disabled = false;
+      spawnBurst(Object.keys(q.openFx.dx || {}).length > 0);
       narrateFx(q.openFx);
       return null; // 等再点一次下一步（此时 flipped=true 走上面分支）
     }
@@ -1719,6 +1778,7 @@
 
   window.__VOICE = VOICE; window.__CHAT = CHAT; window.__FLOW = FLOW;
   window.__getFKEY = function () { return FKEY; };
+  window.__getTL = function () { return TL; };
   window.__voiceSim = function (t) { try { return voiceRoute(t); } catch (e) { return false; } };
 
   /* ── 启动 ── */
