@@ -617,6 +617,10 @@
   /* ── LLM 客户端 v2（流式+进度可视化） ── */
   function llm(sys, user, cb, json) {
     if (!dsReady()) return cb(null);
+    window.__llmCalls = (window.__llmCalls || 0) + 1;
+    if (window.__LLM_OFF) return cb(null);
+    var cbw = function (t) { if (cbw.d) return; cbw.d = 1; clearTimeout(cbw.t); cb(t); };
+    cbw.t = setTimeout(function () { llmHide(); cbw(null); }, 15000); // 网络悬挂兜底：别让界面等一个永远不来的回复
     llmShow();
     dsPost('/v1/chat/completions', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -625,15 +629,19 @@
         messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
     }).then(function (r) { return r.json().then(function (j) { return { raw: r, j: j }; }); })
       .then(function (o) {
-        if (o.j.error) { llmHide(); return cb(null); }
-        if (json) { llmHide(); return cb(o.j.choices[0].message.content); }
+        if (o.j.error) { llmHide(); return cbw(null); }
+        if (json) { llmHide(); return cbw(o.j.choices[0].message.content); }
         // 非流式兜底读取
-        llmHide(); cb(o.j.choices[0].message.content);
+        llmHide(); cbw(o.j.choices[0].message.content);
       })
-      .catch(function () { llmHide(); cb(null); });
+      .catch(function () { llmHide(); cbw(null); });
   }
   function llmStreamCall(sys, user, onChunk, done) {
     if (!dsReady()) return done(null);
+    window.__llmCalls = (window.__llmCalls || 0) + 1;
+    if (window.__LLM_OFF) return done(null);
+    var donew = function (t) { if (donew.d) return; donew.d = 1; clearTimeout(donew.t); done(t); };
+    donew.t = setTimeout(function () { llmHide(); donew(null); }, 20000); // 流式悬挂兜底：触发 STEP7 离线版回退
     llmShow();
     dsPost('/v1/chat/completions', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -643,7 +651,7 @@
       var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
       function pump() {
         return reader.read().then(function (x) {
-          if (x.done) { llmHide(); return done(full); }
+          if (x.done) { llmHide(); return donew(full); }
           buf += dec.decode(x.value, { stream: true });
           var lines = buf.split('\n'); buf = lines.pop() || '';
           lines.forEach(function (l) {
@@ -656,7 +664,7 @@
         });
       }
       return pump();
-    }).catch(function () { llmHide(); done(null); });
+    }).catch(function () { llmHide(); donew(null); });
   }
 
   /* ══════ 语音导师引擎 VOICE ══════
@@ -665,7 +673,7 @@
      ASR: 麦克风 PCM WAV → DeepSeek /v1/tools/asr → voiceRoute 路由到当前阶段 */
   var VOICE = { on: false, state: 'idle', log: [], q: [], playing: false, spent: 0, ttsCache: {}, _autoT: 0, _curAudio: null, lastAutoDelay: 0,
     unlocked: false, synthDead: false, zhVoice: null, micOk: null, lastMicErr: '', lastAsrText: '', lastEngine: 'none', ac: null, dsFail: 0, pq: [],
-    lastSayAt: 0, playDelayUntil: 0,
+    lastSayAt: 0, playDelayUntil: 0, heard: 'voice', viaVoice: false,
     synth: ('speechSynthesis' in window) ? speechSynthesis : null,       // TTS 引擎接缝（测试可注入 mock）
     U: ('SpeechSynthesisUtterance' in window) ? SpeechSynthesisUtterance : null };
   var REC = { chunks: [], stream: null, ctx: null, proc: null, rate: 44100 };
@@ -707,9 +715,9 @@
 
   function mentorSay(text, opts) {
     if (!text) { if (opts && opts.then) opts.then(); return; }
+    if (!VOICE.on || VOICE.heard === 'manual') { if (opts && opts.then) opts.then(); return; } // 手动点选=静音模式（零延迟感）；then 立即执行不等待
     VOICE.log.push(String(text));
     VOICE.lastSayAt = Date.now(); // 自动开麦的“导师安静期”从最后一次说话算起
-    if (!VOICE.on) { if (opts && opts.then) opts.then(); return; }
     var item = { text: String(text), then: opts && opts.then };
     if (!VOICE.unlocked && ('ontouchstart' in window)) { VOICE.pq.push(item); return; } // 触屏：未解锁先排队，首次触摸后一句不少地播
     VOICE.q.push(item); voicePump();
@@ -728,6 +736,7 @@
   }
   function autoListen() { // 连续对话：等导师彻底安静 2.5s 才开麦——绝不和它的声音抢麦克风
     if (!VOICE.conv || !dsReady() || !VOICE.on) return;
+    if (VOICE.heard === 'manual') return; // 手动模式：孩子没在说话，别抢麦克风
     if (VOICE.state === 'listening' || VOICE.playing || VOICE.q.length) return;
     if (Date.now() - (VOICE.lastSayAt || 0) < 2500) { // 导师可能还有话在路上（打字延迟等）
       setTimeout(function () { autoListen(); }, 800);
@@ -959,6 +968,8 @@
   /* ── 语音识别结果路由：一句话分诊到当前阶段 ── */
   function normTxt(s) { return String(s || '').replace(/[\s，。！？!?.,、~～"'「」（）()：:]/g, '').toLowerCase(); }
   function voiceRoute(text) {
+    VOICE.heard = 'voice'; VOICE.viaVoice = true; // 语音输入：恢复对话播报；本次路由触发的点击不算手动
+    setTimeout(function () { VOICE.viaVoice = false; }, 120);
     var t = normTxt(text);
     if (t === '继续' || t === '下一题' || t === '下一步' || t === '好的继续' || t === '继续下一题') {
       var b0 = $('btn-next'); if (b0 && !b0.disabled && $('navbtn') && !$('navbtn').classList.contains('hide')) { b0.click(); return true; }
@@ -969,7 +980,7 @@
     return fillVoiceResult(text);
   }
   function chatVoiceResult(text, t) {
-    var sc = SCRIPT[CHAT.step]; if (!sc || CHAT.done) return false;
+    var sc = CHAT.cur; if (!sc || CHAT.done) return false;
     if (sc.type === 'quick' || sc.type === 'multi') {
       var chips = document.querySelectorAll('#chat-quick .qchip');
       for (var i = 0; i < chips.length; i++) {
@@ -1029,6 +1040,17 @@
     return false;
   }
 
+  /* ── 手动选择静音：点按/打字即切换静音模式（语音播报只留给语音对话） ── */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var el = t && t.closest ? t.closest('button,.qchip,.opt,input,textarea,label,a') : null;
+    if (!el) return;
+    if (el.closest('#voice-orb,#mic-btn,#settings,#settings-btn,#voice-tg')) return; // 语音/设置控件不算手动答题
+    if (VOICE.conv) return; // 连续对话模式=已承诺语音对话，点击不打断（barge-in 除外）
+    if (VOICE.viaVoice) return; // 语音路由触发的程序点击
+    VOICE.heard = 'manual';
+  }, true);
+
   /* ── 阶段入场台词 + 题面/后果朗读 ── */
   var MENTOR_LINES = {
     2: '欢迎来到时间线试炼场！接下来的每个选择，都会悄悄改写你的未来。凭直觉选就好，我会陪你讲完每一段。',
@@ -1075,8 +1097,41 @@
     }
   }
 
+  /* ══════ STEP2 题面个性化：档案问完让 LLM 改写题面贴合孩子（机制/后果数据不动，失败=原题面） ══════ */
+  function personalizeTL() {
+    if (!dsReady()) return;
+    try {
+      var tl = window.__getTL ? window.__getTL() : [];
+      if (!tl.length) return;
+      var sys = '你是「时间线试炼场」的题面改写师。保持每道题的题号、情境结构和两难冲突完全不变，把题面改写得贴合这个孩子（可自然引用他的弱科/爱好/梦想，但不能改变事实和代价）。只输出 JSON：{"items":[{"title":"题面≤18字","desc":"描述≤60字"}]}，items 必须恰好 ' + tl.length + ' 条按顺序。口吻适合10-13岁，短句。';
+      var user = '孩子档案：' + JSON.stringify({ nick: CHAT.data.nick, weakSub: CHAT.data.weakSub, hobby: CHAT.data.hobby, dream: CHAT.data.dream, acad: CHAT.data.acad }) +
+        '\n原题面：' + JSON.stringify(tl.map(function (q) { return { t: q.title, d: typeof q.desc === 'string' ? q.desc : '' }; }));
+      llm(sys, user, function (txt) {
+        var o = null; try { o = JSON.parse(txt); } catch (e) {}
+        if (o && o.items && o.items.length >= tl.length && window.__FLOW) {
+          window.__FLOW.S.tlPers = o.items.slice(0, tl.length).map(function (x) {
+            return { title: String(x && x.title || '').slice(0, 24), desc: String(x && x.desc || '').slice(0, 80) };
+          });
+        }
+      }, true);
+    } catch (e) {}
+  }
+  function applyTlPers() { // renderTL 时套用（测试注入 __TLPERS 优先；只套一次）
+    try {
+      var pers = window.__TLPERS || (window.__FLOW && window.__FLOW.S && window.__FLOW.S.tlPers);
+      if (!pers || !window.__getTL) return;
+      var tl = window.__getTL();
+      for (var i = 0; i < tl.length && i < pers.length; i++) {
+        if (pers[i] && pers[i].title && tl[i]) tl[i].title = String(pers[i].title).slice(0, 24);
+        if (pers[i] && pers[i].desc && tl[i] && typeof tl[i].desc === 'string') tl[i].desc = String(pers[i].desc).slice(0, 80);
+      }
+      window.__TLPERS = null;
+      if (window.__FLOW && window.__FLOW.S) window.__FLOW.S.tlPers = null;
+    } catch (e) {}
+  }
+
   /* ══════ STEP 1 聊天式建档 ══════ */
-  var CHAT = { step: 0, data: {}, done: false, spoke: -1, curId: 'nick' };
+  var CHAT = { step: 0, data: {}, done: false, spoke: -1, curId: 'nick', cur: null, qgenP: null };
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; } // 问法变体随机抽
   var SCRIPT = [
     { id: 'nick', ai: function () { return pick([
@@ -1140,6 +1195,56 @@
           '· 梦想：' + (d.dream || '待发掘') + '　想改变：' + (d.change || '待发掘') + '\n' +
           '· 自认优点：' + (d.strength || '?') + '\n准备好了吗？我们出发！'; }, type: 'done' }
   ];
+  /* ══════ 动态问题生成 QGEN：LLM 按已收集档案挑下一问+贴合改写（静态脚本=兜底） ══════ */
+  var QORDER = ['nick','age','grade','gender','city','acad','weakSub','hobby','hobbyDetail','dream','dreamWhy','change','parentSay','strength'];
+  var QTYPE = { age:'quick', grade:'quick', gender:'quick', city:'quick', acad:'quick', weakSub:'quick', hobby:'multi', parentSay:'quick', strength:'quick' };
+  var QGEN_GEN = 0;
+  function nextStaticId() { for (var i = 0; i < QORDER.length; i++) { if (!(QORDER[i] in CHAT.data)) return QORDER[i]; } return null; }
+  function scriptById(id) { for (var i = 0; i < SCRIPT.length; i++) { if (SCRIPT[i].id === id) return SCRIPT[i]; } return null; }
+  function qgenValid(q, remaining) {
+    if (!q || remaining.indexOf(q.id) < 0) return false; // 白名单：只能问还没答过的字段
+    var t = String(q.q || '').replace(/\s+/g, '');
+    if (t.length < 6 || t.length > 80) return false;
+    if (/[<>]/.test(String(q.q))) return false;
+    return true;
+  }
+  function qgenBuild() { // 返回 Promise<null|{id,q,opts,ph}>；一切异常→null（静态兜底）
+    var remaining = QORDER.filter(function (k) { return !(k in CHAT.data); });
+    if (!CHAT.data.nick || !remaining.length) return Promise.resolve(null); // 第一问固定问名字；问完走收尾
+    var ctx = { data: CHAT.data, remaining: remaining, asked: Object.keys(CHAT.data) };
+    if (window.__QGEN) {
+      try { var q = window.__QGEN(ctx); return Promise.resolve(qgenValid(q, remaining) ? q : null); }
+      catch (e) { return Promise.resolve(null); }
+    }
+    if (!dsReady()) return Promise.resolve(null);
+    return new Promise(function (resolve) {
+      var sys = '你是「星海导师」，正在采访一个孩子建立人生档案。基于已收集的信息，从剩余字段里挑最自然的一个来问，问法要贴合孩子已说的内容（可以自然引用他提过的爱好/梦想/弱科）。只输出 JSON：{"id":"字段id","q":"问题文本，8到50个字","opts":["选项"],"ph":"输入提示"}。opts 仅 quick/multi 字段需要（2-6 个，每个≤8字），text 字段不要给 opts。字段类型：age/grade/gender/city/acad/weakSub/parentSay/strength=quick，hobby=multi，hobbyDetail/dream/dreamWhy/change=text。铁律：id 只能从剩余字段里选；一次只问一个问题；口吻亲切有游戏感，称呼「你」，不用「您」，不加表情符号。';
+      var user = '已收集：' + JSON.stringify(CHAT.data) + '\n剩余字段id：' + JSON.stringify(remaining);
+      var done = false;
+      var to = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 4000); // 网络再慢也不卡对话
+      try {
+        llm(sys, user, function (txt) {
+          if (done) return; done = true; clearTimeout(to);
+          var q = null; try { q = JSON.parse(txt); } catch (e) {}
+          resolve(qgenValid(q, remaining) ? q : null);
+        }, true);
+      } catch (e) { if (!done) { done = true; clearTimeout(to); resolve(null); } }
+    });
+  }
+  function buildQItem(q, tail) { // 组装当前问题对象（LLM 优先，静态兜底）
+    var sc = null, fromLLM = false, id, text;
+    if (q) { id = q.id; text = String(q.q); fromLLM = true; }
+    else if (tail) { sc = tail; id = sc.id; text = sc.ai(); }
+    else { id = nextStaticId(); sc = scriptById(id); text = sc.ai(); }
+    var it = { id: id, text: text, type: fromLLM ? (QTYPE[id] || 'text') : (sc ? sc.type : 'text'),
+      opts: fromLLM ? q.opts : (sc ? sc.opts : undefined), ph: fromLLM ? q.ph : (sc ? sc.placeholder : ''), placeholder: fromLLM ? q.ph : (sc ? sc.placeholder : '') };
+    if (it.type === 'quick' || it.type === 'multi') { // 选项不够格 → 借静态选项；再不行降级为开放题
+      var oo = (it.opts || []).filter(function (x) { return typeof x === 'string' && x.trim() && x.trim().length <= 10; }).map(function (x) { return x.trim(); });
+      if (oo.length < 2) { var st = scriptById(id); if (st && st.opts) oo = st.opts.slice(); else it.type = 'text'; }
+      it.opts = fromLLM ? oo.slice(0, 6) : oo; // 6 个上限只约束 LLM 生成的，静态选项池原样保留
+    } else it.opts = undefined;
+    return it;
+  }
   function chatScroll() { var m = $('chat-msgs'); if (m) m.scrollTop = m.scrollHeight; }
   function addMsg(role, text, speak) {
     var box = $('chat-msgs'); if (!box) return;
@@ -1154,8 +1259,8 @@
   }
   function chatSpeakCurrent() { // 开语音时补读当前问题
     if (FLOW.step !== 1 || CHAT.done) return;
-    var sc = SCRIPT[CHAT.step]; if (!sc || CHAT.spoke === CHAT.step) return;
-    CHAT.spoke = CHAT.step; mentorSay(sc.ai());
+    var sc = CHAT.cur; if (!sc || CHAT.spoke === CHAT.step) return;
+    CHAT.spoke = CHAT.step; mentorSay(sc.text);
   }
   function showTyping() {
     var box = $('chat-msgs'); if (!box) return;
@@ -1195,30 +1300,48 @@
     }
   }
   function advanceChat() {
-    var sc = SCRIPT[CHAT.step];
-    while (sc && sc.skipIf && sc.skipIf()) { CHAT.step++; sc = SCRIPT[CHAT.step]; }
-    CHAT.curId = sc ? sc.id : 'done';
-    if (!sc) return;
-    showTyping();
-    setTimeout(function () {
-      hideTyping(); addMsg('ai', sc.ai(), true);
-      renderChatInput(sc);
-      chatScroll();
-      if (sc.type === 'done') {
-        var inp = $('chat-input'), send = $('chat-send');
-        if (inp) inp.style.display = 'none'; if (send) send.style.display = 'none';
-        var q = $('chat-quick'); if (q) q.innerHTML = '';
-        var ib = $('inline-next-1');
-        if (ib) { ib.style.display = ''; ib.disabled = false; }
-        var b2 = $('btn-next'); if (b2) { b2.disabled = false; b2.textContent = '进入试炼场 →'; }
-        CHAT.done = true;
-        mentorSay(sc.ai(), { then: function () { autoNext(600); } }); // 语音模式：读完总结自动出发
-        autoNext(6500); // 双保险：语音再长也不卡住
+    var tail = null;
+    if (!nextStaticId() || CHAT.step >= 18) { // 字段问完（或超上限）→ 尾部：keyAsk/keyInput/done
+      for (var i = 0; i < SCRIPT.length; i++) {
+        var sc0 = SCRIPT[i];
+        if (QORDER.indexOf(sc0.id) >= 0) continue;
+        if (sc0.id !== 'done' && (sc0.id in CHAT.data)) continue;
+        if (sc0.skipIf && sc0.skipIf()) continue;
+        tail = sc0; break;
       }
-    }, 750 + Math.random() * 450);
+    }
+    var g = ++QGEN_GEN;
+    var waitP = (tail || (window.__QGEN_OFF && !window.__QGEN)) ? Promise.resolve(null) : Promise.race([
+      CHAT.qgenP || qgenBuild(),
+      new Promise(function (r) { setTimeout(function () { r(null); }, 2200); }) // LLM 慢了先用静态问题，绝不卡孩子
+    ]);
+    waitP.then(function (q) {
+      if (g !== QGEN_GEN) return; // 期间被手动跳走：作废
+      CHAT.qgenP = null;
+      var it = buildQItem(q, tail);
+      CHAT.curId = it.id; CHAT.step++; CHAT.cur = it;
+      showTyping();
+      setTimeout(function () {
+        hideTyping(); addMsg('ai', it.text, true);
+        renderChatInput(it);
+        chatScroll();
+        if (it.id === 'done') {
+          var inp = $('chat-input'), send = $('chat-send');
+          if (inp) inp.style.display = 'none'; if (send) send.style.display = 'none';
+          var qb = $('chat-quick'); if (qb) qb.innerHTML = '';
+          var ib = $('inline-next-1');
+          if (ib) { ib.style.display = ''; ib.disabled = false; }
+          var b2 = $('btn-next'); if (b2) { b2.disabled = false; b2.textContent = '进入试炼场 →'; }
+          CHAT.done = true;
+          mentorSay(it.text, { then: function () { autoNext(600); } }); // 语音模式：读完总结自动出发
+          autoNext(6500); // 双保险：语音再长也不卡住
+          setTimeout(personalizeTL, 500); // 趁读总结的空档预取 STEP2 个性化题面
+        }
+      }, 750 + Math.random() * 450);
+    });
   }
   function handleAnswer(ans) {
-    var sc = SCRIPT[CHAT.step]; if (!sc) return;
+    var sc = CHAT.cur; if (!sc) return;
     addMsg('kid', ans);
     if (sc.id === 'hobby') CHAT.data.hobby = String(ans).split(',').map(function (x) { return x.trim(); });
     else CHAT.data[sc.id] = ans;
@@ -1228,17 +1351,16 @@
     }
     var q = $('chat-quick'); if (q) q.innerHTML = '';
     var inp = $('chat-input'); if (inp) inp.value = '';
-    CHAT.step++;
-    if (CHAT.step < SCRIPT.length) {
-      var acks = ['了解了！', '好的～', '有意思！', '收到！', '嗯嗯！', '记下了！', '这个回答很真实～', '星宠在认真听呢～'];
-      showTyping();
-      setTimeout(function () { hideTyping(); addMsg('ai', acks[Math.floor(Math.random() * acks.length)]); advanceChat(); }, 420);
-    }
+    CHAT.cur = null;
+    CHAT.qgenP = nextStaticId() ? qgenBuild() : null; // 预取下一问：LLM 生成正好被打字动画盖住
+    var acks = ['了解了！', '好的～', '有意思！', '收到！', '嗯嗯！', '记下了！', '这个回答很真实～', '星宠在认真听呢～'];
+    showTyping();
+    setTimeout(function () { hideTyping(); addMsg('ai', acks[Math.floor(Math.random() * acks.length)]); advanceChat(); }, 420);
   }
   $('chat-send').addEventListener('click', function () {
     var inp = $('chat-input'); if (!inp) return;
     var v = inp.value.trim(); if (!v) return;
-    var sc = SCRIPT[CHAT.step];
+    var sc = CHAT.cur;
     if (sc && (sc.type === 'quick' || sc.type === 'multi')) { // 选项只是建议：命中就选，没命中也照收
       var t = normTxt(v), chips = document.querySelectorAll('#chat-quick .qchip');
       for (var i = 0; i < chips.length; i++) {
@@ -1552,6 +1674,7 @@
   /* ── STEP 2 渲染引擎 ── */
   var ti = 0; // 题索引
   function renderTL() {
+    try { applyTlPers(); } catch (e) {}
     var q = TL[ti];
     $('flip').classList.remove('flipped');
     $('sc-tag').textContent = q.tag + ' · ' + q.age;
@@ -1678,7 +1801,7 @@
     if (!t.ai) picks.push(pool[3]); else picks.push(pool[2]);
     var sys = '你是「少年人生档案补全官」。基于档案和已答内容，提出 2 个最能补全画像缺口的问题（JSON 数组 [{"q":"问题","ph":"输入提示"}]），口吻亲切、适合10-13岁孩子、每个问题一个具体切口。';
     var user = '档案：' + JSON.stringify({ profile: FLOW.P, attrs: FLOW.S.attrs, tags: FLOW.S.tags });
-    if (FKEY) { llm(sys, user, function (txt) {
+    if (dsReady()) { llm(sys, user, function (txt) {
       if (txt) { try { var arr = JSON.parse(txt); if (arr.length >= 1) picks = arr.slice(0, 2).map(function (x) { return { q: x.q, ph: x.ph }; }); } catch (e) {} }
       cb(picks); }, true); } else cb(picks);
   }
@@ -1781,7 +1904,7 @@
         (FLOW.route === 'B' ? '走热爱变现线时它就是你的主攻属性。' : FLOW.route === 'C' ? '配合 AI 工具会放大三倍。' : '它会让你的主赛道走得更稳。') +
         '「' + low[1] + '」暂时是 ' + sc[low[0]] + '，不用慌：它是所有维度里最容易靠小事补起来的——每天一件小事就够。' };
     fillReadout(offline);
-    if (FKEY) llm(sys, user, function (t) { if (t) { try { fillReadout(JSON.parse(t)); } catch (e) {} } }, true);
+    if (dsReady()) llm(sys, user, function (t) { if (t) { try { fillReadout(JSON.parse(t)); } catch (e) {} } }, true);
   }
   function fillReadout(o) { $('radar-readout').innerHTML = '<b>' + (o.headline || '') + '</b><p>' + (o.text || '') + '</p>'; }
 
@@ -1817,7 +1940,7 @@
     FLOW.plan = o;
   }
   function buildPlan() { renderPlan(offlinePlan());
-    if (!FKEY) return;
+    if (!dsReady()) return;
     // AI 流式：思考浮层显示打字流，完成替换离线版
     $('pl-now').innerHTML = '<div class="plan-item"><b>AI 教练正在为你定制…</b><p>思考过程显示在顶部</p></div>';
     llmStreamCall(COACH, '定制方案：' + planContext(), function (full) {
@@ -1825,6 +1948,7 @@
       try { var tail = full.slice(-120); $('pl-now').innerHTML = '<div class="plan-item"><p style="color:#9DB8E8">…' + tail.replace(/</g, '&lt;') + '</p></div>'; } catch (e) {}
     }, function (full) {
       if (full) { try { renderPlan(JSON.parse(full)); toast('AI 定制版已生成'); } catch (e) {} }
+      else { renderPlan(FLOW.plan || offlinePlan()); } // 流式失败/被关 → 回离线版
     });
   }
   $('plan-gen').addEventListener('click', function () {
@@ -1998,6 +2122,11 @@
   window.__ttsTest = function (t) { return new Promise(function (res) { synthSpeak(String(t || '测试'), function () { res(VOICE.synthDead ? 'dead' : 'ok'); }); }); };
   window.__pickZh = function () { pickZhVoice(); return VOICE.zhVoice ? VOICE.zhVoice.lang : ''; };
   window.__voiceSim = function (t) { try { return voiceRoute(t); } catch (e) { return false; } };
+  window.__setHeard = function (v) { VOICE.heard = v === 'manual' ? 'manual' : 'voice'; };
+  window.__narrateQ = function () { try { narrateQuestion(); } catch (e) {} };
+  window.__testAsks = function (cb) { try { buildAsks(function (a) { cb(a); }); } catch (e) { cb(null); } };
+  window.__testPlan = function (cb) { try { buildPlan(); } catch (e) {} setTimeout(cb, 600); };
+  window.__tlGen = function () { try { personalizeTL(); } catch (e) {} };
 
   /* ── 启动 ── */
   initSign('sig-kid'); initSign('sig-par');
