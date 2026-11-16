@@ -390,6 +390,7 @@
   .fx-pick.hide { display:none; }
   #set-key-clear, #set-mic-test { min-height:44px; }
   .sp-at-sign .brand-mini { display:none; }
+  .cheer { color:#FFD98A; font-size:13px; margin-top:6px; }
   #fx-continue { margin-top:16px; }
 </style>
 </head>
@@ -488,6 +489,7 @@
   <section id="s5" class="card hide">
     <h1>盘点你的<em>未来梦想清单</em></h1>
     <p class="sub">根据你的爱好推了几个候选项（带匹配度），加上你自己想加的，最后算出要多少钱。</p>
+    <div class="sub" id="dream-tip">点亮你真心想要的，我们算算要多少钱。</div>
     <div id="dream-list"></div>
     <div class="fld" style="margin-top:10px"><label>再加一个你想要的（名字+大概价格）</label>
       <div style="display:flex;gap:8px"><input type="text" id="dream-name" placeholder="比如：一架天文望远镜" style="flex:1">
@@ -1149,6 +1151,45 @@
       '<p style="margin-top:6px">' + (FLOW.plan && FLOW.plan.motto ? '「' + esc(FLOW.plan.motto) + '」' : '') + '</p>';
   }
   function step7UI() { if (FKEY && !$('plan-key').value) $('plan-key').value = FKEY; var kr = $('plan-keyrow'); if (kr) kr.classList.toggle('hide', dsReady()); buildPlan(); }
+  function personalizeRoutes() {
+    if (!dsReady() || window.__LLM_OFF) return;
+    var sys = '你是「路线规划师」。孩子面前有三条人生路线：A=稳步学术线（升学主赛道），B=热爱变现线（把爱好做出作品集），C=AI操盘线（学会指挥AI干活）。三条路的方向、代价和结构绝对不能变，只把每条的描述改写得贴合这个孩子（自然引用TA的爱好/梦想/学业状况），让TA看到这条路和自己有关。只输出 JSON：{"A":"≤40字","B":"≤40字","C":"≤40字"}。口吻适合10-13岁，短句，不批评任何一条路。';
+    var user = '孩子档案：' + JSON.stringify({ nick: CHAT.data.nick, weakSub: CHAT.data.weakSub, hobby: CHAT.data.hobby, dream: CHAT.data.dream, acad: CHAT.data.acad });
+    llm(sys, user, function (txt) {
+      var o = null; try { o = JSON.parse(txt); } catch (e) {}
+      if (!o || FLOW.step !== 3) return;
+      var box = $('route-cards');
+      ['A', 'B', 'C'].forEach(function (k, i) {
+        var t = String(o[k] || '').slice(0, 60);
+        var card = box.children[i];
+        if (t && t.length >= 6 && card) { var d = card.querySelector('.rdesc'); if (d) d.textContent = t; }
+      });
+    }, true);
+  }
+  function personalizeDreams() {
+    if (!dsReady() || window.__LLM_OFF) return;
+    var sys = '你是「盘点推荐官」。孩子进入梦想盘点页：页上有按TA爱好推荐的梦想装备和价格，TA勾选后算总账。写一句 ≤38字 的开场引导，自然引用TA的爱好或梦想，说明这一步是「点亮真心想要的，算算需要多少星光币」。只输出 JSON：{"tip":"..."}。口吻适合10-13岁，不出现具体数字价格。';
+    var user = '档案：' + JSON.stringify({ nick: CHAT.data.nick, hobby: CHAT.data.hobby, dream: CHAT.data.dream, route: FLOW.route });
+    llm(sys, user, function (txt) {
+      var o = null; try { o = JSON.parse(txt); } catch (e) {}
+      var t = String(o && o.tip || '').slice(0, 50);
+      var el = $('dream-tip');
+      if (t && t.length >= 6 && el) el.textContent = t;
+    }, true);
+  }
+  function personalizeDone(big) {
+    if (!dsReady() || window.__LLM_OFF) return;
+    var sys = '你是「完成祝贺官」。孩子刚走完十年人生推演并签署家庭契约。写一段 ≤60字 的专属祝贺：提到TA的主攻路线字母和一个推演亮点（轨迹大事件数/座右铭/点亮梦想数），鼓励TA把契约变成行动。只输出 JSON：{"cheer":"..."}。口吻适合10-13岁，热烈但不浮夸，不用表情符号。';
+    var user = JSON.stringify({ nick: FLOW.P.nick, route: FLOW.route, big: big, motto: FLOW.plan && FLOW.plan.motto, dreams: (FLOW.dreams || []).filter(function (d) { return d.on; }).length });
+    llm(sys, user, function (txt) {
+      var o = null; try { o = JSON.parse(txt); } catch (e) {}
+      var t = String(o && o.cheer || '').slice(0, 80);
+      if (!t || t.length < 6) return;
+      var p = document.createElement('p'); p.className = 'cheer'; p.textContent = '⭐ ' + t;
+      var box = $('done-summary'); if (box) box.appendChild(p);
+      mentorSay(t);
+    }, true);
+  }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; } // 问法变体随机抽
   var SCRIPT = [
     { id: 'nick', ai: function () { return pick([
@@ -2031,9 +2072,9 @@
     renderProg();
     mentorEnter(n);
     if (n === 2) { renderTL(); }
-    if (n === 3) { renderRoutes(); }
+    if (n === 3) { renderRoutes(); personalizeRoutes(); }
     if (n === 4) { buildAsks(function (asks) { renderAsks(asks); $('btn-next').disabled = false; }); }
-    if (n === 5) { renderDreams(); }
+    if (n === 5) { renderDreams(); personalizeDreams(); }
     if (n === 6) { drawRadar(); $('btn-next').disabled = false; }
     if (n === 7) { step7UI(); $('btn-next').disabled = false; }
     if (n === 8) { $('con-text').textContent = '填好条款、双方签名后，点「完成签订」'; $('btn-next').textContent = STEP_BTNS[8]; }
@@ -2120,6 +2161,7 @@
     $('navbtn').classList.add('hide');
     var big = FLOW.S.events.filter(function (e) { return e.big; }).length;
     renderDone(big);
+    personalizeDone(big);
     toast('已保存：' + new Date().toLocaleDateString('zh-CN'));
     mentorSay('恭喜你，训练家！十年的时间线全部走完，推演报告和家庭契约都生成好了。你的星海故事，现在正式启航！');
   }
