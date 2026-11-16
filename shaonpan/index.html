@@ -664,7 +664,7 @@
      TTS: DeepSeek stella(有Key) → speechSynthesis 兜底 → 静默
      ASR: 麦克风 PCM WAV → DeepSeek /v1/tools/asr → voiceRoute 路由到当前阶段 */
   var VOICE = { on: false, state: 'idle', log: [], q: [], playing: false, spent: 0, ttsCache: {}, _autoT: 0, _curAudio: null, lastAutoDelay: 0,
-    unlocked: false, synthDead: false, zhVoice: null, micOk: null, lastMicErr: '', lastAsrText: '', lastEngine: 'none', ac: null, dsFail: 0,
+    unlocked: false, synthDead: false, zhVoice: null, micOk: null, lastMicErr: '', lastAsrText: '', lastEngine: 'none', ac: null, dsFail: 0, pq: [],
     lastSayAt: 0, playDelayUntil: 0,
     synth: ('speechSynthesis' in window) ? speechSynthesis : null,       // TTS 引擎接缝（测试可注入 mock）
     U: ('SpeechSynthesisUtterance' in window) ? SpeechSynthesisUtterance : null };
@@ -678,8 +678,9 @@
     VOICE.log.push(String(text));
     VOICE.lastSayAt = Date.now(); // 自动开麦的“导师安静期”从最后一次说话算起
     if (!VOICE.on) { if (opts && opts.then) opts.then(); return; }
-    VOICE.q.push({ text: String(text), then: opts && opts.then });
-    voicePump();
+    var item = { text: String(text), then: opts && opts.then };
+    if (!VOICE.unlocked && ('ontouchstart' in window)) { VOICE.pq.push(item); return; } // 触屏：未解锁先排队，首次触摸后一句不少地播
+    VOICE.q.push(item); voicePump();
   }
   function voicePump() {
     if (VOICE.playing) return;
@@ -776,8 +777,13 @@
       var a = new Audio(SILENT); a.volume = 0;
       var p = a.play(); if (p && p.catch) p.catch(function () {});
     } catch (e) {}
+    if (VOICE.pq && VOICE.pq.length) { // 解锁了：把排队的话全部倒进播放队列
+      while (VOICE.pq.length) VOICE.q.push(VOICE.pq.shift());
+      voicePump();
+    }
   }
   try { if (VOICE.synth && VOICE.synth.addEventListener) VOICE.synth.addEventListener('voiceschanged', pickZhVoice); pickZhVoice(); } catch (e) {}
+  try { if (localStorage.getItem('sp_voiceon') === '1') { VOICE.on = true; voiceUI(); } } catch (e) {} // 上次开过语音：这次打开默认开启
   function renderDiag() { // 语音自检面板：朗读/解锁/麦克风/识别 四行状态
     var el = $('set-diag'); if (!el) return;
     var synthLine = VOICE.synthDead ? '系统合成不可用✖'
@@ -797,13 +803,14 @@
   }
   function voiceOn() {
     VOICE.on = true; voiceUI(); voiceSet('idle');
+    try { localStorage.setItem('sp_voiceon', '1'); } catch (e) {} // 偏好记住：下次打开默认开声音
     try { audioUnlock(); } catch (e) {}
     var tip = document.querySelector('#voice-orb .vo-tip'); if (tip) tip.classList.remove('show');
     chatSpeakCurrent();
   }
   function voiceToggle(on) {
     if (on === VOICE.on) return;
-    if (on) voiceOn(); else { VOICE.on = false; voiceUI(); mentorInterrupt(); }
+    if (on) voiceOn(); else { VOICE.on = false; voiceUI(); mentorInterrupt(); try { localStorage.setItem('sp_voiceon', '0'); } catch (e) {} }
   }
   var AUTO_GEN = 0; // 推进代际：手动走一步就换代，旧语音回调挂的自动推进全部作废
   function autoNextGen(g, delay) { // 只在题目未被手动推进时生效
@@ -1341,12 +1348,16 @@
     if (!VOICE.on) voiceOn();
     micToggle();
   });
-  // 首次触摸自动开语音（满足 iOS 音频手势要求）
+  // 首次触摸：解锁音频 + 开语音（若已默认开启则让导师立刻开口）——iOS 手势要求
   document.addEventListener('pointerdown', function once() {
     document.removeEventListener('pointerdown', once, true);
-    if (!VOICE.on) voiceOn();
+    try { audioUnlock(); } catch (e) {}
+    if (!VOICE.on) voiceOn(); else chatSpeakCurrent();
   }, true);
-  setTimeout(function () { var tip = document.querySelector('#voice-orb .vo-tip'); if (tip) tip.classList.add('show'); }, 3600);
+  setTimeout(function () {
+    var tip = document.querySelector('#voice-orb .vo-tip');
+    if (tip) { if (VOICE.on) tip.textContent = '🔊 点一下屏幕，导师开口说话'; tip.classList.add('show'); }
+  }, 3600);
   setTimeout(function () { var tip = document.querySelector('#voice-orb .vo-tip'); if (tip && !VOICE.on) tip.classList.remove('show'); }, 14000);
   setTimeout(advanceChat, 700);
 
