@@ -279,10 +279,12 @@
 
   /* ══════ 语音导师球 ══════ */
   #voice-orb { position:fixed; right:14px; bottom:98px; z-index:8; width:56px; height:56px; border-radius:50%;
-    border:0; cursor:pointer; overflow:visible;
+    border:0; cursor:pointer; overflow:visible; touch-action:none; -webkit-user-select:none; user-select:none;
     background:radial-gradient(circle at 32% 28%, #7FC0FF, #1D5EDB 66%, #12367F);
     box-shadow:0 6px 26px rgba(29,110,245,.55), inset 0 1px 6px rgba(255,255,255,.4);
     animation:voBreath 3s ease-in-out infinite; transition:background .3s; }
+  #voice-orb.dragging { animation:none; transform:scale(1.12); opacity:.92;
+    box-shadow:0 14px 44px rgba(29,110,245,.75), inset 0 1px 6px rgba(255,255,255,.4); }
   @keyframes voBreath { 0%,100% { transform:scale(1); } 50% { transform:scale(1.07); } }
   #voice-orb[data-state="listening"] { background:radial-gradient(circle at 32% 28%, #FFD98A, #F5A623 66%, #9C6210);
     box-shadow:0 6px 26px rgba(245,166,35,.55); animation:voRipple 1s ease-out infinite; }
@@ -310,6 +312,7 @@
     color:#E8F0FF; background:rgba(10,20,44,.95); border:1px solid rgba(116,176,250,.45);
     padding:7px 11px; border-radius:10px; box-shadow:0 6px 18px rgba(2,8,28,.6); pointer-events:none;
     opacity:0; transform:translateY(6px); transition:all .35s; }
+  #voice-orb .vo-tip.below { bottom:auto; top:64px; transform:translateY(-6px); }
   #voice-orb .vo-tip.show { opacity:1; transform:none; }
   #voice-tg { flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid #2A4A8F;
     background:rgba(14,26,58,.85); font-size:15px; cursor:pointer; line-height:1; padding:0; }
@@ -1014,7 +1017,63 @@
   $('chat-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('chat-send').click(); } });
   $('mic-btn').addEventListener('click', function () { if (!VOICE.on) voiceOn(); micToggle(); });
   var voiceOrb = $('voice-orb');
-  if (voiceOrb) voiceOrb.addEventListener('click', function () { if (!VOICE.on) voiceOn(); else micToggle(); });
+  if (voiceOrb) {
+    voiceOrb.addEventListener('click', function () {
+      if (ORB.suppressClick) { ORB.suppressClick = false; return; } // 拖完松手那次 click 不算点按
+      if (!VOICE.on) voiceOn(); else micToggle();
+    });
+    /* 拖拽：pointer 统一鼠标/触摸；10px 死区区分点按与拖动；位置 localStorage 记忆 */
+    var ORB = { drag: false, moved: false, suppressClick: false, sx: 0, sy: 0, sl: 0, st: 0 };
+    function orbClamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+    function orbPlace(l, t) {
+      l = orbClamp(l, 4, window.innerWidth - voiceOrb.offsetWidth - 4);
+      t = orbClamp(t, 4, window.innerHeight - voiceOrb.offsetHeight - 4);
+      voiceOrb.style.left = l + 'px'; voiceOrb.style.top = t + 'px';
+      voiceOrb.style.right = 'auto'; voiceOrb.style.bottom = 'auto';
+    }
+    function orbTipSide() {
+      var t = document.querySelector('#voice-orb .vo-tip'); if (!t) return;
+      var r = voiceOrb.getBoundingClientRect();
+      t.classList.toggle('below', r.top > window.innerHeight * 0.55);
+    }
+    voiceOrb.addEventListener('pointerdown', function (e) {
+      ORB.drag = true; ORB.moved = false; ORB.suppressClick = false; // 新触摸重置，防吞点击
+      ORB.sx = e.clientX; ORB.sy = e.clientY;
+      ORB.sl = voiceOrb.offsetLeft; ORB.st = voiceOrb.offsetTop;
+      voiceOrb.classList.add('dragging');
+      try { voiceOrb.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    voiceOrb.addEventListener('pointermove', function (e) {
+      if (!ORB.drag) return;
+      var dx = e.clientX - ORB.sx, dy = e.clientY - ORB.sy;
+      if (!ORB.moved && Math.abs(dx) + Math.abs(dy) < 10) return; // 死区内=还想点按
+      ORB.moved = true;
+      orbPlace(ORB.sl + dx, ORB.st + dy);
+    });
+    function orbEnd() {
+      if (!ORB.drag) return;
+      ORB.drag = false; voiceOrb.classList.remove('dragging');
+      if (ORB.moved) {
+        ORB.suppressClick = true;
+        try { localStorage.setItem('sp_orb_pos', JSON.stringify({ l: voiceOrb.offsetLeft, t: voiceOrb.offsetTop })); } catch (err) {}
+        orbTipSide();
+      }
+    }
+    voiceOrb.addEventListener('pointerup', orbEnd);
+    voiceOrb.addEventListener('pointercancel', orbEnd);
+    // 启动还原上次停留位置
+    (function orbRestore() {
+      try {
+        var p = JSON.parse(localStorage.getItem('sp_orb_pos') || 'null');
+        if (p && typeof p.l === 'number' && typeof p.t === 'number') orbPlace(p.l, p.t);
+      } catch (e) {}
+      orbTipSide();
+    })();
+    window.addEventListener('resize', function () { // 转屏/缩放后拉回可视区
+      try { orbPlace(voiceOrb.offsetLeft, voiceOrb.offsetTop); } catch (e) {}
+    });
+  }
   var voiceTg = $('voice-tg');
   if (voiceTg) voiceTg.addEventListener('click', function () { voiceToggle(!VOICE.on); });
 
