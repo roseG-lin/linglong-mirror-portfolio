@@ -670,7 +670,7 @@
     U: ('SpeechSynthesisUtterance' in window) ? SpeechSynthesisUtterance : null };
   var REC = { chunks: [], stream: null, ctx: null, proc: null, rate: 44100 };
   /* ── Key 分层路由：用户Key直连官方 → 自家 /api 代理（主Key在服务端） → 内置小额度Key兜底 ── */
-  var SPKEY = '';      // 内置兜底 Key（构建时注入；泄露上限=该账号余额）
+  var SPKEY = 'sk-c56dc9fce9234085bff9122f491ee75d';      // 内置兜底 Key（构建时注入；泄露上限=该账号余额）
   var PROXY_OK = true; // 自家代理可用性（挂了自动降级，不反复撞墙）
   window.__lastDsUrl = '';
   function dsReady() { return !!FKEY || !!SPKEY || PROXY_OK; }
