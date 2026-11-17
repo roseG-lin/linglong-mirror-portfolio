@@ -628,7 +628,7 @@
   function llmHide() { $('llmbar').classList.remove('show'); }
 
   /* ── LLM 客户端 v2（流式+进度可视化） ── */
-  function llm(sys, user, cb, json) {
+  function llm(sys, user, cb, json, maxTok) {
     if (!dsReady()) return cb(null);
     window.__llmCalls = (window.__llmCalls || 0) + 1;
     if (window.__LLM_OFF) return cb(null);
@@ -639,7 +639,7 @@
     llmShow();
     dsPost('/v1/chat/completions', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 800, stream: !json,
+      body: JSON.stringify({ model: 'deepseek-chat', max_tokens: maxTok || 800, stream: !json,
         response_format: json ? { type: 'json_object' } : undefined,
         messages: [{ role: 'system', content: sys + REDLINE_TXT }, { role: 'user', content: user }] })
     }).then(function (r) { return r.json().then(function (j) { return { raw: r, j: j }; }); })
@@ -651,7 +651,7 @@
       })
       .catch(function () { llmHide(); cbw(null); });
   }
-  function llmStreamCall(sys, user, onChunk, done) {
+  function llmStreamCall(sys, user, onChunk, done, maxTok) {
     if (!dsReady()) return done(null);
     window.__llmCalls = (window.__llmCalls || 0) + 1;
     if (window.__LLM_OFF) return done(null);
@@ -662,7 +662,7 @@
     llmShow();
     dsPost('/v1/chat/completions', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 500, stream: true,
+      body: JSON.stringify({ model: 'deepseek-chat', max_tokens: maxTok || 1000, stream: true,
         messages: [{ role: 'system', content: sys + REDLINE_TXT }, { role: 'user', content: user }] })
     }).then(function (r) {
       var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
@@ -1132,7 +1132,7 @@
             return { title: String(x && x.title || '').slice(0, 24), desc: String(x && x.desc || '').slice(0, 80) };
           });
         }
-      }, true);
+      }, true, 1200);
     } catch (e) {}
   }
   function applyTlPers() { // renderTL 时套用（测试注入 __TLPERS 优先；只套一次）
@@ -1159,7 +1159,7 @@
   function budgetTrip() { if (!BUDGET.tripped) { BUDGET.tripped = true; if (!BUDGET.toastShown) { BUDGET.toastShown = true; toast('导师切到离线模式，内容照常，不影响使用'); } } }
   function budgetOnDone(ms, failed) {
     if (BUDGET.tripped) return;
-    if (failed) BUDGET.fail++; else BUDGET.wait += ms;
+    if (failed) BUDGET.fail++; else BUDGET.wait += Math.max(0, ms - 3000); // 痛感指标：每次调用超 3s 的部分才算孩子干等（正常节奏 13×1.5s 不会误熔断）
     if (BUDGET.wait > 12000 || BUDGET.fail >= 3) budgetTrip();
   }
   function renderDone(big) {
@@ -2041,7 +2041,7 @@
     }, function (full) {
       if (full) { try { renderPlan(JSON.parse(full)); toast('AI 定制版已生成'); } catch (e) {} }
       else { renderPlan(FLOW.plan || offlinePlan()); } // 流式失败/被关 → 回离线版
-    });
+    }, 1000);
   }
   $('plan-gen').addEventListener('click', function () {
     var k = $('plan-key').value.trim();
@@ -2052,15 +2052,27 @@
   /* ══════ STEP 8 契约 ══════ */
   function initSign(id) {
     var cv = $(id), x = cv.getContext('2d');
-    cv.width = cv.offsetWidth * 2; cv.height = cv.offsetHeight * 2; x.scale(2, 2);
-    x.lineWidth = 2.4; x.lineCap = 'round'; x.strokeStyle = '#3D2B1F';
-    var draw = false, has = false;
+    x.lineWidth = 2.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#3D2B1F';
+    var draw = false, has = false, last = null, moved = false;
+    function fit() { // 画布尺寸首次落笔/进页才定——启动时区块隐藏 offsetWidth=0，画布曾被打成 0×0（真机签不了根因）
+      var w = cv.offsetWidth, h = cv.offsetHeight;
+      if (w > 0 && h > 0 && (cv.width !== Math.round(w * 2) || cv.height !== Math.round(h * 2))) {
+        cv.width = Math.round(w * 2); cv.height = Math.round(h * 2);
+        x.setTransform(2, 0, 0, 2, 0, 0);
+        x.lineWidth = 2.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#3D2B1F';
+      }
+    }
+    fit();
     function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left), y: (e.clientY - r.top) }; }
-    function start(e) { e.preventDefault(); draw = true; var p = pos(e); x.beginPath(); x.moveTo(p.x, p.y); }
-    function move(e) { if (!draw) return; e.preventDefault(); var p = pos(e); x.lineTo(p.x, p.y); x.stroke(); has = true; }
-    function end() { draw = false; }
+    function start(e) { if (e.cancelable) e.preventDefault(); fit(); draw = true; moved = false; var p = pos(e); last = p; x.beginPath(); x.moveTo(p.x, p.y); }
+    function move(e) { if (!draw) return; if (e.cancelable) e.preventDefault(); var p = pos(e); last = p; x.lineTo(p.x, p.y); x.stroke(); has = true; moved = true; }
+    function end() { if (draw && !moved && last) { x.beginPath(); x.arc(last.x, last.y, 1.6, 0, 6.3); x.fillStyle = '#3D2B1F'; x.fill(); has = true; } draw = false; }
     cv.addEventListener('pointerdown', start); cv.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
+    window.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.addEventListener('touchstart', function (e) { if (e.cancelable) e.preventDefault(); if (e.touches && e.touches[0]) start({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, cancelable: e.cancelable, preventDefault: function () {} }); }, { passive: false });
+    cv.addEventListener('touchmove', function (e) { if (!draw) return; if (e.cancelable) e.preventDefault(); if (e.touches && e.touches[0]) move({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, cancelable: e.cancelable, preventDefault: function () {} }); }, { passive: false });
+    cv.addEventListener('touchend', function () { end(); }, { passive: false });
+    cv.__fit = fit;
     cv.__has = function () { return has; };
     cv.__clear = function () { x.clearRect(0, 0, cv.width, cv.height); has = false; };
   }
@@ -2097,6 +2109,7 @@
   function enterStep(n) {
     FLOW.step = n; AUTO_GEN++; clearTimeout(VOICE._autoT);
     document.body.classList.toggle('sp-at-sign', n === 8);
+    if (n === 8 && window.__fitSigns) { window.__fitSigns(); setTimeout(window.__fitSigns, 350); }
     STEPS.forEach(function (id, i) { if (id && $(id)) $(id).classList.toggle('hide', i !== n); });
     $('sdone').classList.add('hide');
     $('navbtn').classList.remove('hide');
@@ -2213,6 +2226,8 @@
   window.__sanitize = function (s) { return sanitizeOut(s); };
   window.__BUDGET = BUDGET;
   window.__finishSave = function (big, nick) { FLOW.P.nick = nick || FLOW.P.nick; return saveArchive(big); };
+  window.__fitSigns = function () { try { $('sig-kid').__fit(); $('sig-par').__fit(); } catch (e) {} };
+  window.__budgetOnDone = function (ms, failed) { budgetOnDone(ms, failed); };
   window.__pDone = function (big) { personalizeDone(big); };
   window.__fillReadout = function (o) { fillReadout(o); };
   window.__renderPlan = function (o) { renderPlan(o); };
