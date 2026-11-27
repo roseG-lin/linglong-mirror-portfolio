@@ -137,7 +137,7 @@ textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--
 .proc .p .d{font-size:12px;color:var(--faint);margin-top:2px}
 .gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:10px}
 .gates .g{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:12px 15px;min-width:0}
-.gates .g .st{font-size:12px;font-family:var(--mono);color:var(--green)}
+.gates .g .st{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-family:var(--mono);color:var(--green)}
 .gates .g .st.warn{color:var(--orange)}
 .gates .g b{display:block;font-size:14px;font-weight:600;margin-top:4px}
 .gates .g span{display:block;font-size:12.5px;color:var(--sub);margin-top:3px;word-break:break-all}
@@ -247,6 +247,15 @@ footer a{color:var(--blue);text-decoration:none}
 .burst{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:99}
 .chip,.entry{overflow:hidden}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+/* ---------- v2.4 图标系统 / tide / 紧凑排版 ---------- */
+.ic{display:block}
+.tabbar button .ic{margin:0 auto 2px}
+.entry .ico .ic{margin:0}
+.btn{position:relative;overflow:hidden}
+.btn .tide-lab{position:relative;z-index:1}
+.tide-c{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero.home{padding:24px 0 4px}
+.hero.home h1{font-size:clamp(24px,5.5vw,30px)}
 @media (min-width: 700px){ .tabbar .in{max-width:420px;border-radius:22px 22px 0 0;border:1px solid var(--hair2);border-bottom:0} }
 </style>
 </head>
@@ -254,7 +263,7 @@ footer a{color:var(--blue);text-decoration:none}
 <div class="nav"><div class="in">
   <button class="back" id="backBtn" onclick="location.hash='#/'">‹ 概览</button>
   <span class="name" id="navName">客户现场问题闭环台账</span>
-  <span class="badge">v2.3</span>
+  <span class="badge">v2.4</span>
   <span class="sp"></span>
   <span class="parity-ok" id="navParity">引擎对拍 28/28 全绿</span>
 </div></div>
@@ -264,13 +273,12 @@ footer a{color:var(--blue);text-decoration:none}
 
   <!-- ============ 概览 ============ -->
   <div class="view" id="v-home">
-    <div class="hero">
+    <div class="hero home">
       <div class="kicker">Field Issue Closed-Loop Ledger · Trial Prototype</div>
-      <h1>现场的问题，当天有人管，件件有台账。</h1>
-      <p class="lede">把客户现场的微信、电话、口头记录变成<b>可溯源台账</b>、<b>SLA 超时预警</b>和<b>客户周报初稿</b>——对应 FDE 岗「响应、跟进及反馈」的工程化答案。</p>
+      <h1>现场问题闭环台账</h1>
+      <p class="lede">微信/电话/口头的现场记录 → <b>可溯源台账</b>、<b>SLA 超时预警</b>、<b>周报初稿</b>。点开即用，一功能一界面。</p>
     </div>
     <section>
-      <div class="sec-sub" style="margin-bottom:12px">选择一个功能（每个功能独立界面，支持深链直达）</div>
       <div class="entries" id="entries"></div>
     </section>
     <section>
@@ -304,7 +312,7 @@ footer a{color:var(--blue);text-decoration:none}
     <footer>
       <p>客户现场问题闭环台账 v2.1 · 模拟样例 · 不进搜索引擎索引</p>
       <p>视觉参考：shadcn/ui Card（弱边框/muted 分层）· Apple HIG Typography · iOS 系统色 | 引擎：Python 处理链同规则移植，黄金对拍 28/28</p>
-      <p>微交互手法参考：<a href="https://github.com/guanmo-ai/ui-moments">ui-moments</a>（MIT）——copy 图标 draw-in / odometer 卷轴 / ink 主题扩散 / leaf 指示器 / burst 粒子 / 按压态 / notch 滑块</p>
+      <p>微交互手法参考：<a href="https://github.com/guanmo-ai/ui-moments">ui-moments</a>（MIT）——copy 图标 draw-in / odometer 卷轴 / ink 主题扩散 / leaf 指示器 / burst 粒子 / tide 潮位运行态 / 按压态 / notch 滑块</p>
       <p>相关：<a href="https://www.remifei.cn/">remifei.cn</a> · <a href="https://www.remifei.cn/iv/">集成验证工作台</a> · <a href="https://www.remifei.cn/wb/">WorkBuddy 工作台</a></p>
     </footer>
   </div>
@@ -313,28 +321,28 @@ footer a{color:var(--blue);text-decoration:none}
   <div class="view" id="v-run">
     <div class="hero" style="padding-top:26px">
       <h1 style="font-size:clamp(24px,5vw,30px)">输入与运行</h1>
-      <p class="lede" style="font-size:15px">选内置样例或粘贴现场记录，引擎在浏览器本地实时运行（统计口径与 SLA 见运行信息条）。</p>
+      <p class="lede" style="font-size:15px">选内置样例或粘贴现场记录 → 结果立即可看。</p>
     </div>
     <section>
       <div class="chips" id="chips"></div>
       <div class="card" id="ioCard">
-        <div class="runinfo" id="ioMeta" style="margin:0 0 10px"></div>
-        <div class="sla-row">
-          <span class="sla-lab">SLA</span>
-          <input type="range" id="slaRange" min="0.5" max="4" step="0.5" value="1" aria-label="响应时限 SLA 小时">
-          <b id="slaVal">1h</b>
-          <span class="sla-hint">0.5–4h · 0.5 步进 · 官网商务承诺口径 1h · 调整后当前运行实时重算</span>
-        </div>
         <div id="freeWrap" style="display:none">
           <textarea id="freeText" spellcheck="false" placeholder="客户：某某机器人&#10;日期：2026-11-27&#10;&#10;- 10:40 真机部署页面连不上，下午要演示&#10;- 12:10 已回复，工程师远程查看中&#10;- 15:00 客户确认问题已解决"></textarea>
           <div class="hint">格式提示：首行「客户：」、次行「日期：YYYY-MM-DD」可省略；每条记录一行（时间戳/列表符开头自动切块）。</div>
-          <p style="margin-top:12px"><button class="btn" id="runBtn">生成台账</button></p>
+          <p style="margin-top:12px"><button class="btn" id="runBtn"><canvas class="tide-c" aria-hidden="true"></canvas><span class="tide-lab">生成台账</span></button></p>
         </div>
       </div>
     </section>
     <section>
       <h2 style="font-size:18px">引擎过程</h2>
-      <div class="sec-sub">事件分类透明展示 · 防编造三道门逐条过检</div>
+      <div class="sec-sub">事件分类透明展示 · 防编造三道门逐条过检 · SLA 可调</div>
+      <div class="runinfo slim" id="ioMeta" style="margin:0 0 10px"></div>
+      <div class="sla-row" style="margin:0 0 12px">
+        <span class="sla-lab">SLA</span>
+        <input type="range" id="slaRange" min="0.5" max="4" step="0.5" value="1" aria-label="响应时限 SLA 小时">
+        <b id="slaVal">1h</b>
+        <span class="sla-hint">0.5–4h · 0.5 步进 · 官网商务承诺口径 1h · 调整后当前运行实时重算</span>
+      </div>
       <div class="proc" id="proc"></div>
       <div class="gates" id="gates"></div>
       <div class="cta" id="runCta"></div>
@@ -422,6 +430,18 @@ footer a{color:var(--blue);text-decoration:none}
     /* 全局运行状态（sessionStorage 持久——刷新不丢最近一次结果） */
     var store = { run: null, sla: 1, acks: {}, lastProblem: null };
     var motionOK = function(){ return !matchMedia('(prefers-reduced-motion: reduce)').matches; };
+    /* 图标系统（全 SVG，禁 emoji） */
+    var ICONS = {
+      home: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/>',
+      run: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+      ledger: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>',
+      alerts: '<path d="M12 4a6 6 0 0 1 6 6v4l1.5 3h-15L6 14v-4a6 6 0 0 1 6-6z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/>',
+      weekly: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/>',
+      inbox: '<path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 13 7 6h10l2 7v6H5z"/>'
+    };
+    function icon(name, size){
+      return '<svg class="ic" width="'+(size||20)+'" height="'+(size||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
+    }
     /* WAAPI 包装：后台标签页动画会冻结在第 0 帧且压过 inline style——定时 finish() 兜底跳到末帧 */
     function animSafe(el, keyframes, opts, ondone){
       if(!motionOK()){ if(ondone) ondone(); return null; }
@@ -591,8 +611,8 @@ footer a{color:var(--blue);text-decoration:none}
       store.lastProblem = ec.problem;
       var g = run.r.gate;
       document.getElementById('gates').innerHTML =
-        '<div class="g"><div class="st">'+(g.rejected.length? '⚠ '+g.rejected.length+' 拒绝':'✓ 0 拒绝')+'</div><b>门一 · 溯源强校验</b><span>行必须带源引用，描述须为原文子序列——凭空的行直接拒</span></div>'
-        + '<div class="g"><div class="st '+(g.contradictions.length?'warn':'')+'">'+(g.contradictions.length?'⚠ '+g.contradictions.length+' 条矛盾':'✓ 无矛盾')+'</div><b>门二 · 不静默取值</b><span>「已解决→仍有问题」自动撤销闭环，标待人工确认</span></div>'
+        '<div class="g"><div class="st">'+(g.rejected.length? icon('alerts',13)+' '+g.rejected.length+' 拒绝':'✓ 0 拒绝')+'</div><b>门一 · 溯源强校验</b><span>行必须带源引用，描述须为原文子序列——凭空的行直接拒</span></div>'
+        + '<div class="g"><div class="st '+(g.contradictions.length?'warn':'')+'">'+(g.contradictions.length?icon('alerts',13)+' '+g.contradictions.length+' 条矛盾':'✓ 无矛盾')+'</div><b>门二 · 不静默取值</b><span>「已解决→仍有问题」自动撤销闭环，标待人工确认</span></div>'
         + '<div class="g"><div class="st">✓ 结构性</div><b>门三 · 报告无自由数字槽</b><span>周报数字只能来自聚合函数，想编没有入口</span></div>';
       document.getElementById('runCta').innerHTML =
         '<a href="#/ledger">查看台账（'+run.out.items.length+' 条）→</a>'
@@ -626,7 +646,39 @@ footer a{color:var(--blue);text-decoration:none}
     bf.onclick = function(){ selectChip('full'); }; chips.appendChild(bf);
     var bfr = document.createElement('button'); bfr.className='chip'; bfr.dataset.key='free'; bfr.textContent='✎ 自由输入';
     bfr.onclick = function(){ selectChip('free'); }; chips.appendChild(bfr);
+    /* Tide 潮位运行态（手法：ui-moments Tide Progress） */
+    function tidePlay(canvas){
+      if(!motionOK()) return;
+      var rect = canvas.parentNode.getBoundingClientRect();
+      if(rect.width < 10) return;
+      var ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * ratio);
+      canvas.height = Math.round(rect.height * ratio);
+      var ctx = canvas.getContext('2d');
+      var t0 = null, dur = 680, done = false;
+      function frame(ts){
+        if(done) return;
+        if(t0 === null) t0 = ts;
+        var pg = Math.min((ts - t0) / dur, 1);
+        var level = pg < .55 ? (pg / .55) : (1 - (pg - .55) / .45);
+        var W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        var base = H * (1 - level * .8);
+        ctx.fillStyle = 'rgba(255,255,255,.25)';
+        ctx.beginPath(); ctx.moveTo(0, H);
+        for(var x = 0; x <= W; x += 3){
+          var t = x / W;
+          ctx.lineTo(x, base + Math.sin(t * Math.PI * 2.2 + pg * 4) * 3 * ratio * (1 - Math.abs(pg - .5) * 1.2));
+        }
+        ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+        if(pg < 1) requestAnimationFrame(frame);
+        else { done = true; ctx.clearRect(0, 0, W, H); }
+      }
+      requestAnimationFrame(frame);
+      setTimeout(function(){ done = true; ctx.clearRect(0, 0, canvas.width, canvas.height); }, 900); // 后台冻结兜底
+    }
     document.getElementById('runBtn').onclick = function(){
+      tidePlay(this.querySelector('.tide-c'));
       var t = document.getElementById('freeText').value || '';
       var r = E.runPipelineFiles([{ text: t, file: '自由输入.md' }], new Date(), store.sla);
       setResult({ r:r, out:E.serialize(r), sla:store.sla, re:{kind:'free', text:t},
@@ -689,7 +741,7 @@ footer a{color:var(--blue);text-decoration:none}
     }
 
     function emptyState(name, title, hint){
-      return '<div class="empty"><div class="ico">📋</div><b>'+esc(title)+'</b><p>'+esc(hint)+'</p>'
+      return '<div class="empty"><div class="ico">'+icon('inbox',30)+'</div><b>'+esc(title)+'</b><p>'+esc(hint)+'</p>'
         + '<a class="btn small" style="text-decoration:none;display:inline-block" href="#/run">去运行 →</a></div>';
     }
 
@@ -705,12 +757,14 @@ footer a{color:var(--blue);text-decoration:none}
           + '<div class="ids">'+(ids.length?esc(ids.join(' · ')):'无')+'</div>'+(detailHtml||'')+'</div>';
       }
       var pend = items.filter(function(it){ return A.pending.indexOf(it.iid)>=0; });
-el.innerHTML =
-        grp('响应超时（超 SLA 1h 未首响）', A.timeout)
-        + grp('首响超时（已响应但超 SLA）', A.first_over)
-        + grp('状态矛盾待人工确认', A.contradiction)
-        + grp('缺信息待补录', A.pending,
-          pend.map(function(it){return '<div class="item" style="margin:8px 0 0"><div class="desc" style="font-size:14px">'+esc(it.iid)+' '+esc(it.desc)+'</div><div class="note">'+esc(it.note)+'</div></div>';}).join(''));
+      var groups = [
+        ['响应超时（超 SLA 1h 未首响）', A.timeout, ''],
+        ['首响超时（已响应但超 SLA）', A.first_over, ''],
+        ['状态矛盾待人工确认', A.contradiction, ''],
+        ['缺信息待补录', A.pending,
+          pend.map(function(it){return '<div class="item" style="margin:8px 0 0"><div class="desc" style="font-size:14px">'+esc(it.iid)+' '+esc(it.desc)+'</div><div class="note">'+esc(it.note)+'</div></div>';}).join('')]
+      ].sort(function(a, b){ return (b[1].length ? 1 : 0) - (a[1].length ? 1 : 0); }); // 非空组优先
+      el.innerHTML = groups.map(function(g){ return grp(g[0], g[1], g[2]); }).join('');
       stagger(el);
     }
 
@@ -773,12 +827,12 @@ el.innerHTML =
       var timeoutN = run ? (run.out.alerts.timeout.length + run.out.alerts.first_over.length) : null;
       var custN = run ? Object.keys(run.out.weekly).length : null;
       document.getElementById('entries').innerHTML =
-        entryHtml('#/run','⚙︎','输入与运行', run? '上次：'+run.source : '6 份样例 + 自由输入', '去运行 →')
-        + entryHtml('#/ledger','🗂','台账', items===null?'未运行':items+' 条可溯源条目', '逐条看溯源 →')
-        + entryHtml('#/alerts','⚠','预警', timeoutN===null?'未运行':timeoutN+' 条 SLA 超时', '看证据链 →')
-        + entryHtml('#/weekly','📄','周报初稿', custN===null?'未运行':custN+' 个客户聚合', '一键复制 →');
+        entryHtml('#/run','run','输入与运行', run? '上次：'+run.source : '6 份样例 + 自由输入', '去运行 →')
+        + entryHtml('#/ledger','ledger','台账', items===null?'未运行':items+' 条可溯源条目', '逐条看溯源 →')
+        + entryHtml('#/alerts','alerts','预警', timeoutN===null?'未运行':timeoutN+' 条 SLA 超时', '看证据链 →')
+        + entryHtml('#/weekly','weekly','周报初稿', custN===null?'未运行':custN+' 个客户聚合', '一键复制 →');
       function entryHtml(href, ico, name, d, go){
-        return '<a class="entry" href="'+href+'" style="text-decoration:none;color:inherit"><span class="ico">'+ico+'</span>'
+        return '<a class="entry" href="'+href+'" style="text-decoration:none;color:inherit"><span class="ico">'+icon(ico,24)+'</span>'
           + '<b>'+esc(name)+'</b><span class="n">'+esc(d)+'</span><span class="d" style="display:none"></span><span class="go">'+esc(go)+'</span></a>';
       }
     }
@@ -861,14 +915,14 @@ el.innerHTML =
       '/weekly':{ el:'v-weekly', tab:'weekly', name:'周报初稿', back:true }
     };
     var TABS = [
-      ['home','◎','概览'], ['run','⚙︎','运行'], ['ledger','🗂','台账'], ['alerts','⚠','预警'], ['weekly','📄','周报']
+      ['home','概览'], ['run','运行'], ['ledger','台账'], ['alerts','预警'], ['weekly','周报']
     ];
     var tabsEl = document.getElementById('tabs');
     var tabLeaf = document.getElementById('tabLeaf');
     TABS.forEach(function(t){
       var b = document.createElement('button');
-      b.dataset.route = t[0]; b.innerHTML = '<span class="ico">'+t[1]+'</span><span>'+t[2]+'</span>';
-      b.onclick = function(){ location.hash = t[0]==='home' ? '#/' : '#'+t[0]; };
+      b.dataset.route = t[0]; b.innerHTML = icon(t[0], 20) + '<span>'+t[1]+'</span>';
+      b.onclick = function(){ location.hash = t[0]==='home' ? '#/' : '#/'+t[0]; };
       tabsEl.appendChild(b);
     });
     function positionLeaf(){
