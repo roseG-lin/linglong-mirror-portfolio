@@ -256,6 +256,31 @@ footer a{color:var(--blue);text-decoration:none}
 .tide-c{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero.home{padding:24px 0 4px}
 .hero.home h1{font-size:clamp(24px,5.5vw,30px)}
+/* ---------- v2.5 对照效果图样式 ---------- */
+.entry.stat .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center}
+.entry.stat .ico.c-blue{background:var(--blue-soft);color:var(--blue)}
+.entry.stat .ico.c-green{background:var(--green-soft);color:var(--green)}
+.entry.stat .ico.c-orange{background:var(--orange-soft);color:var(--orange)}
+.entry.stat .ico.c-purple{background:var(--purple-soft);color:var(--purple)}
+.entry.stat .lab{color:var(--sub);font-size:13px;display:block;margin-top:9px}
+.entry.stat .n{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.entry.stat .sub{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
+.entry.stat .chev{position:absolute;right:16px;bottom:16px;color:var(--blue);font-size:20px;line-height:1}
+.runline{display:block;font-size:13.5px;color:var(--blue);text-decoration:none;padding:10px 14px;
+  background:var(--card);border:1px dashed var(--hair);border-radius:14px;margin-top:12px;text-align:center}
+.item .top .st-pill{margin-left:auto}
+.item .desc{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.item .meta{font-size:12.5px;color:var(--sub);margin-top:8px;word-break:break-all}
+.warnbar{background:var(--orange-soft);color:var(--orange);border-radius:9px;padding:6px 10px;
+  font-size:12.5px;margin-top:8px;word-break:break-all}
+.item .quote{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-closed{background:var(--green);color:#fff}
+.tg-follow{background:var(--blue);color:#fff}
+.tg-open{background:var(--orange);color:#fff}
+.tg-pend{background:var(--purple);color:#fff}
+.tabbar button.on svg{fill:currentColor}
+.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#weeklyTable tr:nth-child(even) td{background:var(--card2)}
 @media (min-width: 700px){ .tabbar .in{max-width:420px;border-radius:22px 22px 0 0;border:1px solid var(--hair2);border-bottom:0} }
 </style>
 </head>
@@ -263,7 +288,7 @@ footer a{color:var(--blue);text-decoration:none}
 <div class="nav"><div class="in">
   <button class="back" id="backBtn" onclick="location.hash='#/'">‹ 概览</button>
   <span class="name" id="navName">客户现场问题闭环台账</span>
-  <span class="badge">v2.4</span>
+  <span class="badge">v2.5</span>
   <span class="sp"></span>
   <span class="parity-ok" id="navParity">引擎对拍 28/28 全绿</span>
 </div></div>
@@ -276,7 +301,7 @@ footer a{color:var(--blue);text-decoration:none}
     <div class="hero home">
       <div class="kicker">Field Issue Closed-Loop Ledger · Trial Prototype</div>
       <h1>现场问题闭环台账</h1>
-      <p class="lede">微信/电话/口头的现场记录 → <b>可溯源台账</b>、<b>SLA 超时预警</b>、<b>周报初稿</b>。点开即用，一功能一界面。</p>
+      <p class="lede">快速记录、跟踪、闭环现场问题。</p>
     </div>
     <section>
       <div class="entries" id="entries"></div>
@@ -321,14 +346,14 @@ footer a{color:var(--blue);text-decoration:none}
   <div class="view" id="v-run">
     <div class="hero" style="padding-top:26px">
       <h1 style="font-size:clamp(24px,5vw,30px)">输入与运行</h1>
-      <p class="lede" style="font-size:15px">选内置样例或粘贴现场记录 → 结果立即可看。</p>
+      <p class="lede" style="font-size:15px">录入现场问题，生成台账。</p>
     </div>
     <section>
       <div class="chips" id="chips"></div>
       <div class="card" id="ioCard">
         <div id="freeWrap" style="display:none">
-          <textarea id="freeText" spellcheck="false" placeholder="客户：某某机器人&#10;日期：2026-11-27&#10;&#10;- 10:40 真机部署页面连不上，下午要演示&#10;- 12:10 已回复，工程师远程查看中&#10;- 15:00 客户确认问题已解决"></textarea>
-          <div class="hint">格式提示：首行「客户：」、次行「日期：YYYY-MM-DD」可省略；每条记录一行（时间戳/列表符开头自动切块）。</div>
+          <textarea id="freeText" spellcheck="false" maxlength="500" placeholder="客户：某某机器人&#10;日期：2026-11-27&#10;&#10;- 10:40 真机部署页面连不上，下午要演示&#10;- 12:10 已回复，工程师远程查看中&#10;- 15:00 客户确认问题已解决"></textarea>
+          <div class="hint"><span id="cnt" style="float:right;font-family:var(--mono)">0 / 500</span>格式提示：首行「客户：」、次行「日期：YYYY-MM-DD」可省略；每条记录一行（时间戳/列表符开头自动切块）。</div>
           <p style="margin-top:12px"><button class="btn" id="runBtn"><canvas class="tide-c" aria-hidden="true"></canvas><span class="tide-lab">生成台账</span></button></p>
         </div>
       </div>
@@ -353,7 +378,7 @@ footer a{color:var(--blue);text-decoration:none}
   <div class="view" id="v-ledger">
     <div class="hero" style="padding-top:26px">
       <h1 style="font-size:clamp(24px,5vw,30px)">台账</h1>
-      <p class="lede" style="font-size:15px">每行带源文件与原文引用（溯源）——「客户问上周提的 3 个问题呢」，10 秒答上。</p>
+      <p class="lede" style="font-size:15px">查看问题详情与闭环状态。</p>
     </div>
     <section>
       <div class="seg" id="ledgerFilter" style="margin-bottom:14px">
@@ -379,14 +404,19 @@ footer a{color:var(--blue);text-decoration:none}
   <!-- ============ 周报 ============ -->
   <div class="view" id="v-weekly">
     <div class="hero" style="padding-top:26px">
-      <h1 style="font-size:clamp(24px,5vw,30px)">周报初稿</h1>
-      <p class="lede" style="font-size:15px">全部数字由台账聚合计算——报告模板无自由数字槽，想编数字没有入口。</p>
+      <div class="headrow">
+        <div>
+          <h1 style="font-size:clamp(24px,5vw,30px)">周报初稿</h1>
+          <p class="lede" style="font-size:15px">本次运行问题统计汇总。</p>
+        </div>
+        <button class="btn small cbtn" id="copyBtn">
+          <span class="cico" aria-hidden="true"><svg class="clip" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg><svg class="check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
+          <span class="cswap"><span>复制</span><span aria-hidden="true">已复制 ✓</span></span>
+        </button>
+      </div>
     </div>
     <section>
-      <p style="margin-bottom:12px"><button class="btn small ghost cbtn" id="copyBtn">
-        <span class="cico" aria-hidden="true"><svg class="clip" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg><svg class="check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
-        <span class="cswap"><span>复制 Markdown</span><span aria-hidden="true">已复制 ✓</span></span>
-      </button></p>
+      <div class="sec-sub">全部数字由台账聚合计算——报告模板无自由数字槽，想编数字没有入口。</div>
       <div class="tw"><table id="weeklyTable"></table></div>
       <p class="weekly-note" id="weeklyNote"></p>
     </section>
@@ -412,16 +442,22 @@ footer a{color:var(--blue);text-decoration:none}
       var cls = s==='已闭环'?'tg-closed':s==='跟进中'?'tg-follow':s==='未响应'?'tg-open':'tg-pend';
       return '<span class="tag '+cls+'">'+esc(s)+'</span>';
     }
+    function handleWord(it){
+      if(it.status === '已闭环') return '已解决';
+      if(it.status === '跟进中') return '跟进中';
+      if(it.status === '未响应') return '待响应';
+      return '待人工确认';
+    }
     function itemCard(it, showCust){
       return '<div class="item"><div class="top">'
         + '<span class="iid">'+esc(it.iid)+'</span>'
         + (showCust?'<span class="cust">'+esc(it.customer)+'</span>':'')
         + '<span class="t0">'+(it.t0?esc(it.t0):'缺时间')+'</span>'
-        + '<span>'+esc(it.module)+'</span>'
-        + sevTag(it.severity) + stTag(it.status)
         + (it.merged>1?'<span class="tag tg-merge">合并×'+it.merged+'</span>':'')
+        + '<span class="st-pill">'+stTag(it.status)+'</span>'
         + '</div><div class="desc">'+esc(it.desc)+'</div>'
-        + (it.note?'<div class="note">'+esc(it.note)+'</div>':'')
+        + '<div class="meta">模块: '+esc(it.module)+' · '+esc(it.severity)+'　│　处理: '+handleWord(it)+'</div>'
+        + (it.note?'<div class="warnbar">'+esc(it.note)+'</div>':'')
         + '<div class="quote">溯源 · '+esc(it.file)+'：'+esc(it.quote)+'</div></div>';
     }
 
@@ -437,7 +473,10 @@ footer a{color:var(--blue);text-decoration:none}
       ledger: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>',
       alerts: '<path d="M12 4a6 6 0 0 1 6 6v4l1.5 3h-15L6 14v-4a6 6 0 0 1 6-6z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/>',
       weekly: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/>',
-      inbox: '<path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 13 7 6h10l2 7v6H5z"/>'
+      inbox: '<path d="M4 13h5l2 3h2l2-3h5"/><path d="M5 13 7 6h10l2 7v6H5z"/>',
+      check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+      person: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>'
     };
     function icon(name, size){
       return '<svg class="ic" width="'+(size||20)+'" height="'+(size||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
@@ -677,6 +716,9 @@ footer a{color:var(--blue);text-decoration:none}
       requestAnimationFrame(frame);
       setTimeout(function(){ done = true; ctx.clearRect(0, 0, canvas.width, canvas.height); }, 900); // 后台冻结兜底
     }
+document.getElementById('freeText').addEventListener('input', function(){
+      document.getElementById('cnt').textContent = this.value.length + ' / 500';
+    });
     document.getElementById('runBtn').onclick = function(){
       tidePlay(this.querySelector('.tide-c'));
       var t = document.getElementById('freeText').value || '';
@@ -713,6 +755,12 @@ footer a{color:var(--blue);text-decoration:none}
     function renderLedger(){
       var el = document.getElementById('ledgerList');
       var run = store.run;
+      if(store.ledgerPreset){
+        ledgerFilter = store.ledgerPreset; store.ledgerPreset = null;
+        Array.prototype.forEach.call(document.getElementById('ledgerFilter').children, function(c){
+          c.classList.toggle('on', c.dataset.f === ledgerFilter);
+        });
+      }
       if(!run){ el.innerHTML = emptyState('台账', '还没有运行结果', '去「运行」界面对一份记录生成台账'); return; }
       var items = run.out.items.filter(function(it){
         if(ledgerFilter === 'all') return true;
@@ -823,19 +871,30 @@ footer a{color:var(--blue);text-decoration:none}
     /* ---------- 概览 ---------- */
     function renderHome(){
       var run = store.run;
-      var items = run ? run.out.items.length : null;
-      var timeoutN = run ? (run.out.alerts.timeout.length + run.out.alerts.first_over.length) : null;
-      var custN = run ? Object.keys(run.out.weekly).length : null;
-      document.getElementById('entries').innerHTML =
-        entryHtml('#/run','run','输入与运行', run? '上次：'+run.source : '6 份样例 + 自由输入', '去运行 →')
-        + entryHtml('#/ledger','ledger','台账', items===null?'未运行':items+' 条可溯源条目', '逐条看溯源 →')
-        + entryHtml('#/alerts','alerts','预警', timeoutN===null?'未运行':timeoutN+' 条 SLA 超时', '看证据链 →')
-        + entryHtml('#/weekly','weekly','周报初稿', custN===null?'未运行':custN+' 个客户聚合', '一键复制 →');
-      function entryHtml(href, ico, name, d, go){
-        return '<a class="entry" href="'+href+'" style="text-decoration:none;color:inherit"><span class="ico">'+icon(ico,24)+'</span>'
-          + '<b>'+esc(name)+'</b><span class="n">'+esc(d)+'</span><span class="d" style="display:none"></span><span class="go">'+esc(go)+'</span></a>';
+      var its = run ? run.out.items : null;
+      var total = its ? its.length : null;
+      var closedN = its ? its.filter(function(i){ return i.status === '已闭环'; }).length : null;
+      var followN = its ? its.filter(function(i){ return i.status === '跟进中'; }).length : null;
+      var pendN = its ? its.filter(function(i){ return i.pending || i.note.indexOf('矛盾') >= 0; }).length : null;
+      function statCard(href, icoKey, color, label, value, sub, f){
+        return '<a class="entry stat" href="'+href+'"'+(f?' data-f="'+f+'"':'')+' style="text-decoration:none;color:inherit">'
+          + '<span class="ico '+color+'">'+icon(icoKey,22)+'</span>'
+          + '<span class="lab">'+esc(label)+'</span>'
+          + '<span class="n">'+esc(value)+'</span>'
+          + '<span class="sub">'+esc(sub)+'</span>'
+          + '<span class="chev">›</span></a>';
       }
+      document.getElementById('entries').innerHTML =
+        statCard('#/ledger','ledger','c-blue','问题总数', total===null?'—':String(total), total===null?'未运行 · 去运行页':'条可溯源条目','all')
+        + statCard('#/ledger','check','c-green','已闭环', closedN===null?'—':String(closedN), '条问题已闭环','已闭环')
+        + statCard('#/ledger','clock','c-orange','跟进中', followN===null?'—':String(followN), '条跟进中','跟进中')
+        + statCard('#/ledger','person','c-purple','待人工', pendN===null?'—':String(pendN), '条待人工确认','pend')
+        + '<a class="runline" href="#/run">＋ 录入现场问题 · 去运行 →</a>';
     }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest('.entry.stat[data-f]');
+      if(a) store.ledgerPreset = a.dataset.f;
+    });
     var METRICS = [
       ['6 份','模拟样例（含未特调/缺字段/坏格式/矛盾/乱码防御）'],
       ['10 条','全量抽取条目，全部通过防编造门禁'],
