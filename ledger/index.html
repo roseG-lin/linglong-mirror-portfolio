@@ -39,6 +39,18 @@
     --purple:#bf5af2; --purple-soft:rgba(191,90,242,.16);
   }
 }
+
+/* 手动主题覆盖（概览「外观」三态；特异性高于 media 自动档） */
+:root[data-theme="light"]{ --bg:#f5f5f7; --card:#ffffff; --card2:#fbfbfd; --ink:#1d1d1f; --sub:#6e6e73; --faint:#aeaeb2;
+  --hair:rgba(0,0,0,.08); --hair2:rgba(0,0,0,.06); --fill:rgba(120,120,128,.16); --fill2:rgba(120,120,128,.10);
+  --blue:#0071e3; --blue-soft:rgba(0,113,227,.10); --green:#34c759; --green-soft:rgba(52,199,89,.12);
+  --orange:#ff9500; --orange-soft:rgba(255,149,0,.14); --red:#ff3b30; --red-soft:rgba(255,59,48,.10);
+  --purple:#af52de; --purple-soft:rgba(175,82,222,.12); }
+:root[data-theme="dark"]{ --bg:#000000; --card:#1c1c1e; --card2:#2c2c2e; --ink:#f5f5f7; --sub:#a1a1a6; --faint:#636366;
+  --hair:rgba(255,255,255,.14); --hair2:rgba(255,255,255,.09); --fill:rgba(120,120,128,.24); --fill2:rgba(120,120,128,.16);
+  --blue:#0a84ff; --blue-soft:rgba(10,132,255,.18); --green:#30d158; --green-soft:rgba(48,209,88,.16);
+  --orange:#ff9f0a; --orange-soft:rgba(255,159,10,.16); --red:#ff453a; --red-soft:rgba(255,69,58,.14);
+  --purple:#bf5af2; --purple-soft:rgba(191,90,242,.16); }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);
@@ -184,6 +196,34 @@ footer{margin:34px 0 26px;padding-top:16px;border-top:1px solid var(--hair);
 footer p{margin-bottom:6px}
 footer a{color:var(--blue);text-decoration:none}
 .parity-ok{font-size:12px;font-family:var(--mono);color:var(--green)}
+/* ---------- v2.2 微交互（手法参考 ui-moments，MIT） ---------- */
+.chip,.btn,.seg button,.tabbar button{transition:transform .12s ease,background .15s,opacity .15s,border-color .15s}
+.chip:active,.btn:active,.seg button:active{transform:scale(.96)}
+.entry{transition:transform .15s ease}
+.entry:active{transform:scale(.98)}
+.cbtn{display:inline-flex;align-items:center;gap:8px}
+.cico{display:grid;width:18px;height:18px}
+.cico svg{grid-area:1/1;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  transition:scale .35s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.cico .check{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .35s ease .1s}
+.cbtn.done .cico .clip{scale:.4;opacity:0}
+.cbtn.done .cico .check{stroke-dashoffset:0}
+.cswap{display:grid;overflow:hidden}
+.cswap>span{grid-area:1/1;white-space:nowrap;transition:translate .4s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+.cbtn:not(.done) .cswap>span:last-child{translate:0 110%;opacity:0}
+.cbtn.done .cswap>span:first-child{translate:0 -110%;opacity:0}
+.cbtn.done .cswap>span:last-child{translate:0 0;opacity:1}
+.sla-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card2);
+  border:1px solid var(--hair);border-radius:12px;padding:10px 14px;margin-top:10px}
+.sla-row .sla-lab{font-family:var(--mono);font-size:12px;color:var(--sub)}
+.sla-row input[type=range]{flex:1;min-width:120px;accent-color:var(--blue)}
+.sla-row b{font-family:var(--mono);font-size:14px}
+.sla-row .sla-hint{font-size:11.5px;color:var(--faint);flex-basis:100%}
+.ack{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--sub);margin-top:10px;
+  border-top:1px solid var(--hair2);padding-top:10px;cursor:pointer}
+.ack input{accent-color:var(--blue);width:16px;height:16px}
+.item.acked{opacity:.6}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 @media (min-width: 700px){ .tabbar .in{max-width:420px;border-radius:22px 22px 0 0;border:1px solid var(--hair2);border-bottom:0} }
 </style>
 </head>
@@ -191,7 +231,7 @@ footer a{color:var(--blue);text-decoration:none}
 <div class="nav"><div class="in">
   <button class="back" id="backBtn" onclick="location.hash='#/'">‹ 概览</button>
   <span class="name" id="navName">客户现场问题闭环台账</span>
-  <span class="badge">v2.1</span>
+  <span class="badge">v2.2</span>
   <span class="sp"></span>
   <span class="parity-ok" id="navParity">引擎对拍 28/28 全绿</span>
 </div></div>
@@ -211,6 +251,14 @@ footer a{color:var(--blue);text-decoration:none}
       <div class="entries" id="entries"></div>
     </section>
     <section>
+      <h2><span class="no">·</span>外观</h2>
+      <div class="seg" id="themeSeg" style="margin-top:12px">
+        <button data-t="auto" class="on">跟随系统</button>
+        <button data-t="light">浅色</button>
+        <button data-t="dark">深色</button>
+      </div>
+    </section>
+    <section>
       <h2><span class="no">·</span>定位声明</h2>
       <div class="card decl" style="margin-top:12px">
         <b>自主求职课题 · 试验原型</b>，不是产品。本页所有输出由 <b>ledger_engine.js</b>（与 Python 处理链黄金对拍 <b>28/28 全绿</b>）实时计算；
@@ -226,6 +274,7 @@ footer a{color:var(--blue);text-decoration:none}
     <footer>
       <p>客户现场问题闭环台账 v2.1 · 模拟样例 · 不进搜索引擎索引</p>
       <p>视觉参考：shadcn/ui Card（弱边框/muted 分层）· Apple HIG Typography · iOS 系统色 | 引擎：Python 处理链同规则移植，黄金对拍 28/28</p>
+      <p>微交互手法参考：<a href="https://github.com/guanmo-ai/ui-moments">ui-moments</a>（MIT）——copy 图标 draw-in / 按压态 / checklist 过目 / notch 滑块</p>
       <p>相关：<a href="https://www.remifei.cn/">remifei.cn</a> · <a href="https://www.remifei.cn/iv/">集成验证工作台</a> · <a href="https://www.remifei.cn/wb/">WorkBuddy 工作台</a></p>
     </footer>
   </div>
@@ -240,6 +289,12 @@ footer a{color:var(--blue);text-decoration:none}
       <div class="chips" id="chips"></div>
       <div class="card" id="ioCard">
         <div class="runinfo" id="ioMeta" style="margin:0 0 10px"></div>
+        <div class="sla-row">
+          <span class="sla-lab">SLA</span>
+          <input type="range" id="slaRange" min="0.5" max="4" step="0.5" value="1" aria-label="响应时限 SLA 小时">
+          <b id="slaVal">1h</b>
+          <span class="sla-hint">0.5–4h · 0.5 步进 · 官网商务承诺口径 1h · 调整后当前运行实时重算</span>
+        </div>
         <div id="freeWrap" style="display:none">
           <textarea id="freeText" spellcheck="false" placeholder="客户：某某机器人&#10;日期：2026-11-27&#10;&#10;- 10:40 真机部署页面连不上，下午要演示&#10;- 12:10 已回复，工程师远程查看中&#10;- 15:00 客户确认问题已解决"></textarea>
           <div class="hint">格式提示：首行「客户：」、次行「日期：YYYY-MM-DD」可省略；每条记录一行（时间戳/列表符开头自动切块）。</div>
@@ -290,7 +345,10 @@ footer a{color:var(--blue);text-decoration:none}
       <p class="lede" style="font-size:15px">全部数字由台账聚合计算——报告模板无自由数字槽，想编数字没有入口。</p>
     </div>
     <section>
-      <p style="margin-bottom:12px"><button class="btn small ghost" id="copyBtn">复制 Markdown</button></p>
+      <p style="margin-bottom:12px"><button class="btn small ghost cbtn" id="copyBtn">
+        <span class="cico" aria-hidden="true"><svg class="clip" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg><svg class="check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
+        <span class="cswap"><span>复制 Markdown</span><span aria-hidden="true">已复制 ✓</span></span>
+      </button></p>
       <div class="tw"><table id="weeklyTable"></table></div>
       <p class="weekly-note" id="weeklyNote"></p>
     </section>
@@ -332,7 +390,10 @@ footer a{color:var(--blue);text-decoration:none}
     var AS_OF_SAMPLE = new Date(2026,10,27);
     var SAMPLES = D.samples;
     /* 全局运行状态（sessionStorage 持久——刷新不丢最近一次结果） */
-    var store = { run: null };
+    var store = { run: null, sla: 1, acks: {} };
+    var savedTheme = null;
+    try{ savedTheme = localStorage.getItem('ledger.theme'); }catch(e){}
+    if(savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
     /* 存储链：localStorage 主（跨刷新存活）→ sessionStorage 兜底 → 内存 */
     function storSet(k, v){
       try{ localStorage.setItem(k, v); return; }catch(e){}
@@ -356,24 +417,42 @@ footer a{color:var(--blue);text-decoration:none}
     });
 
     /* ---------- 运行 ---------- */
-    function runBuiltIn(key){
+    function runBuiltIn(key, sla){
+      sla = sla === undefined ? 1 : sla;
+      var parity = sla === 1; // 黄金基准按 SLA=1h 生成；其他 SLA 是合法运行参数，不冒充对拍
       if(key === 'full'){
         var files = SAMPLES.map(function(s){ return { text: s.raw, file: s.file }; });
-        var r = E.runPipelineFiles(files, AS_OF_SAMPLE, 1);
+        var r = E.runPipelineFiles(files, AS_OF_SAMPLE, sla);
         var out = E.serialize(r);
-        var ok = JSON.stringify(out.items)===JSON.stringify(D.full.items)
+        var ok = parity && JSON.stringify(out.items)===JSON.stringify(D.full.items)
               && JSON.stringify(out.weekly)===JSON.stringify(D.full.weekly) && out.exit===D.full.exit;
-        return { r:r, out:out, source:'全量运行（6 份样例）', detail:'黄金对拍 '+(ok?'一致 ✓':'不一致 ✗（请勿发布）'), asOf:'2026-11-27' };
+        return { r:r, out:out, sla:sla, re:{kind:key},
+          source:'全量运行（6 份样例）',
+          detail:(parity ? '黄金对拍 '+(ok?'一致 ✓':'不一致 ✗（请勿发布）') : 'SLA '+sla+'h 运行（黄金基准按 1h）'), asOf:'2026-11-27' };
       }
-      var s = SAMPLES[+key.slice(1)];
-      var r2 = E.runPipelineFiles([{ text: s.raw, file: s.file }], AS_OF_SAMPLE, 1);
+      var smp = SAMPLES[+key.slice(1)];
+      var r2 = E.runPipelineFiles([{ text: smp.raw, file: smp.file }], AS_OF_SAMPLE, sla);
       var out2 = E.serialize(r2);
-      var ok2 = JSON.stringify(out2.items)===JSON.stringify(s.items)
-             && JSON.stringify(out2.weekly)===JSON.stringify(s.weekly) && out2.exit===s.exit;
-      return { r:r2, out:out2, source:'样例：'+s.title, detail:s.file+' · 黄金对拍 '+(ok2?'一致 ✓':'不一致 ✗'), asOf:'2026-11-27' };
+      var ok2 = parity && JSON.stringify(out2.items)===JSON.stringify(smp.items)
+             && JSON.stringify(out2.weekly)===JSON.stringify(smp.weekly) && out2.exit===smp.exit;
+      return { r:r2, out:out2, sla:sla, re:{kind:key},
+        source:'样例：'+smp.title,
+        detail:smp.file+' · '+(parity ? '黄金对拍 '+(ok2?'一致 ✓':'不一致 ✗') : 'SLA '+sla+'h 运行（黄金基准按 1h）'), asOf:'2026-11-27' };
+    }
+    function countUp(el, to){
+      if(!el) return;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = to; return; }
+      var t0 = null, dur = 450;
+      function step(ts){
+        if(t0 === null) t0 = ts;
+        var pg = Math.min((ts - t0) / dur, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - pg, 3)));
+        if(pg < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
     }
     function setResult(res){
-      store.run = res; saveRun();
+      store.run = res; store.acks = {}; saveRun();
       renderRun(); renderLedger(); renderAlerts(); renderWeekly();
     }
     function renderRun(){
@@ -386,12 +465,14 @@ footer a{color:var(--blue);text-decoration:none}
         return;
       }
       document.getElementById('ioMeta').innerHTML = '<b>'+esc(run.source)+'</b>　'+esc(run.detail)
-        + '　·　口径 '+esc(run.asOf)+'　·　SLA 1h';
+        + '　·　口径 '+esc(run.asOf)+'　·　SLA '+run.sla+'h';
       var ec = run.out.eventCounts || {};
       document.getElementById('proc').innerHTML =
         '<div class="p"><b>问题事件</b><div class="v">'+(ec.problem||0)+'</div><div class="d">进入台账候选</div></div>'
         + '<div class="p"><b>响应 / 闭环 / 反弹</b><div class="v">'+(ec.resp||0)+' / '+(ec.resolve||0)+' / '+(ec.bad_again||0)+'</div><div class="d">附着到对应条目</div></div>'
         + '<div class="p"><b>退出码</b><div class="v" style="color:'+(run.r.exitCode===0?'var(--green)':'var(--orange)')+'">exit '+run.r.exitCode+'</div><div class="d">'+(run.r.exitCode===0?'干净跑完':'有门禁事件，产物照出、需人工复核')+'</div></div>';
+      var pv = document.querySelector('#proc .p .v');
+      if(pv) countUp(pv, parseInt(pv.textContent, 10) || 0);
       var g = run.r.gate;
       document.getElementById('gates').innerHTML =
         '<div class="g"><div class="st">'+(g.rejected.length? '⚠ '+g.rejected.length+' 拒绝':'✓ 0 拒绝')+'</div><b>门一 · 溯源强校验</b><span>行必须带源引用，描述须为原文子序列——凭空的行直接拒</span></div>'
@@ -418,7 +499,7 @@ footer a{color:var(--blue);text-decoration:none}
         document.getElementById('runCta').innerHTML = '';
         return;
       }
-      setResult(runBuiltIn(key));
+      setResult(runBuiltIn(key, store.sla));
     }
     SAMPLES.forEach(function(s,i){
       var b = document.createElement('button'); b.className='chip'; b.dataset.key='s'+i;
@@ -431,9 +512,26 @@ footer a{color:var(--blue);text-decoration:none}
     bfr.onclick = function(){ selectChip('free'); }; chips.appendChild(bfr);
     document.getElementById('runBtn').onclick = function(){
       var t = document.getElementById('freeText').value || '';
-      var r = E.runPipelineFiles([{ text: t, file: '自由输入.md' }], new Date(), 1);
-      setResult({ r:r, out:E.serialize(r), source:'自由输入', detail:'本地实时运行（统计口径 = 当前时刻）', asOf:'now' });
+      var r = E.runPipelineFiles([{ text: t, file: '自由输入.md' }], new Date(), store.sla);
+      setResult({ r:r, out:E.serialize(r), sla:store.sla, re:{kind:'free', text:t},
+        source:'自由输入', detail:'本地实时运行（统计口径 = 当前时刻）', asOf:'now' });
     };
+
+    /* ---------- SLA 滑块：调整后当前运行实时重算 ---------- */
+    var slaRange = document.getElementById('slaRange');
+    slaRange.addEventListener('input', function(){
+      store.sla = parseFloat(slaRange.value) || 1;
+      document.getElementById('slaVal').textContent = store.sla + 'h';
+      if(!store.run || !store.run.re) return;
+      var re = store.run.re;
+      if(re.kind === 'free'){
+        var r0 = E.runPipelineFiles([{ text: re.text, file: '自由输入.md' }], new Date(), store.sla);
+        setResult({ r:r0, out:E.serialize(r0), sla:store.sla, re:re,
+          source:'自由输入', detail:'本地实时运行（统计口径 = 当前时刻）', asOf:'now' });
+      } else {
+        setResult(runBuiltIn(re.kind, store.sla));
+      }
+    });
 
     /* ---------- 台账（含筛选） ---------- */
     var ledgerFilter = 'all';
@@ -456,9 +554,22 @@ footer a{color:var(--blue);text-decoration:none}
       var fname = { all: '全部', '未响应': '未响应', '跟进中': '跟进中', '已闭环': '已闭环', pend: '待人工' }[ledgerFilter] || ledgerFilter;
       var head = '<div class="runinfo"><b>'+esc(run.source)+'</b>　'+esc(run.detail)+'　·　口径 '+esc(run.asOf)
         + '　·　筛选「'+esc(fname)+'」：'+items.length+' / '+run.out.items.length+' 条</div>';
+      function needAck(it){ return it.status === '待人工确认' || it.note.indexOf('矛盾') >= 0; }
       el.innerHTML = head + (items.length
-        ? items.map(function(it){ return itemCard(it, true); }).join('')
+        ? items.map(function(it){
+            var card = itemCard(it, true);
+            if(needAck(it)){
+              var k = run.source + '|' + run.asOf + '|' + it.iid;
+              card = card.replace('</div></div>', '</div></div>'
+                + '<label class="ack"><input type="checkbox" data-ack="'+esc(k)+'" '+(store.acks[k]?'checked':'')+'>人工已过目（演示级交互，不入库）</label>');
+            }
+            return card;
+          }).join('')
         : '<div class="item"><div class="desc">（该筛选下无条目）</div></div>');
+      Array.prototype.forEach.call(el.querySelectorAll('.item'), function(card){
+        var cb = card.querySelector('input[data-ack]');
+        if(cb && store.acks[cb.dataset.ack]) card.classList.add('acked');
+      });
     }
 
     function emptyState(name, title, hint){
@@ -556,6 +667,31 @@ footer a{color:var(--blue);text-decoration:none}
     document.getElementById('homeMetrics').innerHTML = METRICS.map(function(m){
       return '<div class="m"><b>'+m[0]+'</b><span>'+m[1]+'</span></div>';
     }).join('');
+
+    document.getElementById('ledgerList').addEventListener('change', function(e){
+      if(!e.target.dataset.ack) return;
+      store.acks[e.target.dataset.ack] = e.target.checked;
+      var item = e.target.closest('.item');
+      if(item) item.classList.toggle('acked', e.target.checked);
+    });
+
+    /* ---------- 外观三态 ---------- */
+    document.getElementById('themeSeg').addEventListener('click', function(e){
+      if(!e.target.dataset.t) return;
+      Array.prototype.forEach.call(this.children, function(c){ c.classList.toggle('on', c === e.target); });
+      if(e.target.dataset.t === 'auto'){
+        delete document.documentElement.dataset.theme;
+        try{ localStorage.removeItem('ledger.theme'); }catch(err){}
+      } else {
+        document.documentElement.dataset.theme = e.target.dataset.t;
+        try{ localStorage.setItem('ledger.theme', e.target.dataset.t); }catch(err){}
+      }
+    });
+    if(savedTheme){
+      Array.prototype.forEach.call(document.getElementById('themeSeg').children, function(c){
+        c.classList.toggle('on', c.dataset.t === savedTheme);
+      });
+    }
 
     /* ---------- 路由 ---------- */
     var ROUTES = {
