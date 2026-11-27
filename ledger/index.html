@@ -223,6 +223,31 @@ footer a{color:var(--blue);text-decoration:none}
   border-top:1px solid var(--hair2);padding-top:10px;cursor:pointer}
 .ack input{accent-color:var(--blue);width:16px;height:16px}
 .item.acked{opacity:.6}
+/* ---------- v2.3 动效件（手法参考 ui-moments，MIT） ---------- */
+.reelset{display:inline-flex;gap:2px;height:30px;padding:3px;border-radius:8px;background:var(--fill2);overflow:hidden;vertical-align:bottom}
+.reel{position:relative;width:17px;height:24px;overflow:hidden}
+.reel .strip{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;align-items:center}
+.reel .strip span{height:24px;line-height:24px;font-weight:700;font-size:20px;text-align:center;font-variant-numeric:tabular-nums}
+.theme-row{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:13px 16px;margin-top:12px}
+.theme-copy{font-size:14px;min-width:0}
+.theme-copy b{font-weight:600}
+.theme-copy .st{color:var(--sub);font-size:12.5px;display:block}
+.theme-copy a{color:var(--blue);text-decoration:none;font-size:12.5px}
+.ink{position:relative;flex:0 0 auto;width:64px;height:36px;padding:0;border:0;border-radius:18px;background:var(--fill);overflow:hidden;isolation:isolate;cursor:pointer}
+.ink-fill{position:absolute;inset:0;background:var(--blue);clip-path:circle(0 at 18px 50%)}
+.ink[aria-checked="true"] .ink-fill{clip-path:circle(64px at 46px 50%)}
+.ink-knob{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:14px;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.14);transition:translate .52s cubic-bezier(.3,.7,.4,1)}
+.ink-knob::after{position:absolute;inset:9px;content:'';border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:var(--blue);transition:scale .42s cubic-bezier(.34,1.56,.64,1) .26s}
+.ink[aria-checked="true"] .ink-knob{translate:28px 0}
+.ink[aria-checked="true"] .ink-knob::after{scale:0;transition-delay:0s;transition-duration:.22s}
+.ink-splash i{position:absolute;top:50%;left:18px;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--blue);opacity:0;pointer-events:none}
+.leaf{position:absolute;bottom:8px;width:34px;height:4px;border-radius:2px;background:var(--blue);transition:translate .35s cubic-bezier(.3,.7,.4,1),width .25s;pointer-events:none}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.12;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.pop{animation:popin .4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(8px)}}
+.burst{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:99}
+.chip,.entry{overflow:hidden}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 @media (min-width: 700px){ .tabbar .in{max-width:420px;border-radius:22px 22px 0 0;border:1px solid var(--hair2);border-bottom:0} }
 </style>
@@ -231,7 +256,7 @@ footer a{color:var(--blue);text-decoration:none}
 <div class="nav"><div class="in">
   <button class="back" id="backBtn" onclick="location.hash='#/'">‹ 概览</button>
   <span class="name" id="navName">客户现场问题闭环台账</span>
-  <span class="badge">v2.2</span>
+  <span class="badge">v2.3</span>
   <span class="sp"></span>
   <span class="parity-ok" id="navParity">引擎对拍 28/28 全绿</span>
 </div></div>
@@ -252,10 +277,17 @@ footer a{color:var(--blue);text-decoration:none}
     </section>
     <section>
       <h2><span class="no">·</span>外观</h2>
-      <div class="seg" id="themeSeg" style="margin-top:12px">
-        <button data-t="auto" class="on">跟随系统</button>
-        <button data-t="light">浅色</button>
-        <button data-t="dark">深色</button>
+      <div class="theme-row">
+        <button class="ink" id="inkTheme" role="switch" aria-checked="false" aria-label="深色模式">
+          <span class="ink-fill" aria-hidden="true"></span>
+          <span class="ink-splash" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ink-knob" aria-hidden="true"></span>
+        </button>
+        <div class="theme-copy">
+          <b>深色模式</b>
+          <span class="st" id="themeState">跟随系统</span>
+          <a href="javascript:void(0)" id="themeAuto">恢复跟随系统</a>
+        </div>
       </div>
     </section>
     <section>
@@ -274,7 +306,7 @@ footer a{color:var(--blue);text-decoration:none}
     <footer>
       <p>客户现场问题闭环台账 v2.1 · 模拟样例 · 不进搜索引擎索引</p>
       <p>视觉参考：shadcn/ui Card（弱边框/muted 分层）· Apple HIG Typography · iOS 系统色 | 引擎：Python 处理链同规则移植，黄金对拍 28/28</p>
-      <p>微交互手法参考：<a href="https://github.com/guanmo-ai/ui-moments">ui-moments</a>（MIT）——copy 图标 draw-in / 按压态 / checklist 过目 / notch 滑块</p>
+      <p>微交互手法参考：<a href="https://github.com/guanmo-ai/ui-moments">ui-moments</a>（MIT）——copy 图标 draw-in / odometer 卷轴 / ink 主题扩散 / leaf 指示器 / burst 粒子 / 按压态 / notch 滑块</p>
       <p>相关：<a href="https://www.remifei.cn/">remifei.cn</a> · <a href="https://www.remifei.cn/iv/">集成验证工作台</a> · <a href="https://www.remifei.cn/wb/">WorkBuddy 工作台</a></p>
     </footer>
   </div>
@@ -355,7 +387,7 @@ footer a{color:var(--blue);text-decoration:none}
   </div>
 </div>
 
-<div class="tabbar"><div class="in" id="tabs"></div></div>
+<div class="tabbar"><div class="in" id="tabs"><span class="leaf" id="tabLeaf"></span></div></div>
 
 <script src="data-bundle.js"></script>
 <script src="ledger_engine.js"></script>
@@ -390,7 +422,8 @@ footer a{color:var(--blue);text-decoration:none}
     var AS_OF_SAMPLE = new Date(2026,10,27);
     var SAMPLES = D.samples;
     /* 全局运行状态（sessionStorage 持久——刷新不丢最近一次结果） */
-    var store = { run: null, sla: 1, acks: {} };
+    var store = { run: null, sla: 1, acks: {}, lastProblem: null };
+    var motionOK = function(){ return !matchMedia('(prefers-reduced-motion: reduce)').matches; };
     var savedTheme = null;
     try{ savedTheme = localStorage.getItem('ledger.theme'); }catch(e){}
     if(savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
@@ -439,17 +472,91 @@ footer a{color:var(--blue);text-decoration:none}
         source:'样例：'+smp.title,
         detail:smp.file+' · '+(parity ? '黄金对拍 '+(ok2?'一致 ✓':'不一致 ✗') : 'SLA '+sla+'h 运行（黄金基准按 1h）'), asOf:'2026-11-27' };
     }
-    function countUp(el, to){
-      if(!el) return;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = to; return; }
-      var t0 = null, dur = 450;
-      function step(ts){
-        if(t0 === null) t0 = ts;
-        var pg = Math.min((ts - t0) / dur, 1);
-        el.textContent = Math.round(to * (1 - Math.pow(1 - pg, 3)));
-        if(pg < 1) requestAnimationFrame(step);
+    /* odometer 真卷轴（手法：ui-moments Odometer Stepper；11 格 strip 环回 0） */
+    var reelState = {};
+    function setReel(id, value, oldValue){
+      var host = document.getElementById(id);
+      if(!host) return;
+      var digits = String(Math.max(0, value)).split('');
+      var st = reelState[id] || { cols: [] };
+      if(st.cols.length !== digits.length || host.children.length !== digits.length){
+        host.innerHTML = '';
+        st.cols = digits.map(function(){
+          var reel = document.createElement('span'); reel.className = 'reel';
+          var strip = document.createElement('span'); strip.className = 'strip';
+          for(var i = 0; i < 11; i++){
+            var d = document.createElement('span'); d.textContent = i % 10; strip.appendChild(d);
+          }
+          reel.appendChild(strip); host.appendChild(reel);
+          return { reel: reel, strip: strip, digit: 0, position: 0 };
+        });
       }
-      requestAnimationFrame(step);
+      var line = st.cols[0].reel.offsetHeight || 24;
+      function roll(col, digit, rising){
+        var from = 0;
+        try{ from = new DOMMatrixReadOnly(getComputedStyle(col.strip).transform).m42; }
+        catch(e){ from = -col.position * line; }
+        if(col.position === 10){ col.position = 0; from += 10 * line; }
+        var target = digit;
+        if(rising && digit < col.digit) target = 10;
+        if(!rising && digit > col.digit) from = -10 * line;
+        col.strip.style.transform = 'translateY(' + (-target * line) + 'px)';
+        col.position = target; col.digit = digit;
+        var settle = function(){
+          if(col.position !== 10) return;
+          col.strip.style.transform = 'translateY(0)';
+          col.position = 0;
+        };
+        if(!motionOK() || Math.abs(from + target * line) < .5){ settle(); return; }
+        var m = col.strip.animate(
+          [{ transform: 'translateY(' + from + 'px)' }, { transform: 'translateY(' + (-target * line) + 'px)' }],
+          { duration: 420, easing: 'cubic-bezier(.25,1.35,.45,1)' });
+        m.onfinish = settle;
+      }
+      var rising = oldValue === null || value >= oldValue;
+      digits.forEach(function(d, i){ roll(st.cols[i], +d, rising); });
+      reelState[id] = st;
+    }
+    function burstAt(x, y){
+      if(!motionOK()) return;
+      var colors = ['#34c759', '#0071e3', '#ff9500', '#af52de'];
+      for(var i = 0; i < 7; i++){
+        var sp = document.createElement('i'); sp.className = 'burst';
+        sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.background = colors[i % 4];
+        document.body.appendChild(sp);
+        var ang = (Math.random() * Math.PI) - Math.PI;
+        var dx = Math.cos(ang) * (14 + Math.random() * 18);
+        var dy = Math.sin(ang) * (10 + Math.random() * 14) - 14;
+        var node = sp;
+        sp.animate([
+          { opacity: 1, transform: 'translate(0,0) scale(1)' },
+          { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.4)' }
+        ], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = function(){ node.remove(); };
+      }
+    }
+    function addRipple(e, host){
+      if(!motionOK()) return;
+      if(getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      var rect = host.getBoundingClientRect();
+      var d = Math.max(rect.width, rect.height) * 2;
+      var sp = document.createElement('span'); sp.className = 'ripple';
+      sp.style.width = sp.style.height = d + 'px';
+      sp.style.left = (e.clientX ? e.clientX - rect.left : rect.width / 2) - d / 2 + 'px';
+      sp.style.top = (e.clientY ? e.clientY - rect.top : rect.height / 2) - d / 2 + 'px';
+      host.appendChild(sp);
+      setTimeout(function(){ sp.remove(); }, 650);
+    }
+    document.addEventListener('pointerdown', function(e){
+      var host = e.target.closest('.chip,.entry,.btn,.cta a');
+      if(host) addRipple(e, host);
+    });
+    function stagger(scope){
+      if(!motionOK()) return;
+      Array.prototype.forEach.call(scope.querySelectorAll('.item'), function(c, i){
+        if(i > 12) return;
+        c.style.animationDelay = i * 45 + 'ms';
+        c.classList.add('pop');
+      });
     }
     function setResult(res){
       store.run = res; store.acks = {}; saveRun();
@@ -468,11 +575,11 @@ footer a{color:var(--blue);text-decoration:none}
         + '　·　口径 '+esc(run.asOf)+'　·　SLA '+run.sla+'h';
       var ec = run.out.eventCounts || {};
       document.getElementById('proc').innerHTML =
-        '<div class="p"><b>问题事件</b><div class="v">'+(ec.problem||0)+'</div><div class="d">进入台账候选</div></div>'
-        + '<div class="p"><b>响应 / 闭环 / 反弹</b><div class="v">'+(ec.resp||0)+' / '+(ec.resolve||0)+' / '+(ec.bad_again||0)+'</div><div class="d">附着到对应条目</div></div>'
-        + '<div class="p"><b>退出码</b><div class="v" style="color:'+(run.r.exitCode===0?'var(--green)':'var(--orange)')+'">exit '+run.r.exitCode+'</div><div class="d">'+(run.r.exitCode===0?'干净跑完':'有门禁事件，产物照出、需人工复核')+'</div></div>';
-      var pv = document.querySelector('#proc .p .v');
-      if(pv) countUp(pv, parseInt(pv.textContent, 10) || 0);
+        '<div class="p"><b>问题事件</b><div class="v"><span class="reelset" id="procReel"></span></div><div class="d">进入台账候选</div></div>'
+        + '<div class="p"><b>响应 / 闭环 / 反弹</b><div class="v">'+ec.resp+' / '+ec.resolve+' / '+ec.bad_again+'</div><div class="d">附着到对应条目</div></div>'
+        + '<div class="p"><b>退出码</b><div class="v" style="color:'+(r.exitCode===0?'var(--green)':'var(--orange)')+'">exit '+r.exitCode+'</div><div class="d">'+(r.exitCode===0?'干净跑完':'有门禁事件，产物照出、需人工复核')+'</div></div>';
+      setReel('procReel', ec.problem, store.lastProblem);
+      store.lastProblem = ec.problem;
       var g = run.r.gate;
       document.getElementById('gates').innerHTML =
         '<div class="g"><div class="st">'+(g.rejected.length? '⚠ '+g.rejected.length+' 拒绝':'✓ 0 拒绝')+'</div><b>门一 · 溯源强校验</b><span>行必须带源引用，描述须为原文子序列——凭空的行直接拒</span></div>'
@@ -569,6 +676,7 @@ footer a{color:var(--blue);text-decoration:none}
         var cb = card.querySelector('input[data-ack]');
         if(cb && store.acks[cb.dataset.ack]) card.classList.add('acked');
       });
+      stagger(el);
     }
 
     function emptyState(name, title, hint){
@@ -588,12 +696,13 @@ footer a{color:var(--blue);text-decoration:none}
           + '<div class="ids">'+(ids.length?esc(ids.join(' · ')):'无')+'</div>'+(detailHtml||'')+'</div>';
       }
       var pend = items.filter(function(it){ return A.pending.indexOf(it.iid)>=0; });
-      el.innerHTML =
+el.innerHTML =
         grp('响应超时（超 SLA 1h 未首响）', A.timeout)
         + grp('首响超时（已响应但超 SLA）', A.first_over)
         + grp('状态矛盾待人工确认', A.contradiction)
         + grp('缺信息待补录', A.pending,
-          pend.map(function(it){ return '<div class="item" style="margin:8px 0 0"><div class="desc" style="font-size:14px">'+esc(it.iid)+' '+esc(it.desc)+'</div><div class="note">'+esc(it.note)+'</div></div>'; }).join(''));
+          pend.map(function(it){return '<div class="item" style="margin:8px 0 0"><div class="desc" style="font-size:14px">'+esc(it.iid)+' '+esc(it.desc)+'</div><div class="note">'+esc(it.note)+'</div></div>';}).join(''));
+      stagger(el);
     }
 
     /* ---------- 周报 ---------- */
@@ -681,25 +790,59 @@ footer a{color:var(--blue);text-decoration:none}
       store.acks[e.target.dataset.ack] = e.target.checked;
       var item = e.target.closest('.item');
       if(item) item.classList.toggle('acked', e.target.checked);
-    });
-
-    /* ---------- 外观三态 ---------- */
-    document.getElementById('themeSeg').addEventListener('click', function(e){
-      if(!e.target.dataset.t) return;
-      Array.prototype.forEach.call(this.children, function(c){ c.classList.toggle('on', c === e.target); });
-      if(e.target.dataset.t === 'auto'){
-        delete document.documentElement.dataset.theme;
-        try{ localStorage.removeItem('ledger.theme'); }catch(err){}
-      } else {
-        document.documentElement.dataset.theme = e.target.dataset.t;
-        try{ localStorage.setItem('ledger.theme', e.target.dataset.t); }catch(err){}
+      if(e.target.checked){
+        var rect = e.target.getBoundingClientRect();
+        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
       }
     });
-    if(savedTheme){
-      Array.prototype.forEach.call(document.getElementById('themeSeg').children, function(c){
-        c.classList.toggle('on', c.dataset.t === savedTheme);
-      });
+
+    /* ---------- 外观：Ink Switch（手法：ui-moments Ink Switch） ---------- */
+    var inkBtn = document.getElementById('inkTheme');
+    var themeState = document.getElementById('themeState');
+    function sysDark(){ return matchMedia('(prefers-color-scheme: dark)').matches; }
+    function syncInk(){
+      var t = null;
+      try{ t = localStorage.getItem('ledger.theme'); }catch(e){}
+      var dark = t ? t === 'dark' : sysDark();
+      inkBtn.setAttribute('aria-checked', String(dark));
+      themeState.textContent = t ? '手动·' + (dark ? '深色' : '浅色') : '跟随系统·' + (dark ? '深' : '浅');
     }
+    syncInk();
+    inkBtn.addEventListener('click', function(){
+      var toDark = inkBtn.getAttribute('aria-checked') !== 'true';
+      document.documentElement.dataset.theme = toDark ? 'dark' : 'light';
+      try{ localStorage.setItem('ledger.theme', toDark ? 'dark' : 'light'); }catch(err){}
+      syncInk();
+      if(!motionOK()) return;
+      var fill = inkBtn.querySelector('.ink-fill');
+      var knob = inkBtn.querySelector('.ink-knob');
+      var drops = inkBtn.querySelectorAll('.ink-splash i');
+      var ease = 'cubic-bezier(.2,.75,.25,1)';
+      knob.animate([{ scale: '1 1' }, { scale: '1.3 .84', offset: .32 }, { scale: '.94 1.06', offset: .68 }, { scale: '1 1' }],
+        { duration: 520, easing: 'cubic-bezier(.3,.7,.4,1)' });
+      if(toDark){
+        fill.animate([{ clipPath: 'circle(0px at 18px 50%)' }, { clipPath: 'circle(12px at 18px 50%)', offset: .18 }, { clipPath: 'circle(64px at 18px 50%)' }],
+          { duration: 640, easing: ease });
+        drops.forEach(function(drop, index){
+          var angle = (-60 + index * 60) * Math.PI / 180;
+          var x = Math.cos(angle) * (18 + index * 4), y = Math.sin(angle) * 12;
+          drop.animate([
+            { opacity: 1, transform: 'translate(0,0) scale(1)' },
+            { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(.9)', offset: .55 },
+            { opacity: 0, transform: 'translate(' + x * 1.25 + 'px,' + y * 1.25 + 'px) scale(0)' }
+          ], { duration: 460, delay: 40 + index * 30, easing: 'cubic-bezier(.2,.8,.3,1)' });
+        });
+      } else {
+        fill.animate([{ clipPath: 'circle(64px at 46px 50%)' }, { clipPath: 'circle(14px at 46px 50%)', offset: .7 }, { clipPath: 'circle(0px at 46px 50%)' }],
+          { duration: 460, easing: 'cubic-bezier(.5,0,.3,1)' });
+      }
+    });
+    document.getElementById('themeAuto').addEventListener('click', function(){
+      delete document.documentElement.dataset.theme;
+      try{ localStorage.removeItem('ledger.theme'); }catch(err){}
+      syncInk();
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncInk);
 
     /* ---------- 路由 ---------- */
     var ROUTES = {
@@ -713,12 +856,21 @@ footer a{color:var(--blue);text-decoration:none}
       ['home','◎','概览'], ['run','⚙︎','运行'], ['ledger','🗂','台账'], ['alerts','⚠','预警'], ['weekly','📄','周报']
     ];
     var tabsEl = document.getElementById('tabs');
+    var tabLeaf = document.getElementById('tabLeaf');
     TABS.forEach(function(t){
       var b = document.createElement('button');
       b.dataset.route = t[0]; b.innerHTML = '<span class="ico">'+t[1]+'</span><span>'+t[2]+'</span>';
       b.onclick = function(){ location.hash = t[0]==='home' ? '#/' : '#'+t[0]; };
       tabsEl.appendChild(b);
     });
+    function positionLeaf(){
+      var on = tabsEl.querySelector('button.on');
+      if(!on){ tabLeaf.style.opacity = '0'; return; }
+      tabLeaf.style.opacity = '1';
+      tabLeaf.style.width = Math.min(on.offsetWidth - 24, 44) + 'px';
+      tabLeaf.style.translate = (on.offsetLeft + on.offsetWidth / 2 - tabLeaf.offsetWidth / 2) + 'px 0';
+    }
+    window.addEventListener('resize', positionLeaf);
     function route(){
       var h = location.hash.replace(/^#/,'') || '/';
       var cfg = ROUTES[h] || ROUTES['/'];
@@ -733,6 +885,7 @@ footer a{color:var(--blue);text-decoration:none}
       if(cfg.tab==='ledger') renderLedger();
       if(cfg.tab==='alerts') renderAlerts();
       if(cfg.tab==='weekly') renderWeekly();
+      positionLeaf();
     }
     window.addEventListener('hashchange', route);
 
