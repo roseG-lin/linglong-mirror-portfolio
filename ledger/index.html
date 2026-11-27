@@ -59,6 +59,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);
   background:var(--fill2);color:var(--sub);border:1px solid var(--hair2);white-space:nowrap}
 .nav .sp{flex:1}
 .nav a{font-size:13px;color:var(--blue);text-decoration:none;white-space:nowrap}
+@media (max-width: 560px){ .nav .parity-ok{display:none} }
 /* ---------- 底部 tab 栏 ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;backdrop-filter:saturate(180%) blur(20px);
   -webkit-backdrop-filter:saturate(180%) blur(20px);
@@ -94,7 +95,7 @@ h2 .no{font-family:var(--mono);font-size:12px;color:var(--faint);margin-right:8p
 .entry:hover{transform:translateY(-1px)}
 .entry .ico{font-size:22px}
 .entry b{display:block;font-size:16px;font-weight:600;margin-top:8px;letter-spacing:-.01em}
-.entry .n{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.entry .n{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:4px;line-height:1.3}
 .entry .d{font-size:12.5px;color:var(--sub);margin-top:3px;word-break:break-all}
 .entry .go{font-size:12.5px;color:var(--blue);margin-top:8px;font-family:var(--mono)}
 /* ---------- chips / 控件 ---------- */
@@ -537,7 +538,7 @@ footer a{color:var(--blue);text-decoration:none}
       document.getElementById('entries').innerHTML =
         entryHtml('#/run','⚙︎','输入与运行', run? '上次：'+run.source : '6 份样例 + 自由输入', '去运行 →')
         + entryHtml('#/ledger','🗂','台账', items===null?'未运行':items+' 条可溯源条目', '逐条看溯源 →')
-        + entryHtml('#/alerts','⏰','预警', timeoutN===null?'未运行':timeoutN+' 条 SLA 超时', '看证据链 →')
+        + entryHtml('#/alerts','⚠','预警', timeoutN===null?'未运行':timeoutN+' 条 SLA 超时', '看证据链 →')
         + entryHtml('#/weekly','📄','周报初稿', custN===null?'未运行':custN+' 个客户聚合', '一键复制 →');
       function entryHtml(href, ico, name, d, go){
         return '<a class="entry" href="'+href+'" style="text-decoration:none;color:inherit"><span class="ico">'+ico+'</span>'
@@ -565,7 +566,7 @@ footer a{color:var(--blue);text-decoration:none}
       '/weekly':{ el:'v-weekly', tab:'weekly', name:'周报初稿', back:true }
     };
     var TABS = [
-      ['home','◎','概览'], ['run','⚙︎','运行'], ['ledger','🗂','台账'], ['alerts','⏰','预警'], ['weekly','📄','周报']
+      ['home','◎','概览'], ['run','⚙︎','运行'], ['ledger','🗂','台账'], ['alerts','⚠','预警'], ['weekly','📄','周报']
     ];
     var tabsEl = document.getElementById('tabs');
     TABS.forEach(function(t){
@@ -580,7 +581,7 @@ footer a{color:var(--blue);text-decoration:none}
       Array.prototype.forEach.call(document.querySelectorAll('.view'), function(v){ v.classList.remove('on'); });
       document.getElementById(cfg.el).classList.add('on');
       Array.prototype.forEach.call(tabsEl.children, function(b){ b.classList.toggle('on', b.dataset.route===cfg.tab); });
-      document.getElementById('navName').textContent = cfg.name;
+      document.getElementById('navName').textContent = (cfg.tab==='home' && window.innerWidth<=560) ? '台账工作台' : cfg.name;
       document.getElementById('backBtn').classList.toggle('show', cfg.back);
       window.scrollTo(0,0);
       /* 进入界面时重渲染（保证拿到最新运行状态） */
