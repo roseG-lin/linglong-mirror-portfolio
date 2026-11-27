@@ -576,8 +576,8 @@ footer a{color:var(--blue);text-decoration:none}
       var ec = run.out.eventCounts || {};
       document.getElementById('proc').innerHTML =
         '<div class="p"><b>问题事件</b><div class="v"><span class="reelset" id="procReel"></span></div><div class="d">进入台账候选</div></div>'
-        + '<div class="p"><b>响应 / 闭环 / 反弹</b><div class="v">'+ec.resp+' / '+ec.resolve+' / '+ec.bad_again+'</div><div class="d">附着到对应条目</div></div>'
-        + '<div class="p"><b>退出码</b><div class="v" style="color:'+(r.exitCode===0?'var(--green)':'var(--orange)')+'">exit '+r.exitCode+'</div><div class="d">'+(r.exitCode===0?'干净跑完':'有门禁事件，产物照出、需人工复核')+'</div></div>';
+        + '<div class="p"><b>响应 / 闭环 / 反弹</b><div class="v">'+(ec.resp||0)+' / '+(ec.resolve||0)+' / '+(ec.bad_again||0)+'</div><div class="d">附着到对应条目</div></div>'
+        + '<div class="p"><b>退出码</b><div class="v" style="color:'+(run.r.exitCode===0?'var(--green)':'var(--orange)')+'">exit '+run.r.exitCode+'</div><div class="d">'+(run.r.exitCode===0?'干净跑完':'有门禁事件，产物照出、需人工复核')+'</div></div>';
       setReel('procReel', ec.problem, store.lastProblem);
       store.lastProblem = ec.problem;
       var g = run.r.gate;
