@@ -948,6 +948,7 @@ footer a{color:var(--blue);text-decoration:none}
       if(cfg.tab==='alerts') renderAlerts();
       if(cfg.tab==='weekly') renderWeekly();
       positionLeaf();
+      setTimeout(positionLeaf, 80); // 布局稳定后重定位（leaf 滑移终点双保险）
     }
     window.addEventListener('hashchange', route);
 
