@@ -332,14 +332,27 @@ footer a{color:var(--blue);text-decoration:none}
     var SAMPLES = D.samples;
     /* 全局运行状态（sessionStorage 持久——刷新不丢最近一次结果） */
     var store = { run: null };
+    /* 存储链：localStorage 主（跨刷新存活）→ sessionStorage 兜底 → 内存 */
+    function storSet(k, v){
+      try{ localStorage.setItem(k, v); return; }catch(e){}
+      try{ sessionStorage.setItem(k, v); }catch(e){}
+    }
+    function storGet(k){
+      try{ var v = localStorage.getItem(k); if(v !== null) return v; }catch(e){}
+      try{ return sessionStorage.getItem(k); }catch(e){ return null; }
+    }
     try{
-      var saved = sessionStorage.getItem('ledger.run');
+      var saved = storGet('ledger.run');
       if(saved) store.run = JSON.parse(saved);
     }catch(e){}
 
     function saveRun(){
-      try{ sessionStorage.setItem('ledger.run', JSON.stringify(store.run)); }catch(e){}
+      try{ storSet('ledger.run', JSON.stringify(store.run)); }catch(e){}
     }
+    /* 未捕获异常上屏（防静默坏功能） */
+    window.addEventListener('error', function(ev){
+      try{ fail('未捕获异常：' + (ev.message || 'unknown')); }catch(e){}
+    });
 
     /* ---------- 运行 ---------- */
     function runBuiltIn(key){
@@ -360,7 +373,7 @@ footer a{color:var(--blue);text-decoration:none}
     }
     function setResult(res){
       store.run = res; saveRun();
-      renderRun(); renderOutputs();
+      renderRun(); renderLedger(); renderAlerts(); renderWeekly();
     }
     function renderRun(){
       var run = store.run;
