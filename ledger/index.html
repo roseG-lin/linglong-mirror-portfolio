@@ -627,15 +627,24 @@ footer a{color:var(--blue);text-decoration:none}
         + (total?Math.round(closed/total*100)+'%':'—')+'）· 全部数字由聚合函数计算 · 对外发送前需人工改写措辞（原型不做发送）';
     }
     document.getElementById('copyBtn').onclick = function(){
-      var run = store.run;
-      if(!run){ this.textContent = '先运行一份记录'; var b=this; setTimeout(function(){b.textContent='复制 Markdown';},1500); return; }
-      var md = weeklyMarkdown(run);
       var btn = this;
-      var done = function(){ btn.textContent = '已复制 ✓'; setTimeout(function(){ btn.textContent='复制 Markdown'; }, 1500); };
-      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(md).then(done, done); }
+      var flash = function(){
+        btn.classList.add('done');
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function(){ btn.classList.remove('done'); }, 1600);
+      };
+      var run = store.run;
+      if(!run){
+        var lab = btn.querySelector('.cswap > span');
+        if(lab) lab.textContent = '先运行一份记录';
+        setTimeout(function(){ if(lab) lab.textContent = '复制 Markdown'; }, 1500);
+        return;
+      }
+      var md = weeklyMarkdown(run);
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(md).then(flash, flash); }
       else {
         var ta = document.createElement('textarea'); ta.value = md; document.body.appendChild(ta);
-        ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta); flash();
       }
     };
 
