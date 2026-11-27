@@ -439,8 +439,9 @@ footer a{color:var(--blue);text-decoration:none}
         if(ledgerFilter === 'pend') return it.status === '待人工确认' || it.note.indexOf('矛盾') >= 0;
         return it.status === ledgerFilter;
       });
+      var fname = { all: '全部', '未响应': '未响应', '跟进中': '跟进中', '已闭环': '已闭环', pend: '待人工' }[ledgerFilter] || ledgerFilter;
       var head = '<div class="runinfo"><b>'+esc(run.source)+'</b>　'+esc(run.detail)+'　·　口径 '+esc(run.asOf)
-        + '　·　筛选「'+esc(ledgerFilter==='all'?'全部':ledgerFilter)+'」：'+items.length+' / '+run.out.items.length+' 条</div>';
+        + '　·　筛选「'+esc(fname)+'」：'+items.length+' / '+run.out.items.length+' 条</div>';
       el.innerHTML = head + (items.length
         ? items.map(function(it){ return itemCard(it, true); }).join('')
         : '<div class="item"><div class="desc">（该筛选下无条目）</div></div>');
