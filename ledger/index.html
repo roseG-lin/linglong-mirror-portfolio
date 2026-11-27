@@ -560,8 +560,7 @@ footer a{color:var(--blue);text-decoration:none}
             var card = itemCard(it, true);
             if(needAck(it)){
               var k = run.source + '|' + run.asOf + '|' + it.iid;
-              card = card.replace('</div></div>', '</div></div>'
-                + '<label class="ack"><input type="checkbox" data-ack="'+esc(k)+'" '+(store.acks[k]?'checked':'')+'>人工已过目（演示级交互，不入库）</label>');
+              card = card.replace('</div></div>', '</div><label class="ack"><input type="checkbox" data-ack="'+esc(k)+'" '+(store.acks[k]?'checked':'')+'>人工已过目（演示级交互，不入库）</label></div>');
             }
             return card;
           }).join('')
