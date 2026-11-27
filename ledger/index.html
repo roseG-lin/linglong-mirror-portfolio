@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<meta name="description" content="客户现场问题闭环台账：把现场微信/口头问题记录变成可溯源台账、SLA 超时预警与客户周报初稿。模拟样例演示，零外呼零模型依赖。">
+<title>客户现场问题闭环台账 · 试验原型（FDE 场景演示）</title>
+<style>
+/* 客户现场问题闭环台账 · 线上演示页 v1（2026-11-27）
+   视觉沿 /iv/ 工程蓝图系统：暖纸底 + 蓝图网格 + 衬线大标题 + 等宽标注。
+   数据 = 真实 Python 处理链预跑结果（data-bundle.js），页面只做渲染。 */
+:root{
+  --paper:#f5f2ea; --s1:#fffdf9; --s2:#f8f5ee;
+  --line:#e0dacc; --line2:#d3cbb9;
+  --ink:#16202e; --sub:#4c5768; --faint:#8a8578;
+  --accent:#1a5fb4; --accent-soft:#e7effb;
+  --ok:#178a4c; --ok-soft:#e6f2ea;
+  --warn:#b3541e; --warn-soft:#f7ece2;
+  --pend:#7a5aa8; --pend-soft:#efe9f7;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+  --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun",Georgia,serif;
+  --sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:14px;line-height:1.75;color:var(--ink);
+  background:
+    linear-gradient(rgba(26,95,180,.055) 1px, transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg, rgba(26,95,180,.055) 1px, transparent 1px) 0 0/28px 28px,
+    var(--paper);
+  font-variant-numeric:tabular-nums;overflow-x:hidden;}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{padding:44px 0 20px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(24px,5.5vw,34px);line-height:1.3;margin:8px 0 10px;font-weight:700}
+.hero p{color:var(--sub);max-width:60ch}
+.decl{margin-top:14px;border:1px solid var(--line2);background:var(--s1);padding:10px 12px;font-size:12.5px;color:var(--sub)}
+.decl b{color:var(--ink)}
+section{margin:34px 0}
+h2{font-family:var(--serif);font-size:20px;margin-bottom:6px}
+h2 .no{font-family:var(--mono);font-size:12px;color:var(--accent);margin-right:8px}
+.sub{color:var(--faint);font-size:12.5px;font-family:var(--mono);margin-bottom:14px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.chain .step{background:var(--s1);border:1px solid var(--line);padding:10px 12px;min-width:0}
+.chain .step b{display:block;font-size:13px}
+.chain .step span{font-size:12px;color:var(--sub);word-break:break-all}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line2);background:var(--s1);padding:6px 12px;font-size:12.5px;
+  font-family:var(--mono);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.raw{font-family:var(--mono);font-size:12px;background:var(--s2);border:1px solid var(--line);
+  padding:12px;white-space:pre-wrap;word-break:break-all;margin:12px 0}
+.raw .lab{font-family:var(--sans);font-size:11px;color:var(--faint);letter-spacing:.1em;display:block;margin-bottom:6px}
+.item{background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--line2);
+  padding:10px 12px;margin:8px 0;min-width:0}
+.item .top{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:13px}
+.item .iid{font-family:var(--mono);color:var(--faint);font-size:12px}
+.item .desc{width:100%;color:var(--ink);font-size:13.5px;margin-top:4px;word-break:break-all}
+.item .quote{width:100%;font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:6px;word-break:break-all}
+.tag{font-size:11px;font-family:var(--mono);padding:1px 8px;border:1px solid;white-space:nowrap}
+.t-sev-high{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.t-sev-mid{color:var(--sub);border-color:var(--line2);background:var(--s2)}
+.t-sev-low{color:var(--faint);border-color:var(--line);background:var(--s1)}
+.t-st-closed{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.t-st-follow{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.t-st-open{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.t-st-pend{color:var(--pend);border-color:var(--pend);background:var(--pend-soft)}
+.note{font-size:12px;color:var(--warn);margin-top:4px;word-break:break-all}
+.gate{display:grid;gap:10px}
+.gate .g{background:var(--s1);border:1px solid var(--line);padding:10px 12px}
+.gate .g b{font-size:13px}
+.gate .g span{display:block;font-size:12px;color:var(--sub);word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--s1)}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:var(--s2);font-weight:600}
+td.wrapd{white-space:normal;word-break:break-all;min-width:12em}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.metrics .m{background:var(--s1);border:1px solid var(--line);padding:10px 12px;min-width:0}
+.metrics .m b{font-family:var(--mono);font-size:18px;display:block}
+.metrics .m span{font-size:11.5px;color:var(--sub)}
+.cmd{font-family:var(--mono);font-size:12.5px;background:#1d2733;color:#dfe7f1;padding:12px;
+  overflow-x:auto;white-space:pre;word-break:normal;margin:8px 0}
+.script .sc{background:var(--s1);border:1px solid var(--line);padding:10px 12px;margin:8px 0;font-size:13px}
+.script .sc b{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.exit2{font-size:12px;color:var(--warn);font-family:var(--mono)}
+footer{margin:44px 0 28px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--faint);font-family:var(--mono);word-break:break-all}
+#err{display:none;background:#fdeaea;border:1px solid #c0392b;color:#7b241c;padding:10px 12px;margin:12px 0;
+  font-family:var(--mono);font-size:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">FIELD ISSUE CLOSED-LOOP LEDGER · TRIAL PROTOTYPE</div>
+    <h1>客户现场问题闭环台账</h1>
+    <p>把客户现场的微信/口头问题记录（非结构化）变成<b>可溯源台账</b> + <b>SLA 超时预警</b> + <b>客户周报初稿</b>——
+       「客户问上周提的 3 个问题呢」，翻台账 10 秒答上。对应 FDE 岗「响应、跟进及反馈」职责的工程化答案。</p>
+    <div class="decl">
+      <b>定位声明</b>：自主求职课题 · 试验原型，不是产品。本页数据为<b>模拟样例</b>经真实 Python 处理链预跑的结果（与原型共享同一份代码产物）；未接入任何企业系统、未使用真实客户数据；抽取层为确定性规则引擎（零外呼、零模型依赖、断网可跑），LLM 抽取槽位已预留未接入。
+    </div>
+    <div id="err"></div>
+  </div>
+
+  <section>
+    <h2><span class="no">01</span>处理链</h2>
+    <div class="chain">
+      <div class="step"><b>① 非结构化输入</b><span>微信转述 / 电话速记 / 流水混排（.md/.txt，模拟样例）</span></div>
+      <div class="step"><b>② 抽取（可插拔）</b><span>规则引擎：问题/响应/闭环事件分类 · 模块词计分 · 严重度定级；LLM 槽位预留</span></div>
+      <div class="step"><b>③ 规则判定</b><span>状态机（未响应/跟进中/已闭环 + SLA 超时）· 去重合并 · 矛盾标旗</span></div>
+      <div class="step"><b>④ 防编造门禁 → 产物</b><span>溯源强校验 → 台账 / 预警 / 周报初稿 / CSV / run.log</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span>样例实跑 · 单样例视图</h2>
+    <div class="sub">点样例卡切换——左侧原文，右侧该样例经真实管线抽取出的台账条目与退出码</div>
+    <div class="chips" id="chips"></div>
+    <div class="raw" id="raw"></div>
+    <div id="sampleItems"></div>
+    <div class="sub" id="sampleMeta"></div>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span>全量运行 · 台账（10 条）</h2>
+    <div class="sub">6 份样例合并运行 · 每行带源文件与原文引用（溯源）· 演示退出码 = 2（存在待人工矛盾，产物照出）</div>
+    <div id="allItems"></div>
+  </section>
+
+  <section>
+    <h2><span class="no">04</span>预警与周报初稿</h2>
+    <div class="sub">全部数字由台账聚合函数计算——报告模板不含自由数字槽</div>
+    <div id="alerts"></div>
+    <div class="tw" style="margin-top:12px"><table id="weekly"></table></div>
+  </section>
+
+  <section>
+    <h2><span class="no">05</span>防编造三道门</h2>
+    <div class="gate">
+      <div class="g"><b>门一 · 溯源强校验</b><span>台账行必须带源文件+原文引用，描述须为原文的归一化子序列——凭空多出的行直接拒绝（无源引用拒 / 描述对不回原文拒）</span></div>
+      <div class="g"><b>门二 · 矛盾与缺信息不静默取值</b><span>「已解决→仍有问题」自动撤销闭环、标"待人工确认"；缺时间的条目不进状态判定</span></div>
+      <div class="g"><b>门三 · 报告无自由数字槽</b><span>周报全部数字只能来自聚合函数结果——想编数字，没有入口</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">06</span>功能实测（模拟样例 · as_of 2026-11-27）</h2>
+    <div class="sub">只报功能实测；无人工对照实验，不报提效百分比</div>
+    <div class="metrics" id="metrics"></div>
+    <div class="script" style="margin-top:14px">
+      <div class="sc"><b>演示段 1 · 现场随手记</b><br>样例卡里的记录就是一线 FDE 当天随手记的原文——一条问题提了两次、下午说解决、晚上客户又说没解决（样例「重复与矛盾」）。</div>
+      <div class="sc"><b>演示段 2 · 收工一键盘点</b><br>一条命令出台账+预警+周报，矛盾条目自动标旗待人工。<div class="cmd">python ledger_pipeline.py --in samples --out out --as-of 2026-11-27</div></div>
+    </div>
+  </section>
+
+  <footer>remifei.cn/ledger · 客户现场问题闭环台账 v1 · 数据包生成 2026-11-27 · 真实处理链预跑 · 模拟样例</footer>
+</div>
+<script src="data-bundle.js"></script>
+<script>
+(function(){
+  var errBox = document.getElementById('err');
+  function fail(msg){ errBox.style.display='block'; errBox.textContent='页面渲染异常：'+msg; }
+  try{
+    var D = window.LEDGER_DATA;
+    if(!D) throw new Error('data-bundle.js 未加载');
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+    function sevTag(s){ return '<span class="tag t-sev-'+(s==='高'?'high':s==='低'?'low':'mid')+'">'+esc(s)+'</span>'; }
+    function stTag(s){
+      var cls = s==='已闭环'?'t-st-closed':s==='跟进中'?'t-st-follow':s==='未响应'?'t-st-open':'t-st-pend';
+      return '<span class="tag '+cls+'">'+esc(s)+'</span>';
+    }
+    function itemCard(it, showCust){
+      var t0 = it.t0 ? esc(it.t0) : '缺时间';
+      var head = '<span class="iid">'+esc(it.iid)+'</span>'+(showCust?' <span>'+esc(it.customer)+'</span>':'')
+        + '<span>'+t0+'</span>' + '<span>'+esc(it.module)+'</span>'
+        + sevTag(it.severity) + stTag(it.status)
+        + (it.merged>1?'<span class="tag t-sev-mid">合并×'+it.merged+'</span>':'');
+      return '<div class="item"><div class="top">'+head+'</div>'
+        + '<div class="desc">'+esc(it.desc==null?'':it.desc)+'</div>'
+        + (it.note?'<div class="note">'+esc(it.note)+'</div>':'')
+        + '<div class="quote">溯源 · '+esc(it.file)+'：'+esc(it.quote)+'</div></div>';
+    }
+    // 注：条目 desc 由打包器随行输出，这里补上（bundle.items 无 desc 字段则显示引用）
+    function itemCardSafe(it, showCust){
+      if(it.desc==null){ it.desc = it.quote; }
+      return itemCard(it, showCust);
+    }
+
+    // 02 样例
+    var chips = document.getElementById('chips');
+    var raw = document.getElementById('raw');
+    var sItems = document.getElementById('sampleItems');
+    var sMeta = document.getElementById('sampleMeta');
+    D.samples.forEach(function(s, i){
+      var b = document.createElement('button');
+      b.className = 'chip'+(i===0?' on':'');
+      b.textContent = (i+1)+'·'+s.title;
+      b.onclick = function(){
+        Array.prototype.forEach.call(chips.children, function(c){c.classList.remove('on');});
+        b.classList.add('on');
+        raw.innerHTML = '<span class="lab">原文记录 · '+esc(s.file)+'</span>'+esc(s.raw);
+        sItems.innerHTML = s.items.length
+          ? s.items.map(function(it){return itemCardSafe(it,false);}).join('')
+          : '<div class="item"><div class="desc">（本样例无可抽取条目——乱码/空输入防御，不炸不产出）</div></div>';
+        sMeta.innerHTML = '退出码 exit='+s.exit+'（'+esc(s.exit_desc)+'）· 耗时 '+esc(s.elapsed)+' · 抽取 '+s.items.length+' 条';
+      };
+      chips.appendChild(b);
+    });
+    // 初始渲染第一张卡
+    (function(){ var s = D.samples[0];
+      raw.innerHTML = '<span class="lab">原文记录 · '+esc(s.file)+'</span>'+esc(s.raw);
+      sItems.innerHTML = s.items.length ? s.items.map(function(it){return itemCardSafe(it,false);}).join('') : '';
+      sMeta.innerHTML = '退出码 exit='+s.exit+'（'+esc(s.exit_desc)+'）· 耗时 '+esc(s.elapsed)+' · 抽取 '+s.items.length+' 条';
+    })();
+
+    // 03 全量
+    document.getElementById('allItems').innerHTML =
+      D.full.items.map(function(it){return itemCardSafe(it,true);}).join('');
+
+    // 04 预警 + 周报
+    var A = D.full.alerts;
+    var sec = function(t, ids){ return '<div class="item"><div class="top"><b>'+t+'</b></div><div class="desc">'
+      + (ids.length ? esc(ids.join('、')) : '无') + '</div></div>'; };
+    document.getElementById('alerts').innerHTML =
+      sec('响应超时（超 SLA 1h 未首响）', A.timeout)
+      + sec('首响超时（已响应但超 SLA）', A.first_over)
+      + sec('状态矛盾待人工确认', A.contradiction)
+      + sec('缺信息待补录', A.pending);
+    var rows = '<tr><th>客户</th><th>问题数</th><th>已闭环</th><th>闭环率</th><th>首响中位(分)</th><th>待人工</th></tr>';
+    Object.keys(D.full.weekly).forEach(function(c){
+      var s = D.full.weekly[c];
+      rows += '<tr><td class="wrapd">'+esc(c)+'</td><td>'+s.total+'</td><td>'+s.closed+'</td><td>'+esc(s.closed_rate)+'</td><td>'+esc(s.median_resp_min)+'</td><td>'+s.pending+'</td></tr>';
+    });
+    document.getElementById('weekly').innerHTML = rows;
+
+    // 06 实测
+    var closed = D.full.items.filter(function(i){return i.status==='已闭环';}).length;
+    var pend = D.full.items.filter(function(i){return i.status==='待人工确认'||i.note.indexOf('矛盾')>=0;}).length;
+    var M = [
+      ['6 份','模拟样例（含未特调/缺字段/坏格式/矛盾/乱码防御）'],
+      ['10 条','全量抽取条目，全部通过防编造门禁（0 拒绝）'],
+      [closed+' 条','状态判定已闭环（矛盾条目如实不闭环）'],
+      [pend+' 条','待人工确认/矛盾标旗——不静默取值'],
+      ['3 条','响应超 SLA 预警（SLA=1h，可配）'],
+      [esc((D.tests||'').replace(/^.*?(\d+ passed).*$/,'$1')||'—'),'负向+行为测试全绿（自管临时文件）'],
+      ['0 外呼','零模型依赖、断网可跑；LLM 槽位预留未接入'],
+      ['0.01s','端到端耗时（全部样例合并）']
+    ];
+    document.getElementById('metrics').innerHTML = M.map(function(m){
+      return '<div class="m"><b>'+m[0]+'</b><span>'+m[1]+'</span></div>';
+    }).join('');
+  }catch(e){
+    fail(e && e.message ? e.message : String(e));
+  }
+})();
+</script>
+</body>
+</html>
