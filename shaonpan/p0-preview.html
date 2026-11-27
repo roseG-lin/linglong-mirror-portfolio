@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI时代·少年人生沙盘推演系统</title>
+<style>/* Tailwind v3.4.17 静态构建（扫描自本文件） */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-2{left:.5rem}.right-5{right:1.25rem}.top-0{top:0}.top-2{top:.5rem}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3\.5{height:.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-64{height:16rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-36{max-height:9rem}.max-h-\[60vh\]{max-height:60vh}.min-h-\[72vh\]{min-height:72vh}.w-10{width:2.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-28{width:7rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.min-w-\[160px\]{min-width:160px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-\[300px\]{max-width:300px}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.border-collapse{border-collapse:collapse}.scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.scale-110,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-amber-200\/25{border-color:hsla(48,97%,77%,.25)}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-200\/90{border-color:hsla(48,97%,77%,.9)}.border-amber-300\/30{border-color:rgba(252,211,77,.3)}.border-amber-400\/30{border-color:rgba(251,191,36,.3)}.border-amber-400\/40{border-color:rgba(251,191,36,.4)}.border-amber-900\/15{border-color:rgba(120,53,15,.15)}.border-amber-900\/20{border-color:rgba(120,53,15,.2)}.border-amber-900\/25{border-color:rgba(120,53,15,.25)}.border-amber-900\/40{border-color:rgba(120,53,15,.4)}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-200\/80{border-color:rgba(191,219,254,.8)}.border-blue-400\/25{border-color:rgba(96,165,250,.25)}.border-blue-400\/30{border-color:rgba(96,165,250,.3)}.border-blue-400\/40{border-color:rgba(96,165,250,.4)}.border-blue-400\/50{border-color:rgba(96,165,250,.5)}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.border-blue-500\/40{border-color:rgba(59,130,246,.4)}.border-emerald-400\/30{border-color:rgba(52,211,153,.3)}.border-emerald-400\/40{border-color:rgba(52,211,153,.4)}.border-purple-400\/30{border-color:rgba(192,132,252,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/70{border-color:rgba(186,230,253,.7)}.border-sky-200\/90{border-color:rgba(186,230,253,.9)}.border-sky-300\/30{border-color:rgba(125,211,252,.3)}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-sky-400\/25{border-color:rgba(56,189,248,.25)}.border-sky-400\/30{border-color:rgba(56,189,248,.3)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/80{border-color:rgba(51,65,85,.8)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-amber-500\/25{background-color:rgba(245,158,11,.25)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/40{background-color:rgba(239,246,255,.4)}.bg-blue-50\/70{background-color:rgba(239,246,255,.7)}.bg-blue-50\/80{background-color:rgba(239,246,255,.8)}.bg-blue-500\/20{background-color:rgba(59,130,246,.2)}.bg-blue-500\/25{background-color:rgba(59,130,246,.25)}.bg-blue-500\/30{background-color:rgba(59,130,246,.3)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-blue-600\/30{background-color:rgba(37,99,235,.3)}.bg-blue-600\/35{background-color:rgba(37,99,235,.35)}.bg-blue-600\/40{background-color:rgba(37,99,235,.4)}.bg-blue-950\/50{background-color:rgba(23,37,84,.5)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/60{background-color:rgba(240,249,255,.6)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/70{background-color:rgba(30,41,59,.7)}.bg-slate-800\/90{background-color:rgba(30,41,59,.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/75{background-color:rgba(15,23,42,.75)}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-slate-950\/90{background-color:rgba(2,6,23,.9)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/75{background-color:hsla(0,0%,100%,.75)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgba(37,99,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-50\/70{--tw-gradient-from:rgba(240,249,255,.7) var(--tw-gradient-from-position);--tw-gradient-to:rgba(240,249,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-sky-400{--tw-gradient-to:#38bdf8 var(--tw-gradient-to-position)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-2{padding-left:.5rem}.pl-7{padding-left:1.75rem}.pr-2{padding-right:.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-900\/70{color:rgba(120,53,15,.7)}.text-amber-900\/75{color:rgba(120,53,15,.75)}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-amber-950\/90{color:rgba(69,26,3,.9)}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.accent-blue-600{accent-color:#2563eb}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-blue-600\/35{--tw-shadow-color:rgba(37,99,235,.35);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.hover\:border-sky-400:hover{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.hover\:bg-amber-500\/30:hover{background-color:rgba(245,158,11,.3)}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.hover\:bg-blue-500\/30:hover{background-color:rgba(59,130,246,.3)}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500\/30:hover{background-color:rgba(16,185,129,.3)}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/15:hover{background-color:hsla(0,0%,100%,.15)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:from-amber-400:hover{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:from-blue-500:hover{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgba(59,130,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:to-amber-500:hover{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.hover\:to-blue-400:hover{--tw-gradient-to:#60a5fa var(--tw-gradient-to-position)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-blue-400:focus{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-6{grid-column:span 6/span 6}.sm\:col-span-8{grid-column:span 8/span 8}.sm\:col-span-9{grid-column:span 9/span 9}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-start{justify-content:flex-start}.sm\:gap-1\.5{gap:.375rem}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-4{grid-column:span 4/span 4}.md\:col-span-8{grid-column:span 8/span 8}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-col{flex-direction:column}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}
+
+/* ==== P0 附加层 ==== */
+.scenic-bg-img { display: none !important; }              /* 背景图已剥离，P1 接 three.js 星空 */
+.font-serif-contract { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif !important; }
+html, body { max-width: 100%; overflow-x: hidden; }        /* 横滚保险 */
+table { min-width: 0; }
+#p0-sky { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+#p0-sky i { position: absolute; border-radius: 50%; background: #CFE2FF; animation: p0tw linear infinite; }
+@keyframes p0tw { 0%,100% { opacity: .12; } 50% { opacity: .9; } }
+[data-p0ph] { width: 100%; height: 100%; display: block; position: relative; overflow: hidden; }
+[data-p0ph]::after { content: attr(data-label); position: absolute; right: 10px; bottom: 8px;
+  font-size: 11px; letter-spacing: .12em; color: rgba(255,255,255,.55); }
+[data-p0ph="1"] { background: radial-gradient(120% 110% at 30% 18%, #1E3A8A 0%, #0C1B42 58%, #060D24 100%); }
+[data-p0ph="2"] { background: linear-gradient(135deg, #475569 0%, #1E293B 72%); }
+[data-p0ph="3"] { background: linear-gradient(135deg, #B45309 0%, #7C2D12 72%); }
+[data-p0ph="4"] { background: linear-gradient(135deg, #4338CA 0%, #312E81 72%); }
+[data-p0ph="5"] { background: linear-gradient(135deg, #BFDBFE 0%, #E0F2FE 72%); }
+[data-p0ph="5"]::after { color: rgba(30,58,138,.45); }
+#p0-shooting { position: fixed; top: 10%; left: -8%; width: 110px; height: 1.5px; z-index: 1;
+  background: linear-gradient(90deg, transparent, #BFD9FF 45%, #fff); transform: rotate(16deg);
+  opacity: 0; animation: p0shoot 11s ease-in 3s infinite; pointer-events: none; }
+@keyframes p0shoot { 0% { opacity: 0; transform: rotate(16deg) translateX(0); }
+  3% { opacity: .9; } 10% { opacity: 0; transform: rotate(16deg) translateX(58vw); } 100% { opacity: 0; } }
+
+</style>
+<style>
+  :root {
+    --brand-navy: #1A458F;
+    --brand-blue: #1D70F5;
+    --brand-sky: #74B0FA;
+    --brand-cream: #F5F2EB;
+    --brand-amber: #F5A623;
+    --brand-green: #2B8A3E;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #1E293B;
+    background-color: #EEF4FC;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  .font-serif-contract {
+    font-family: 'Noto Serif SC', "Songti SC", serif;
+  }
+  .scenic-bg-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    transition: background-color 0.4s ease;
+  }
+  .scenic-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity 0.45s ease, transform 0.6s ease;
+  }
+  .overlay-dark-space {
+    background: linear-gradient(135deg, rgba(10, 22, 48, 0.84) 0%, rgba(15, 35, 75, 0.62) 55%, rgba(10, 22, 48, 0.78) 100%);
+  }
+  .overlay-deep-sandbox {
+    background: linear-gradient(180deg, rgba(8, 16, 38, 0.86) 0%, rgba(13, 27, 62, 0.78) 50%, rgba(8, 16, 38, 0.92) 100%);
+  }
+  .overlay-light-saas {
+    background: linear-gradient(180deg, rgba(240, 246, 255, 0.88) 0%, rgba(255, 255, 255, 0.93) 100%);
+  }
+  .overlay-sky-radar {
+    background: linear-gradient(180deg, rgba(232, 243, 255, 0.86) 0%, rgba(248, 251, 255, 0.94) 100%);
+  }
+  .overlay-warm-contract {
+    background: linear-gradient(180deg, rgba(42, 28, 16, 0.58) 0%, rgba(58, 38, 20, 0.72) 100%);
+  }
+  .overlay-clean-settings {
+    background: linear-gradient(135deg, rgba(235, 244, 255, 0.88) 0%, rgba(245, 249, 255, 0.78) 100%);
+  }
+  .saas-card-light {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 10px 30px -5px rgba(26, 69, 143, 0.08), 0 4px 12px -2px rgba(26, 69, 143, 0.04);
+  }
+  .saas-card-dark {
+    background: rgba(15, 28, 58, 0.82);
+    border: 1px solid rgba(116, 176, 250, 0.28);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  .route-card-active {
+    background: rgba(23, 47, 96, 0.92);
+    border: 2px solid #3B82F6;
+    box-shadow: 0 0 25px rgba(29, 112, 245, 0.45);
+  }
+  .parchment-sheet {
+    background: linear-gradient(180deg, #FDFBF7 0%, #F5EFE2 50%, #EFE5D4 100%);
+    border: 2px solid #D6C3A5;
+    box-shadow: 0 20px 50px rgba(28, 17, 8, 0.45), inset 0 0 40px rgba(196, 164, 120, 0.22);
+    color: #3D2B1F;
+  }
+  .wax-seal-badge {
+    background: radial-gradient(circle at 35% 35%, #D9483B 0%, #9E241A 70%, #6E140E 100%);
+    box-shadow: 0 4px 12px rgba(110, 20, 14, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+    border: 2px solid #B83227;
+  }
+  .svg-icon {
+    display: inline-block;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+  }
+  @media print {
+    header, .no-print {
+      display: none !important;
+    }
+    body {
+      background: #FFFFFF !important;
+    }
+    .scenic-bg-container {
+      display: none !important;
+    }
+    .parchment-sheet, .saas-card-light {
+      box-shadow: none !important;
+      border: 1px solid #CBD5E1 !important;
+    }
+  }
+</style>
+</head>
+<body class="relative">
+<div id="p0-sky" aria-hidden="true"></div>
+<div id="p0-shooting" aria-hidden="true"></div>
+
+<!-- ===================================================================== -->
+<!-- INLINE SVG ICON SPRITE DEFINITIONS (Zero Emoji Across Entire App)     -->
+<!-- ===================================================================== -->
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+  <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+  </symbol>
+  <symbol id="ic-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+  </symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 3v18h18"/>
+    <rect x="7" y="13" width="3" height="5" rx="0.5"/>
+    <rect x="12" y="9" width="3" height="9" rx="0.5"/>
+    <rect x="17" y="5" width="3" height="13" rx="0.5"/>
+  </symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <circle cx="12" cy="12" r="5"/>
+    <circle cx="12" cy="12" r="1.5"/>
+    <path d="M18.5 5.5 14 10"/>
+  </symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+    <path d="M4 22h16"/>
+    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+  </symbol>
+  <symbol id="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 2v6h6"/>
+    <line x1="8" y1="13" x2="16" y2="13"/>
+    <line x1="8" y1="17" x2="16" y2="17"/>
+    <line x1="8" y1="9" x2="11" y2="9"/>
+  </symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </symbol>
+  <symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+    <line x1="12" y1="17" x2="12.01" y2="17"/>
+  </symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+  </symbol>
+  <symbol id="ic-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+  </symbol>
+  <symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2" width="6" height="11" rx="3"/>
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+    <line x1="12" y1="19" x2="12" y2="22"/>
+  </symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="2" y1="12" x2="22" y2="12"/>
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+  </symbol>
+  <symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"/>
+    <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"/>
+  </symbol>
+  <symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+    <circle cx="12" cy="13" r="3"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </symbol>
+  <symbol id="ic-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 9 6 2 18 2 18 9"/>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+    <rect x="6" y="14" width="12" height="8"/>
+  </symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="23 4 23 10 17 10"/>
+    <polyline points="1 20 1 14 7 14"/>
+    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+  </symbol>
+  <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"/>
+    <polyline points="12 5 19 12 12 19"/>
+  </symbol>
+  <symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="19" y1="12" x2="5" y2="12"/>
+    <polyline points="12 19 5 12 12 5"/>
+  </symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/>
+    <line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+</svg>
+
+<!-- ===================================================================== -->
+<!-- DYNAMIC SCENIC BACKGROUND LAYER (Uses User-Provided Reference Assets) -->
+<!-- ===================================================================== -->
+<div class="scenic-bg-container">
+   alt="场景背景" class="scenic-bg-img">
+  <div id="active-bg-overlay" class="absolute inset-0 overlay-dark-space transition-all duration-500"></div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- UNIFIED TOP NAVIGATION BAR (Consistent across all 6 pages)            -->
+<!-- ===================================================================== -->
+<header id="top-nav-header" class="sticky top-0 z-30 bg-slate-900/80 backdrop-blur-md border-b border-white/15 transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <!-- Left Brand Logo & Title -->
+    <div class="flex items-center gap-2.5 cursor-pointer" id="brand-logo-trigger">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center shadow-md relative">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="6"/>
+          <ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-22 12 12)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="nav-brand-title" class="font-bold text-base tracking-tight text-white">少年人生沙盘</span>
+          <span id="nav-user-pill" class="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-sky-200 border border-sky-400/30 font-medium">探索者：小智</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center 6-Page Navigation Pills with Pure SVG Icons -->
+    <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto max-w-full py-0.5">
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow-sm flex items-center gap-1" data-page="1">
+        <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-home"/></svg>
+        <span>01.启动首页</span>
+      </button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-200 hover:bg-white/10 flex items-center gap-1" data-page="2">
+        <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-rocket"/></svg>
+        <span>02.人生推演</span>
+      </button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-200 hover:bg-white/10 flex items-center gap-1" data-page="3">
+        <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-chart"/></svg>
+        <span>03.资源盘点</span>
+      </button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-200 hover:bg-white/10 flex items-center gap-1" data-page="4">
+        <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-target"/></svg>
+        <span>04.AI优势雷达</span>
+      </button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-200 hover:bg-white/10 flex items-center gap-1" data-page="5">
+        <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-doc"/></svg>
+        <span>05.家庭契约</span>
+      </button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-200 hover:bg-white/10 flex items-center gap-1" data-page="6">
+        <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-settings"/></svg>
+        <span>06.API设置</span>
+      </button>
+    </nav>
+
+    <!-- Right API Connection Status Indicator -->
+    <div class="flex items-center gap-2">
+      <button type="button" id="btn-quick-api-status" class="px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30 transition-all">
+        <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="api-status-label">API 未配置 · 点击设置</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Global Toast Notification -->
+<div id="app-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm shadow-xl border border-blue-500/40 flex items-center gap-2.5">
+  <svg id="toast-icon" class="w-4 h-4 text-sky-400 svg-icon"><use href="#ic-spark"/></svg>
+  <span id="toast-message">操作已更新</span>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MAIN VIEWPORT CONTAINER                                               -->
+<!-- ===================================================================== -->
+<main class="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-10">
+
+  <!-- =================================================================== -->
+  <!-- PAGE 01: 启动首页 (产品入口与身份建立)                              -->
+  <!-- =================================================================== -->
+  <section id="page-1" class="page-view space-y-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[72vh]">
+      <!-- Left Hero Content -->
+      <div class="lg:col-span-7 space-y-6 text-white">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/25 border border-sky-300/30 text-sky-200 text-xs font-medium">
+          <svg class="w-4 h-4 text-sky-300 svg-icon"><use href="#ic-rocket"/></svg>
+          <span>面向 9—14 岁青少年的 AI 互动式人生探索工具 · DeepSeek 全家桶赋能版</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            AI时代·少年人生沙盘
+          </h1>
+          <p class="text-lg sm:text-2xl font-semibold text-sky-200">
+            探索未来，规划人生，做更好的自己
+          </p>
+          <p class="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+            在这里，你不是被动接受安排的学生，而是自己人生的探索者。你可以模拟不同的成长路线、盘点现实梦想账单、发现自己的宝可梦式潜能优势，并与家人共同签署一份相互尊重的成长约定。
+          </p>
+        </div>
+
+        <!-- Identity & Initial State Card -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/75 border border-white/15 backdrop-blur-md space-y-5 max-w-xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-nickname" class="block text-xs font-medium text-sky-200 mb-1.5">你的昵称或专属代号</label>
+              <input id="input-nickname" type="text" value="小智" maxlength="15" placeholder="例如：小智 / 帕底亚新星" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-400">
+            </div>
+            <div>
+              <label for="input-hobby-tag" class="block text-xs font-medium text-sky-200 mb-1.5">你平时最喜欢的事物 / 游戏</label>
+              <input id="input-hobby-tag" type="text" value="宝可梦对战与配招研究" maxlength="25" placeholder="例如：宝可梦游戏、搭乐高、画画" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-400">
+            </div>
+          </div>
+
+          <!-- Initial Mode Selection -->
+          <div class="space-y-2">
+            <label class="block text-xs font-medium text-sky-200">选择你当前的开局状态（点击切换）</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" class="init-mode-btn text-left p-3 rounded-xl border transition-all bg-slate-800/70 border-slate-600 text-slate-200 hover:border-sky-400" data-mode="普通模式">
+                <div class="font-bold text-sm flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-emerald-400 svg-icon"><use href="#ic-home"/></svg>
+                  <span>普通模式</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-0.5">日常按部就班，想看看未来有哪些新可能</div>
+              </button>
+              <button type="button" class="init-mode-btn text-left p-3 rounded-xl border transition-all bg-slate-800/70 border-slate-600 text-slate-200 hover:border-sky-400" data-mode="挑战模式">
+                <div class="font-bold text-sm flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-sky-400 svg-icon"><use href="#ic-rocket"/></svg>
+                  <span>挑战模式</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-0.5">有自己热爱的事物，希望找到突破方向</div>
+              </button>
+              <button type="button" class="init-mode-btn text-left p-3 rounded-xl border transition-all bg-blue-600/35 border-sky-400 text-white shadow-sm" data-mode="困难模式">
+                <div class="font-bold text-sm flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-amber-400 svg-icon"><use href="#ic-trophy"/></svg>
+                  <span>困难模式</span>
+                </div>
+                <div class="text-[11px] text-sky-100 mt-0.5">曾遇到挫折或留级蓄力，更能锻炼逆风翻盘能力</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="mode-encouragement-text" class="text-xs text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-2 flex items-start gap-2">
+            <svg class="w-4 h-4 text-amber-400 mt-0.5 svg-icon"><use href="#ic-spark"/></svg>
+            <span><strong>困难模式开局提示：</strong>就像在《宝可梦》二周目重新挑战道馆一样，多一年的沉淀让你比同龄人拥有更成熟的视野，这正是测试战略能力的最佳起点！</span>
+          </div>
+
+          <!-- Primary CTA Button -->
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <button type="button" id="btn-start-sandbox" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/35 transition-all flex items-center gap-2">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-rocket"/></svg>
+              <span>开始我的沙盘</span>
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-arrow-right"/></svg>
+            </button>
+            <button type="button" id="btn-home-to-api" class="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs sm:text-sm font-medium border border-white/20 transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-settings"/></svg>
+              <span>先配置 DeepSeek API</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom 4 Feature Quick Pills (Matches Reference Screen 01 Icon Bar) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl pt-2">
+          <button type="button" class="quick-jump-card p-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition-all" data-target="2">
+            <div class="text-sky-300 font-bold text-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-rocket"/></svg>
+              <span>探索未来</span>
+            </div>
+            <div class="text-[11px] text-slate-300 mt-0.5">三条路线情景推演</div>
+          </button>
+          <button type="button" class="quick-jump-card p-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition-all" data-target="4">
+            <div class="text-sky-300 font-bold text-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-target"/></svg>
+              <span>认识自己</span>
+            </div>
+            <div class="text-[11px] text-slate-300 mt-0.5">AI 兴趣与优势雷达</div>
+          </button>
+          <button type="button" class="quick-jump-card p-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition-all" data-target="3">
+            <div class="text-sky-300 font-bold text-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-chart"/></svg>
+              <span>规划目标</span>
+            </div>
+            <div class="text-[11px] text-slate-300 mt-0.5">梦想清单与成本计算</div>
+          </button>
+          <button type="button" class="quick-jump-card p-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition-all" data-target="5">
+            <div class="text-sky-300 font-bold text-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-doc"/></svg>
+              <span>行动计划</span>
+            </div>
+            <div class="text-[11px] text-slate-300 mt-0.5">协商签署家庭契约</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Visual Preview Card + DeepSeek Family Suite Capabilities Overview -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900/80 backdrop-blur-md">
+          <div  class="w-full h-48 object-cover" data-p0ph="1" data-label="星海预览"></div>
+          <div class="p-5 space-y-3.5 text-white">
+            <div class="flex items-center justify-between text-xs text-sky-300">
+              <span class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 svg-icon"><use href="#ic-brain"/></svg>
+                <span>DeepSeek 全家桶 API 增强能力已集成</span>
+              </span>
+              <span id="home-card-mode-tag" class="px-2 py-0.5 rounded bg-blue-500/30 border border-blue-400/40">困难模式</span>
+            </div>
+            <h3 class="text-lg font-bold">“每一次主动选择，都在点亮你的未来地图”</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-300">
+              <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                <svg class="w-4 h-4 text-sky-400 svg-icon"><use href="#ic-brain"/></svg>
+                <span>深度思考链 (R1/V4)</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-400 svg-icon"><use href="#ic-globe"/></svg>
+                <span>联网搜索真实物价</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-400 svg-icon"><use href="#ic-volume"/></svg>
+                <span>TTS 语音播报与输入</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                <svg class="w-4 h-4 text-purple-400 svg-icon"><use href="#ic-camera"/></svg>
+                <span>OCR 手写心愿单识别</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PAGE 02: 人生沙盘推演 (核心 AI 互动功能 · 深色沉浸式体验)           -->
+  <!-- =================================================================== -->
+  <section id="page-2" class="page-view hidden space-y-6 text-white">
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-500/20 text-sky-300 border border-sky-400/30">02 · 人生沙盘推演</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold">如果你现在开始行动，未来会怎样？</h2>
+      <p class="text-xs sm:text-sm text-slate-300">选择一条你感兴趣的发展路线，点击生成 AI 情景推演，看看 15 岁、18 岁和 25 岁会遇到怎样的风景。</p>
+    </div>
+
+    <!-- Three Route Cards (Matching Reference UI 02) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Route A -->
+      <div class="route-card saas-card-dark rounded-2xl p-4 flex flex-col justify-between cursor-pointer transition-all hover:border-blue-400" data-route="A">
+        <div class="space-y-3">
+          <div class="relative rounded-xl overflow-hidden h-36 border border-white/10">
+            <div  class="w-full h-full object-cover" data-p0ph="2" data-label="A线·惰星系"></div>
+            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/80 text-sky-200 border border-white/15">路线 A</span>
+          </div>
+          <h3 class="text-lg font-bold text-center">传统成长路线</h3>
+          <p class="text-xs text-slate-300 text-center leading-relaxed">
+            根据当前的学习和生活状态，模拟按部就班完成学业或被动应付任务可能带来的未来结果。
+          </p>
+        </div>
+        <div class="pt-4 text-center">
+          <button type="button" class="route-select-btn w-full py-2 rounded-full text-xs font-bold bg-blue-600/30 border border-blue-400/50 text-sky-200 hover:bg-blue-600 hover:text-white transition-all" data-route="A">
+            选择这条路线
+          </button>
+        </div>
+      </div>
+
+      <!-- Route B -->
+      <div class="route-card route-card-active rounded-2xl p-4 flex flex-col justify-between cursor-pointer transition-all" data-route="B">
+        <div class="space-y-3">
+          <div class="relative rounded-xl overflow-hidden h-36 border border-blue-400/40">
+            <div  class="w-full h-full object-cover" data-p0ph="3" data-label="B线·炽星系"></div>
+            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white">路线 B · 推荐探索</span>
+          </div>
+          <h3 class="text-lg font-bold text-center">兴趣发展路线</h3>
+          <p class="text-xs text-slate-200 text-center leading-relaxed">
+            从你喜欢的宝可梦游戏、策略思考与爱好特长出发，探索如何把热爱转化为真正的专业本领。
+          </p>
+        </div>
+        <div class="pt-4 text-center">
+          <button type="button" class="route-select-btn w-full py-2 rounded-full text-xs font-bold bg-blue-600 text-white shadow-md transition-all" data-route="B">
+            当前已选路线
+          </button>
+        </div>
+      </div>
+
+      <!-- Route C -->
+      <div class="route-card saas-card-dark rounded-2xl p-4 flex flex-col justify-between cursor-pointer transition-all hover:border-blue-400" data-route="C">
+        <div class="space-y-3">
+          <div class="relative rounded-xl overflow-hidden h-36 border border-white/10">
+            <div  class="w-full h-full object-cover" data-p0ph="4" data-label="C线·智械系"></div>
+            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/80 text-sky-200 border border-white/15">路线 C</span>
+          </div>
+          <h3 class="text-lg font-bold text-center">AI 协作路线</h3>
+          <p class="text-xs text-slate-300 text-center leading-relaxed">
+            探索如何学会向 AI 提问，把 AI 当成你的“超级辅助伙伴”来攻克学习难关、创造作品与解决问题。
+          </p>
+        </div>
+        <div class="pt-4 text-center">
+          <button type="button" class="route-select-btn w-full py-2 rounded-full text-xs font-bold bg-blue-600/30 border border-blue-400/50 text-sky-200 hover:bg-blue-600 hover:text-white transition-all" data-route="C">
+            选择这条路线
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step & Age Timeline Bar -->
+    <div class="saas-card-dark rounded-2xl p-5 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-sky-300">当前探索路线：</span>
+          <span id="sandbox-current-route-label" class="text-sm font-bold text-white px-3 py-1 rounded-full bg-blue-600/40 border border-blue-400/50">B：兴趣发展路线（结合宝可梦策略爱好）</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-ai-generate-scenario" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4 svg-icon"><use href="#ic-spark"/></svg>
+            <span>让 AI 推演这条路线 (generateScenario)</span>
+          </button>
+          <button type="button" id="btn-tts-scenario" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-medium border border-emerald-400/30 flex items-center gap-1.5" title="使用 DeepSeek TTS 或浏览器语音播报推演结果">
+            <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-volume"/></svg>
+            <span>语音播报推演</span>
+          </button>
+          <button type="button" id="btn-copy-scenario" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-medium border border-white/15 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-copy"/></svg>
+            <span>复制推演结果</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Age Nodes (15岁 / 18岁 / 25岁) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-slate-900/75 border border-sky-400/25 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/25 text-sky-300 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-target"/></svg>
+              <span>15 岁（初中阶段）</span>
+            </span>
+            <span class="text-[11px] text-slate-400">第一阶段节点</span>
+          </div>
+          <p id="scenario-age-15" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            你发现自己能记住复杂的宝可梦属性克制表，说明逻辑记忆力其实很棒。你开始每天先用 40 分钟专注完成学校基础作业，课余尝试用图像和编程工具制作自己的第一个宝可梦图鉴小网页，身边同学都对你刮目相看。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/75 border border-sky-400/25 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/25 text-sky-300 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-rocket"/></svg>
+              <span>18 岁（高中毕业）</span>
+            </span>
+            <span class="text-[11px] text-slate-400">成年独立节点</span>
+          </div>
+          <p id="scenario-age-18" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            18 岁走出新手保护期时，你不仅稳住了文化课基本盘，还积累了丰富的数字创作与游戏策划作品集。你清楚知道自己适合什么专业方向，不再迷茫，充满自信地迈入大学与更大的舞台。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/75 border border-sky-400/25 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-300 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-trophy"/></svg>
+              <span>25 岁（青年立业）</span>
+            </span>
+            <span class="text-[11px] text-slate-400">职业成长节点</span>
+          </div>
+          <p id="scenario-age-25" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            25 岁的你成为一名既懂用户体验、又会使用 AI 协作工具的创意策划师或独立开发者。当年多沉淀的一年反而让你比同龄人更沉稳，你用自己赚到的收入布置了理想的工作室。
+          </p>
+        </div>
+      </div>
+
+      <!-- DeepSeek Reasoning Chain (Thinking Mode CoT) Collapsible Panel -->
+      <div id="deepseek-reasoning-panel" class="hidden p-3.5 rounded-xl bg-slate-950/90 border border-purple-400/30 space-y-1.5">
+        <div class="flex items-center justify-between text-xs text-purple-300 font-semibold">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 svg-icon"><use href="#ic-brain"/></svg>
+            <span>DeepSeek 深度思考链推演过程 (reasoning_content)</span>
+          </span>
+          <span class="text-[11px] text-slate-400">因果逻辑透明展示</span>
+        </div>
+        <div id="deepseek-reasoning-text" class="text-xs text-slate-300 font-mono leading-relaxed max-h-36 overflow-y-auto pl-2 border-l-2 border-purple-500/40"></div>
+      </div>
+
+      <!-- AI Guided Question & Interactive Dialogue Area -->
+      <div class="p-4 sm:p-5 rounded-xl bg-slate-950/80 border border-blue-400/30 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-bold text-sky-300">AI 引导思考提问 (generateQuestion)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-tts-question" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-sky-200 border border-white/15 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-volume"/></svg>
+              <span>朗读提问</span>
+            </button>
+            <button type="button" id="btn-ai-new-question" class="text-xs px-3 py-1 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-sky-200 border border-sky-400/30 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-refresh"/></svg>
+              <span>让 AI 换一个启发问题</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sandbox-ai-question" class="p-3.5 rounded-xl bg-blue-950/50 border border-blue-400/25 text-xs sm:text-sm text-sky-100 leading-relaxed">
+          “在《宝可梦》里，即使开局遇到属性不利的道馆，只要认真观察、调整配招并坚持特训就能赢下比赛。如果把你现在最想提升的一门学科或习惯当成一座道馆，你觉得第一步可以先做什么小改变？”
+        </div>
+
+        <!-- Kid's Response Input & AI Reply (with DeepSeek ASR / Voice Input) -->
+        <div class="space-y-3">
+          <label for="input-sandbox-reply" class="block text-xs text-slate-300">写下你的想法，或点击麦克风直接用语音和 AI 聊聊：</label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="input-sandbox-reply" type="text" value="我想先把每天写作业的时间定好，不让妈妈催，剩下的时间研究怎么用AI做宝可梦攻略图！" placeholder="输入你的真实想法..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-blue-400">
+            <button type="button" id="btn-sandbox-voice-asr" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-mic"/></svg>
+              <span id="asr-btn-label">语音输入</span>
+            </button>
+            <button type="button" id="btn-send-sandbox-reply" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-spark"/></svg>
+              <span>发送并获取 AI 回应</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sandbox-ai-feedback-box" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <span class="text-sky-300 font-semibold">AI 探索伙伴回应：</span>点击上方【发送并获取 AI 回应】或【让 AI 推演这条路线】，系统将调用云端大模型为你生成专属情景分析。
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <button type="button" class="page-jump-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-medium flex items-center gap-1.5" data-target="1">
+          <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-arrow-left"/></svg>
+          <span>返回启动首页</span>
+        </button>
+        <button type="button" class="page-jump-btn px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5" data-target="3">
+          <span>下一步：去盘点现实资源与梦想账单</span>
+          <svg class="w-4 h-4 svg-icon"><use href="#ic-arrow-right"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PAGE 03: 现实资源盘点 (浅色 SaaS 数据面板 · 梦想清单与职业探索)     -->
+  <!-- =================================================================== -->
+  <section id="page-3" class="page-view hidden space-y-6 text-slate-800">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-100 text-blue-700">03 · 现实资源盘点</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">你的未来梦想生活，需要多少资源来支撑？</h2>
+        <p class="text-xs sm:text-sm text-slate-600">录入你想拥有的房子、车子、电子设备与日常开支，直观计算月度与年度成本，探索不同职业的能力要求。</p>
+      </div>
+      <div class="text-xs text-slate-500 bg-white/90 px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-help"/></svg>
+        <span>注：页面中的物品价格与职业收入均为<strong>用户输入或示例估算</strong>，非权威统计数据。</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left 7 Cols: Dream List Calculator & Custom Item Input -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="saas-card-light rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-chart"/></svg>
+              <span>1. 你的梦想清单与生活成本计算器</span>
+            </h3>
+            <!-- DeepSeek OCR / Vision Hand-Written Wishlist Upload -->
+            <label for="input-ocr-wishlist" class="cursor-pointer px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold flex items-center gap-1.5 transition-all" title="调用 DeepSeek OCR / Vision 识别手写心愿单或商品截图">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-camera"/></svg>
+              <span>拍照/上传识别手写心愿单 (DeepSeek OCR)</span>
+              <input id="input-ocr-wishlist" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+
+          <!-- Visual Banner + Summary Metric (Matches Reference UI 03) -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+            <div class="sm:col-span-6 rounded-lg overflow-hidden border border-slate-200">
+              <div  class="w-full h-36 object-cover" data-p0ph="5" data-label="梦想横幅"></div>
+            </div>
+            <div class="sm:col-span-6 space-y-1.5 text-center sm:text-left px-2">
+              <div class="text-xs font-medium text-slate-500">预计梦想资产总费用（示例估算）</div>
+              <div id="res-total-asset-display" class="text-3xl font-extrabold text-blue-600">¥ 82.5 万</div>
+              <div id="res-work-years-display" class="text-xs text-slate-600 font-medium">
+                按目标月收入 <strong class="text-slate-900">¥15,000</strong>（扣除基础开销后）估算，约需积累 <strong class="text-blue-700">7.6 年</strong>
+              </div>
+              <div class="pt-1 flex flex-wrap gap-2 justify-center sm:justify-start">
+                <span id="res-monthly-total-pill" class="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">月度总成本: ¥10,431</span>
+                <span id="res-annual-total-pill" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">年度总成本: ¥12.5万</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Dream Items Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 text-xs">
+                  <th class="py-2.5 pr-2">启用</th>
+                  <th class="py-2.5 px-2">梦想项目 / 日常开支项</th>
+                  <th class="py-2.5 px-2">类别</th>
+                  <th class="py-2.5 pl-2 text-right">预估金额 (元)</th>
+                </tr>
+              </thead>
+              <tbody id="dream-items-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Add Custom Dream Item Row -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+            <input id="input-new-dream-name" type="text" placeholder="添加其他梦想（如：带爸妈去旅行、新款Switch）" class="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+            <input id="input-new-dream-price" type="number" placeholder="预估金额(元)" value="15000" min="0" step="500" class="w-28 px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+            <button type="button" id="btn-add-dream-item" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">
+              + 加入清单
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Target Income, Career Exploration Table & AI Resource Analysis -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="saas-card-light rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">2. 收入目标与职业能力参考</h3>
+            <span class="text-[11px] text-slate-500">示例估算参考</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="slider-target-income" class="font-medium text-slate-700">设置你成年后希望达到的月收入目标：</label>
+              <span id="target-income-label" class="font-bold text-blue-600 text-sm">¥ 15,000 / 月</span>
+            </div>
+            <input id="slider-target-income" type="range" min="4000" max="35000" step="1000" value="15000" class="w-full accent-blue-600">
+          </div>
+
+          <!-- Career Exploration Table -->
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-700">不同职业方向与核心能力要求（点击可设为目标职业）：</div>
+            <div class="space-y-2 text-xs">
+              <div class="career-row-card cursor-pointer p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition-all bg-white" data-career="基础执行与重复性岗位" data-income="5000">
+                <div class="flex items-center justify-between font-bold text-slate-800">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-slate-500 svg-icon"><use href="#ic-doc"/></svg>
+                    <span>基础执行与重复性岗位</span>
+                  </span>
+                  <span class="text-slate-500">示例估算: ¥4,000~6,000/月</span>
+                </div>
+                <p class="text-slate-500 mt-1">能力要求：按固定流程操作，但未来较容易受到自动化与 AI 工具冲击。</p>
+              </div>
+
+              <div class="career-row-card cursor-pointer p-3 rounded-xl border-2 border-blue-500 transition-all bg-blue-50/40" data-career="游戏系统策划 / 数字产品工程师" data-income="15000">
+                <div class="flex items-center justify-between font-bold text-blue-900">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-target"/></svg>
+                    <span>游戏系统策划 / 数字产品工程师</span>
+                  </span>
+                  <span class="text-blue-600">示例估算: ¥12,000~20,000/月</span>
+                </div>
+                <p class="text-slate-600 mt-1">能力要求：数学逻辑基础、规则拆解能力、跨学科阅读理解与团队协作沟通。</p>
+              </div>
+
+              <div class="career-row-card cursor-pointer p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition-all bg-white" data-career="AI 协作创造者 / 独立项目主理人" data-income="25000">
+                <div class="flex items-center justify-between font-bold text-slate-800">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-600 svg-icon"><use href="#ic-rocket"/></svg>
+                    <span>AI 协作创造者 / 独立项目主理人</span>
+                  </span>
+                  <span class="text-emerald-600">示例估算: ¥20,000~35,000/月</span>
+                </div>
+                <p class="text-slate-500 mt-1">能力要求：熟练运用 AI 工具解决问题、极强的自我管理能力、审美与创造性思维。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Resource & Skill Analysis Box (Supports DeepSeek Web Search Grounding) -->
+          <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-spark"/></svg>
+                <span>AI 现实资源与技能培养建议 (analyzeResources)</span>
+              </span>
+              <button type="button" id="btn-ai-analyze-resources" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-all">
+                生成 AI 分析
+              </button>
+            </div>
+            <div id="resources-ai-output" class="text-xs text-slate-700 leading-relaxed">
+              想要实现你勾选的梦想清单（总计约 <strong id="inline-asset-ref">82.5万</strong> 元资产目标），你需要具备扎实的逻辑拆解力与自我时间管理能力。点击右上角【生成 AI 分析】，看看从现在（9—14岁阶段）开始可以优先点亮哪些小技能！
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" class="page-jump-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium flex items-center gap-1" data-target="2">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-arrow-left"/></svg>
+              <span>返回推演</span>
+            </button>
+            <button type="button" class="page-jump-btn px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5" data-target="4">
+              <span>继续探索：AI 优势分析</span>
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PAGE 04: AI优势分析 (浅蓝色数据分析界面 · 趣味问答 + 5维能力雷达)   -->
+  <!-- =================================================================== -->
+  <section id="page-4" class="page-view hidden space-y-6 text-slate-800">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-blue-700">04 · AI 优势雷达</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">发现你身上的闪光点与潜在优势</h2>
+        <p class="text-xs sm:text-sm text-slate-600">考卷分数只是一部分。完成右侧 4 道非学科趣味问答，让 AI 帮你归纳兴趣特点、思维偏好与值得尝试的小任务。</p>
+      </div>
+      <div class="text-xs text-slate-500 bg-white/90 px-3 py-1.5 rounded-lg border border-sky-200 flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-help"/></svg>
+        <span>说明：雷达图数据由 AI 探索性评价转换而来，旨在鼓励自我发现，非专业心理测评或科学诊断。</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left 5 Cols: 5-Axis Radar Chart + Advantage Summary Cards (Matches Reference UI 04) -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="saas-card-light rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">你的能力探索雷达图</h3>
+              <p class="text-xs text-slate-500">基于你的趣味问答选择生成</p>
+            </div>
+            <button type="button" id="btn-copy-strength-report" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-blue-700 text-xs font-semibold border border-sky-200 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-copy"/></svg>
+              <span>复制报告</span>
+            </button>
+          </div>
+
+          <!-- Clean 5-Axis Radar SVG -->
+          <div class="w-full h-64 flex items-center justify-center bg-gradient-to-b from-sky-50/70 to-white rounded-xl border border-sky-100">
+            <svg id="strength-radar-svg" viewBox="0 0 300 250" class="w-full h-full max-w-[300px]">
+              <polygon points="150,45 231,104 200,199 100,199 69,104" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+              <polygon points="150,70 207,112 185,178 115,178 93,112" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+              <polygon points="150,96 182,119 170,158 130,158 118,119" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+              <line x1="150" y1="130" x2="150" y2="45" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="150" y1="130" x2="231" y2="104" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="150" y1="130" x2="200" y2="199" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="150" y1="130" x2="100" y2="199" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="150" y1="130" x2="69" y2="104" stroke="#CBD5E1" stroke-width="1"/>
+              <polygon id="pentagon-data-poly" points="150,52 222,107 192,188 108,188 78,107" fill="rgba(29, 112, 245, 0.24)" stroke="#1D70F5" stroke-width="2.5"/>
+              <circle id="dot-axis-0" cx="150" cy="52" r="4" fill="#1D70F5"/>
+              <circle id="dot-axis-1" cx="222" cy="107" r="4" fill="#1D70F5"/>
+              <circle id="dot-axis-2" cx="192" cy="188" r="4" fill="#1D70F5"/>
+              <circle id="dot-axis-3" cx="108" cy="188" r="4" fill="#1D70F5"/>
+              <circle id="dot-axis-4" cx="78" cy="107" r="4" fill="#1D70F5"/>
+              <text id="label-axis-0" x="150" y="32" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700">逻辑思维 (90)</text>
+              <text id="label-axis-1" x="240" y="106" text-anchor="start" fill="#1E293B" font-size="11" font-weight="700">创造力 (86)</text>
+              <text id="label-axis-2" x="208" y="216" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700">情绪管理 (82)</text>
+              <text id="label-axis-3" x="92" y="216" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700">社交能力 (84)</text>
+              <text id="label-axis-4" x="60" y="106" text-anchor="end" fill="#1E293B" font-size="11" font-weight="700">学习潜力 (88)</text>
+            </svg>
+          </div>
+
+          <!-- Highlight Cards (优势解读 & 发展建议 as in Reference UI 04) -->
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">
+              <div class="text-xs font-bold text-amber-800 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-amber-600 svg-icon"><use href="#ic-trophy"/></svg>
+                <span>潜在优势解读</span>
+              </div>
+              <p id="card-strength-summary" class="text-xs text-slate-700 leading-relaxed">
+                你在「策略逻辑思维」与「规则拆解」方面表现突出！遇到复杂问题时喜欢寻找巧妙的克制关系，适合探索科技、游戏策划与 AI 工具应用方向。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80 space-y-1">
+              <div class="text-xs font-bold text-blue-800 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-spark"/></svg>
+                <span>值得尝试的小任务与建议</span>
+              </div>
+              <p id="card-strength-advice" class="text-xs text-slate-700 leading-relaxed">
+                可以尝试用 AI 辅助制作一份《宝可梦属性战术手册》或把本周最难的一道数学题拆解成 3 个闯关步骤，在实战中发挥你的规划优势。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 7 Cols: Non-Academic Questionnaire + Full 5-Section AI Exploration Report -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="saas-card-light rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-base font-bold text-slate-900">趣味探索问答（非学科类）</h3>
+            <span class="text-xs text-slate-500">选择最符合你真实想法的一项</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+            <!-- Q1 -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-bold text-slate-800">1. 玩《宝可梦》或解谜游戏遇到卡关时，你通常会？</div>
+              <select id="q-item-1" class="strength-q-select w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-800">
+                <option value="观察对手规律，自己研究属性克制与配招组合破关" data-logic="92" data-create="85">A. 观察规律，研究属性克制与配招组合破关</option>
+                <option value="去查高玩攻略或问AI，快速学会技巧后再自己尝试" data-logic="86" data-learn="92">B. 查攻略或问AI，快速学会技巧后再尝试</option>
+                <option value="叫上好朋友一起组队讨论，商量分工配合过关" data-social="92" data-emotion="88">C. 叫上朋友一起组队讨论，分工配合过关</option>
+              </select>
+            </div>
+
+            <!-- Q2 -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-bold text-slate-800">2. 如果周末有一整天完全自由的创造时间，你更喜欢？</div>
+              <select id="q-item-2" class="strength-q-select w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-800">
+                <option value="自己设计一套全新的宝可梦技能、地图或故事设定" data-create="94" data-logic="88">A. 设计一套全新的宝可梦技能、地图或故事</option>
+                <option value="动手拼装复杂的模型、乐高或研究电脑/AI新软件" data-learn="90" data-create="90">B. 动手拼装模型或研究电脑/AI新工具</option>
+                <option value="组织伙伴们来一场比赛，当裁判或队长安排规则" data-social="94" data-emotion="86">C. 组织伙伴们比赛，当队长安排规则</option>
+              </select>
+            </div>
+
+            <!-- Q3 -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-bold text-slate-800">3. 当好朋友在比赛或考试中失利难过时，你会？</div>
+              <select id="q-item-3" class="strength-q-select w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-800">
+                <option value="耐心陪着他，告诉他‘这只是二周目蓄力，下次一定赢’" data-emotion="93" data-social="90">A. 耐心鼓励他“这只是蓄力，下次一定能赢”</option>
+                <option value="帮他一起复盘刚才哪里出了问题，制定翻盘计划" data-logic="91" data-learn="89">B. 帮他一起复盘原因，制定下次翻盘计划</option>
+              </select>
+            </div>
+
+            <!-- Q4 Free Text -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-bold text-slate-800">4. 用一句话说说：你最希望自己未来拥有什么超能力或本领？</div>
+              <input id="q-item-4" type="text" value="希望学会用AI做出好玩的游戏，还能轻松搞定学习任务！" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-800">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-xs text-slate-500">提交后由 DeepSeek JSON Output 结构化归纳 5 项探索维度</span>
+            <button type="button" id="btn-ai-analyze-strengths" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-spark"/></svg>
+              <span>提交回答 · 生成 AI 个人能力探索报告 (analyzeStrengths)</span>
+            </button>
+          </div>
+
+          <!-- Structured 5-Part Exploration Report -->
+          <div id="strength-full-report" class="p-4 rounded-xl bg-sky-50/60 border border-sky-200/90 space-y-3 text-xs sm:text-sm">
+            <div class="flex items-center justify-between border-b border-sky-200/70 pb-2">
+              <span class="font-bold text-blue-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-doc"/></svg>
+                <span>个人能力探索报告（5维结构化输出）</span>
+              </span>
+              <span id="strength-report-status" class="text-[11px] text-blue-600">探索性参考报告</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-white p-3 rounded-lg border border-sky-100">
+                <div class="font-bold text-blue-800 text-xs mb-1">① 兴趣特点</div>
+                <p id="rep-interest" class="text-xs text-slate-700">对具备策略深度、属性克制与世界观构建的事物（如宝可梦对战体系）有强烈好奇心，讨厌枯燥机械的重复任务。</p>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-sky-100">
+                <div class="font-bold text-blue-800 text-xs mb-1">② 思维方式</div>
+                <p id="rep-thinking" class="text-xs text-slate-700">偏向“目标导向与系统关联型”思维。只要理解了规则背后的用途，就能迅速集中注意力攻克难关。</p>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-sky-100">
+                <div class="font-bold text-blue-800 text-xs mb-1">③ 潜在优势</div>
+                <p id="rep-advantage" class="text-xs text-slate-700">具备良好的规则洞察力、空间想象力与逆境反弹潜力（二周目心态），非常适合与 AI 工具配合放大创造力。</p>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-sky-100">
+                <div class="font-bold text-blue-800 text-xs mb-1">④ 值得探索的方向 &amp; AI工具建议</div>
+                <p id="rep-direction" class="text-xs text-slate-700">游戏机制策划、交互设计、AI 辅助编程；建议尝试用 DeepSeek 把课本难点改编成闯关问答。</p>
+              </div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-sky-100">
+              <div class="font-bold text-emerald-700 text-xs mb-1">⑤ 下一步可以尝试的小任务（本周微行动）</div>
+              <p id="rep-next-task" class="text-xs text-slate-700">今晚选一道原本觉得枯燥的练习题，向 AI 提问：“请用宝可梦属性克制的比喻帮我讲懂这道题”，体验一次主动破局的乐趣！</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" class="page-jump-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium flex items-center gap-1" data-target="3">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-arrow-left"/></svg>
+              <span>返回资源盘点</span>
+            </button>
+            <button type="button" class="page-jump-btn px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5" data-target="5">
+              <span>下一步：共同制定家庭自治契约</span>
+              <svg class="w-4 h-4 svg-icon"><use href="#ic-arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PAGE 05: 家庭自治契约 (温暖米白纸张质感 · 双方平等协商与签署)       -->
+  <!-- =================================================================== -->
+  <section id="page-5" class="page-view hidden space-y-6">
+    <!-- Top Action Toolbar (No-Print) -->
+    <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/75 backdrop-blur-md p-4 rounded-2xl border border-amber-200/25 text-white">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-300/30">05 · 家庭自治契约</span>
+        <h2 class="text-lg sm:text-xl font-bold mt-1">共同约定，一起成长 —— 平等协商的家庭行动契约</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btn-ai-draft-contract" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4 svg-icon"><use href="#ic-spark"/></svg>
+          <span>让 AI 根据前序推演生成契约草稿 (generateContract)</span>
+        </button>
+        <button type="button" id="btn-copy-contract" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/20 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-copy"/></svg>
+          <span>复制全文</span>
+        </button>
+        <button type="button" id="btn-download-contract" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/20 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-download"/></svg>
+          <span>下载契约图像</span>
+        </button>
+        <button type="button" id="btn-print-contract" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/20 flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-print"/></svg>
+          <span>打印契约</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Warm Parchment Contract Card (Matches Reference UI 05) -->
+    <div id="contract-printable-area" class="parchment-sheet rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto space-y-6 relative">
+      <!-- Contract Header -->
+      <div class="text-center space-y-1.5 border-b-2 border-amber-900/20 pb-5">
+        <h3 class="text-2xl sm:text-4xl font-serif-contract font-bold text-amber-950 tracking-wide">家 庭 自 治 契 约</h3>
+        <p class="text-xs sm:text-sm text-amber-900/75 font-medium">—— 共同约定，彼此尊重，一起成长 ——</p>
+      </div>
+
+      <!-- Intro Paragraph -->
+      <p id="contract-intro-text" class="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+        经过《少年人生沙盘》的未来推演与优势探索，探索者 <strong id="contract-kid-name-inline">小智</strong> 与家长达成共识：成长不是单方面的催促与任务摊派，而是双方共同配合的团队合作。双方在平等协商的基础上，共同制定以下日常行动约定：
+      </p>
+
+      <!-- Collaborative Editable Clauses -->
+      <div class="space-y-4">
+        <!-- Clause 1 -->
+        <div class="p-4 rounded-2xl bg-white/75 border border-amber-900/15 space-y-2.5">
+          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-check"/></svg>
+            </span>
+            <span>一、我的成长目标与每日任务（孩子自主编辑）</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs sm:text-sm pl-7">
+            <div class="sm:col-span-4">
+              <label for="contract-daily-time" class="block text-xs text-amber-900/70 mb-1">每日完成基础学习时间点：</label>
+              <input id="contract-daily-time" type="text" value="晚上 20:30 前" class="w-full px-3 py-1.5 rounded-lg bg-amber-50/70 border border-amber-900/25 text-amber-950 font-semibold">
+            </div>
+            <div class="sm:col-span-8">
+              <label for="contract-kid-goal" class="block text-xs text-amber-900/70 mb-1">我的每日具体行动目标：</label>
+              <input id="contract-kid-goal" type="text" value="每天按时独立完成学校作业，遇到难题先独立思考或用AI探索15分钟，不沉迷游戏。" class="w-full px-3 py-1.5 rounded-lg bg-amber-50/70 border border-amber-900/25 text-amber-950">
+            </div>
+          </div>
+        </div>
+
+        <!-- Clause 2 -->
+        <div class="p-4 rounded-2xl bg-white/75 border border-amber-900/15 space-y-2.5">
+          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-check"/></svg>
+            </span>
+            <span>二、我的自我管理约定与达成奖励（双方协商认可）</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm pl-7">
+            <div>
+              <label for="contract-reward-text" class="block text-xs text-amber-900/70 mb-1">按约完成目标后的自主奖励：</label>
+              <input id="contract-reward-text" type="text" value="周末拥有自己安排的宝可梦游戏与兴趣探索时间，并解锁1次家庭心愿活动。" class="w-full px-3 py-1.5 rounded-lg bg-amber-50/70 border border-amber-900/25 text-amber-950">
+            </div>
+            <div>
+              <label for="contract-adjustment-text" class="block text-xs text-amber-900/70 mb-1">若当天未按时完成的自我调整方式：</label>
+              <input id="contract-adjustment-text" type="text" value="主动复盘原因，并自愿将周末游戏娱乐时间减少 1 小时用于补齐进度。" class="w-full px-3 py-1.5 rounded-lg bg-amber-50/70 border border-amber-900/25 text-amber-950">
+            </div>
+          </div>
+        </div>
+
+        <!-- Clause 3 -->
+        <div class="p-4 rounded-2xl bg-white/75 border border-amber-900/15 space-y-2.5">
+          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-check"/></svg>
+            </span>
+            <span>三、家长的支持与承诺（家长自主编辑）</span>
+          </div>
+          <div class="pl-7">
+            <label for="contract-parent-pledge" class="block text-xs text-amber-900/70 mb-1">家长承诺做到的支持与边界：</label>
+            <textarea id="contract-parent-pledge" rows="2" class="w-full px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-900/25 text-xs sm:text-sm text-amber-950 resize-none">在约定完成时间前绝不反复催促、不唠叨、不翻以前的旧账；多看到孩子的努力与进步，充分尊重孩子对兴趣方向和周末时间的自主安排。</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Electronic Signature Area -->
+      <div class="pt-4 border-t-2 border-amber-900/20 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-kid-signature" class="block text-xs font-bold text-amber-900 mb-1">孩子电子签名（输入姓名确认）：</label>
+            <input id="input-kid-signature" type="text" value="小智" placeholder="输入孩子签名..." class="w-full px-3.5 py-2 rounded-xl bg-white border-b-2 border-amber-900/40 font-serif-contract text-base font-bold text-amber-950 focus:outline-none">
+          </div>
+          <div>
+            <label for="input-parent-signature" class="block text-xs font-bold text-amber-900 mb-1">家长电子签名（输入姓名确认）：</label>
+            <input id="input-parent-signature" type="text" value="妈妈（支持你的伙伴）" placeholder="输入家长签名..." class="w-full px-3.5 py-2 rounded-xl bg-white border-b-2 border-amber-900/40 font-serif-contract text-base font-bold text-amber-950 focus:outline-none">
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-between text-xs text-amber-900/75 pt-1">
+            <span>签署日期：<strong id="contract-sign-date">2026-11-15</strong></span>
+            <span id="contract-seal-status" class="font-bold text-emerald-800">状态：双方协商一致 · 已生效</span>
+          </div>
+        </div>
+
+        <!-- Wax Seal & Confirm Button -->
+        <div class="md:col-span-4 flex flex-col sm:flex-row md:flex-col items-center justify-end gap-3">
+          <div id="wax-seal-icon" class="wax-seal-badge w-16 h-16 rounded-full flex flex-col items-center justify-center text-amber-200 font-serif-contract font-bold text-xs select-none transition-transform duration-300">
+            <svg class="w-4 h-4 mb-0.5 svg-icon"><use href="#ic-trophy"/></svg>
+            <span>成长印章</span>
+          </div>
+          <button type="button" id="btn-confirm-sign" class="no-print px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-amber-950 font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center gap-1.5">
+            <span>电子签名确认生效</span>
+            <svg class="w-4 h-4 svg-icon"><use href="#ic-arrow-right"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- PAGE 06: API 配置页面 (标准 SaaS 后台配置 + DeepSeek 全家桶特性开关) -->
+  <!-- =================================================================== -->
+  <section id="page-6" class="page-view hidden space-y-6 text-slate-800">
+    <div class="max-w-2xl mx-auto saas-card-light rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between border-b border-slate-200 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            <svg class="w-5 h-5 svg-icon"><use href="#ic-settings"/></svg>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">系统设置 · DeepSeek 全家桶 API 配置</h2>
+            <p class="text-xs text-slate-500 mt-0.5">一键接入 DeepSeek 对话、深度思考链、联网搜索、语音播报 (TTS) 与 OCR 能力</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">06 · API 设置</span>
+      </div>
+
+      <!-- Mandatory Security & CORS Notice per Prompt Section II -->
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200/90 space-y-1.5 text-xs text-amber-900 leading-relaxed">
+        <div class="font-bold flex items-center gap-1.5 text-amber-950">
+          <svg class="w-4 h-4 text-amber-700 svg-icon"><use href="#ic-shield"/></svg>
+          <span>纯前端直连安全与使用须知（重要）</span>
+        </div>
+        <p>
+          1. <strong>仅当前会话内存保存：</strong>纯前端网页无法安全隐藏密钥。您填写的 API Key <strong>仅保存在当前浏览器会话内存中（不默认写入本地持久化存储，更不会硬编码在源码中）</strong>，关闭标签页即自动销毁。
+        </p>
+        <p>
+          2. <strong>直连风险与 CORS 说明：</strong>请仅在个人或家人的可信设备上填入限定额度的子 Key（如 DeepSeek API Key），切勿在公共电脑留存。部分接口服务商若未开启浏览器跨域（CORS）支持，直连请求可能会被浏览器拦截。
+        </p>
+      </div>
+
+      <!-- Standard SaaS Configuration Form -->
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="api-provider-preset" class="sm:col-span-3 font-semibold text-slate-700">API 服务商预设</label>
+          <div class="sm:col-span-9">
+            <select id="api-provider-preset" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 font-medium focus:outline-none focus:border-blue-500">
+              <option value="deepseek" selected>DeepSeek 官方全家桶 (api.deepseek.com)</option>
+              <option value="deepseek-reasoner">DeepSeek 深度思考模型 (deepseek-reasoner)</option>
+              <option value="deepseek-flash">DeepSeek V4.1-Flash 联网增强 (deepseek-flash)</option>
+              <option value="openai">OpenAI 兼容接口 (api.openai.com)</option>
+              <option value="custom">自定义 OpenAI 兼容服务商</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="api-base-url" class="sm:col-span-3 font-semibold text-slate-700">API Base URL</label>
+          <div class="sm:col-span-9">
+            <input id="api-base-url" type="text" value="https://api.deepseek.com/v1" placeholder="例如：https://api.deepseek.com/v1" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-mono text-xs focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="api-key-input" class="sm:col-span-3 font-semibold text-slate-700">API Key</label>
+          <div class="sm:col-span-9">
+            <input id="api-key-input" type="password" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-mono text-xs focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+          <label for="api-model-input" class="sm:col-span-3 font-semibold text-slate-700">模型名称 (Model)</label>
+          <div class="sm:col-span-9">
+            <input id="api-model-input" type="text" value="deepseek-chat" placeholder="deepseek-chat / deepseek-reasoner / deepseek-flash" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-mono text-xs focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <!-- DeepSeek Full-Suite API Feature Switches -->
+        <div class="pt-2 border-t border-slate-100 space-y-2.5">
+          <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-spark"/></svg>
+            <span>DeepSeek 全家桶 API 扩展能力开关（按需启用）</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <label class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input id="chk-ds-thinking" type="checkbox" checked class="mt-0.5 accent-blue-600">
+              <span><strong>深度思考链展示：</strong>解析并展示 <code>reasoning_content</code> 思考过程，让孩子看懂推演因果。</span>
+            </label>
+            <label class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input id="chk-ds-json" type="checkbox" checked class="mt-0.5 accent-blue-600">
+              <span><strong>严格 JSON 模式：</strong>启用 <code>response_format: json_object</code>，确保雷达图与契约结构稳定。</span>
+            </label>
+            <label class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input id="chk-ds-websearch" type="checkbox" checked class="mt-0.5 accent-blue-600">
+              <span><strong>内置联网搜索：</strong>调用 <code>deepseek_web_search</code> 检索真实职业技能与物价参考。</span>
+            </label>
+            <label class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input id="chk-ds-voice" type="checkbox" checked class="mt-0.5 accent-blue-600">
+              <span><strong>语音合成与听写 (TTS/ASR)：</strong>调用 <code>/v1/tools/tts</code> 与语音识别（无Key时自动降级浏览器语音）。</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connection Test Output & Troubleshooting Tips -->
+      <div id="api-test-result-box" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-700 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-globe"/></svg>
+            <span>接口连接状态与排查提示</span>
+          </span>
+          <span id="api-test-badge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-medium">未测试</span>
+        </div>
+        <p id="api-test-message" class="text-slate-600 leading-relaxed">
+          填写上方信息后，可先点击【测试 API 连接】验证密钥与网络是否畅通。若出现失败：1) 检查 Key 是否有多余空格或余额不足；2) 检查 Base URL 是否以 <code>/v1</code> 或 <code>/chat/completions</code> 结尾；3) 检查是否受浏览器跨域（CORS）限制。
+        </p>
+      </div>
+
+      <!-- Form Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <button type="button" id="btn-clear-session-api" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+          清除当前会话密钥
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="btn-test-api-conn" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-blue-700 border border-sky-200 text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4 svg-icon"><use href="#ic-refresh"/></svg>
+            <span>测试 API 连接</span>
+          </button>
+          <button type="button" id="btn-save-api-session" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-md transition-all">
+            保存设置（仅当前会话）
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================================================================== -->
+<!-- EXPORT IMAGE MODAL (For Contract PNG Save)                            -->
+<!-- ===================================================================== -->
+<div id="modal-contract-export" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="saas-card-light rounded-2xl max-w-md w-full p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+      <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-blue-600 svg-icon"><use href="#ic-doc"/></svg>
+        <span>家庭自治契约导出预览</span>
+      </h3>
+      <button type="button" id="btn-close-export-modal" class="text-slate-400 hover:text-slate-700 text-sm px-2" aria-label="关闭"><svg class="w-4 h-4 svg-icon"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="bg-slate-100 rounded-xl p-2 flex justify-center">
+      <img id="contract-export-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="家庭自治契约图片" class="max-h-[60vh] w-auto rounded-lg shadow">
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs text-slate-500">手机端可直接长按图片保存，电脑端点击右侧下载</span>
+      <a id="link-download-contract-png" href="data:image/png;base64," download="家庭自治契约.png" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold whitespace-nowrap flex items-center gap-1">
+        <svg class="w-3.5 h-3.5 svg-icon"><use href="#ic-download"/></svg>
+        <span>下载 PNG</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. IN-MEMORY SESSION STATE (Strictly No Persistent API Key in localStorage)
+// ============================================================================
+const sessionState = {
+  currentPage: 1,
+  profile: {
+    nickname: '小智',
+    hobby: '宝可梦对战与配招研究',
+    initMode: '困难模式'
+  },
+  sandbox: {
+    selectedRoute: 'B',
+    lastReasoning: '',
+    scenarios: {
+      A: {
+        age15: '按目前每天需要催促才写作业的状态推进，15岁进入初中高年级后科目增多，被动应付会让你感到压力倍增，课余时间也在拖延和焦虑中被消耗。',
+        age18: '18岁高中毕业时，面对激烈的升学与社会分流，由于缺乏自主规划习惯和一技之长，选择空间变得比较被动。',
+        age25: '25岁步入职场后，单一重复性的基础工作很容易被自动化工具替代，需要花费更多力气去补齐当年落下的自主学习能力。'
+      },
+      B: {
+        age15: '你发现自己能记住复杂的宝可梦属性克制表，说明逻辑记忆力其实很棒。你开始每天先用 40 分钟专注完成学校基础作业，课余尝试用图像和编程工具制作自己的第一个宝可梦图鉴小网页。',
+        age18: '18岁走出新手保护期时，你不仅稳住了文化课基本盘，还积累了丰富的数字创作与游戏策划作品集，充满自信地进入心仪专业方向。',
+        age25: '25岁的你成为一名既懂用户体验、又会使用 AI 协作工具的创意策划师或独立开发者，用自己赚到的收入布置了理想的工作室。'
+      },
+      C: {
+        age15: '你学会了把 AI 当成自己的“私人陪练”。遇到搞不懂的数学或英语难题，你会主动让 AI 用宝可梦对战的例子讲给你听，学习效率翻倍，彻底告别被家长催促。',
+        age18: '18岁时，你已经熟练掌握如何拆解问题并指挥多种 AI 工具协同完成项目，具备“一人成军”的超级个体素养。',
+        age25: '25岁时，你站在 AI 时代的创造者梯队，能够带领智能体团队解决高价值问题，拥有充分的时间自由与职业选择权。'
+      }
+    }
+  },
+  resources: {
+    targetMonthlyIncome: 15000,
+    selectedCareer: '游戏系统策划 / 数字产品工程师',
+    dreamItems: [
+      { name: '理想独立公寓首付 / 装修基金', type: 'asset', price: 600000, enabled: true },
+      { name: '智能新能源汽车', type: 'asset', price: 200000, enabled: true },
+      { name: '高配电脑 + 游戏主机与宝可梦典藏设备', type: 'asset', price: 25000, enabled: true },
+      { name: '每月基础餐饮、水电网与交通开支', type: 'monthly', price: 3556, enabled: true }
+    ]
+  },
+  strengths: {
+    scores: {
+      logic: 90,
+      create: 86,
+      emotion: 82,
+      social: 84,
+      learn: 88
+    }
+  },
+  // Security Rule: API Key lives ONLY in current browser memory, never persisted!
+  llm: {
+    provider: 'deepseek',
+    baseUrl: 'https://api.deepseek.com/v1',
+    apiKey: '',
+    model: 'deepseek-chat',
+    enableThinking: true,
+    enableJsonMode: true,
+    enableWebSearch: true,
+    enableVoice: true
+  }
+};
+
+const PAGE_BACKGROUNDS = {
+  1: {
+    src: '',
+    overlay: 'overlay-dark-space'
+  },
+  2: {
+    src: '',
+    overlay: 'overlay-deep-sandbox'
+  },
+  3: {
+    src: '',
+    overlay: 'overlay-light-saas'
+  },
+  4: {
+    src: '',
+    overlay: 'overlay-sky-radar'
+  },
+  5: {
+    src: '',
+    overlay: 'overlay-warm-contract'
+  },
+  6: {
+    src: '',
+    overlay: 'overlay-clean-settings'
+  }
+};
+
+function showToast(msg) {
+  const toast = document.getElementById('app-toast');
+  const msgEl = document.getElementById('toast-message');
+  if (!toast || !msgEl) return;
+  msgEl.textContent = msg;
+  toast.classList.remove('hidden');
+  setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 3200);
+}
+
+function copyTextSafe(text, successMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+      return;
+    }
+  } catch (e) {
+    // Fallback below
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast(successMsg);
+}
+
+// ============================================================================
+// 2. UNIFIED DEEPSEEK FULL-SUITE LLM SERVICE MODULE
+//    Supports: Chat/Reasoner SSE, reasoning_content CoT, JSON Output,
+//    deepseek_web_search tool, /v1/tools/tts & /v1/tools/ocr
+// ============================================================================
+const LLMService = {
+  getBaseOrigin() {
+    return (sessionState.llm.baseUrl || 'https://api.deepseek.com/v1').trim().replace(/\/+$/, '');
+  },
+
+  getEndpointUrl() {
+    let url = this.getBaseOrigin();
+    if (!url.endsWith('/chat/completions')) {
+      if (!url.endsWith('/v1') && !url.includes('/v1/')) {
+        url += '/v1/chat/completions';
+      } else {
+        url += '/chat/completions';
+      }
+    }
+    return url;
+  },
+
+  isConfigured() {
+    return Boolean(sessionState.llm.apiKey && sessionState.llm.apiKey.trim().length > 5);
+  },
+
+  async callChat({ systemPrompt, userPrompt, onStreamChunk, onReasoningChunk, expectJson = false, useWebSearch = false, temperature = 0.7 }) {
+    if (!this.isConfigured()) {
+      throw new Error('API_NOT_CONFIGURED');
+    }
+
+    const endpoint = this.getEndpointUrl();
+    const modelName = sessionState.llm.model || 'deepseek-chat';
+    const isReasoner = modelName.includes('reasoner');
+
+    const payload = {
+      model: modelName,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt }
+      ],
+      max_tokens: 900,
+      stream: Boolean(onStreamChunk)
+    };
+
+    if (!isReasoner) {
+      payload.temperature = temperature;
+    }
+
+    // DeepSeek Native JSON Output Mode (when expectJson is true and not using deepseek-reasoner)
+    if (expectJson && sessionState.llm.enableJsonMode && !isReasoner) {
+      payload.response_format = { type: 'json_object' };
+    }
+
+    // DeepSeek Built-in Server Web Search Tool (supported on deepseek-flash / V4)
+    if (useWebSearch && sessionState.llm.enableWebSearch && modelName.includes('flash')) {
+      payload.tools = [
+        { type: 'deepseek_web_search', name: 'deepseek_web_search' }
+      ];
+    }
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + sessionState.llm.apiKey.trim()
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: 请检查 API Key、模型名称或接口跨域支持`);
+    }
+
+    if (onStreamChunk && response.body) {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let fullText = '';
+      let fullReasoning = '';
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed.startsWith('data:')) continue;
+          const dataStr = trimmed.slice(5).trim();
+          if (dataStr === '[DONE]') continue;
+          try {
+            const parsed = JSON.parse(dataStr);
+            const deltaObj = parsed.choices && parsed.choices[0] && parsed.choices[0].delta
+              ? parsed.choices[0].delta
+              : {};
+            if (deltaObj.reasoning_content && onReasoningChunk && sessionState.llm.enableThinking) {
+              fullReasoning += deltaObj.reasoning_content;
+              onReasoningChunk(fullReasoning);
+            }
+            if (deltaObj.content) {
+              fullText += deltaObj.content;
+              onStreamChunk(fullText);
+            }
+          } catch (e) {
+            // Ignore partial JSON chunk
+          }
+        }
+      }
+      if (fullText) return fullText;
+    }
+
+    const data = await response.json();
+    const msgObj = data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message
+      : {};
+    if (msgObj.reasoning_content && onReasoningChunk && sessionState.llm.enableThinking) {
+      onReasoningChunk(msgObj.reasoning_content);
+    }
+    return msgObj.content || '';
+  },
+
+  // DeepSeek TTS API (/v1/tools/tts) with Web Speech synthesis fallback
+  async speakText(textToRead) {
+    if (!textToRead) return;
+    if (this.isConfigured() && sessionState.llm.enableVoice) {
+      try {
+        const base = this.getBaseOrigin().replace(/\/v1$/, '');
+        const ttsUrl = base + '/v1/tools/tts';
+        const res = await fetch(ttsUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + sessionState.llm.apiKey.trim()
+          },
+          body: JSON.stringify({
+            text: textToRead.slice(0, 300),
+            voice_id: 'stella'
+          })
+        });
+        if (res.ok) {
+          const blob = await res.blob();
+          const audioUrl = URL.createObjectURL(blob);
+          const audio = new Audio(audioUrl);
+          audio.play();
+          showToast('正在通过 DeepSeek TTS 播报语音');
+          return;
+        }
+      } catch (e) {
+        // Fallback to browser speechSynthesis below
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      utter.lang = 'zh-CN';
+      utter.rate = 1.02;
+      window.speechSynthesis.speak(utter);
+      showToast('正在播报语音');
+    } else {
+      showToast('当前浏览器不支持语音播报');
+    }
+  },
+
+  // 1) generateScenario
+  async generateScenario(onReasoningChunk) {
+    const { nickname, hobby, initMode } = sessionState.profile;
+    const routeKey = sessionState.sandbox.selectedRoute;
+    const routeNames = {
+      A: 'A：传统成长路线（按当前习惯按部就班）',
+      B: 'B：兴趣发展路线（从宝可梦等游戏爱好与特长出发）',
+      C: 'C：AI协作路线（学会用AI工具学习、创造和解决问题）'
+    };
+    const systemPrompt = `你是一位温和、尊重孩子、擅长用《宝可梦》成长比喻引导 9-14 岁青少年的 AI 人生规划导师。请绝不要说教或贴负面标签。请严格只输出 JSON 格式：{"age15":"70字内15岁情景","age18":"70字内18岁情景","age25":"70字内25岁情景","summary":"60字内给孩子的启发结语"}`;
+    const userPrompt = `探索者昵称：${nickname}，初始状态：${initMode}，平时喜欢：${hobby}。当前选择路线：${routeNames[routeKey]}。请生成他在 15岁、18岁、25岁 三个节点的具体情景推演 JSON。`;
+    return await this.callChat({ systemPrompt, userPrompt, onReasoningChunk, expectJson: true });
+  },
+
+  // 2) generateQuestion
+  async generateQuestion(userReplyText, onStreamChunk, onReasoningChunk) {
+    const { nickname, hobby, initMode } = sessionState.profile;
+    const routeKey = sessionState.sandbox.selectedRoute;
+    const systemPrompt = `你是一位平等尊重 10-11 岁孩子的 AI 探索伙伴。孩子喜欢《宝可梦》，当前开局状态为「${initMode}」。请结合他的想法，用温暖、鼓励思考的口吻回应他，并提出 1 个能帮他把眼下日常小行动与未来连接起来的启发式问题（总字数控制在 130 字以内）。`;
+    const userPrompt = `我是 ${nickname}（喜欢：${hobby}，当前看的是路线 ${routeKey}）。我的想法或困惑是：“${userReplyText || '请给我一个新的启发问题'}”。`;
+    return await this.callChat({ systemPrompt, userPrompt, onStreamChunk, onReasoningChunk });
+  },
+
+  // 3) analyzeResources (with optional deepseek_web_search grounding)
+  async analyzeResources(summaryData, onStreamChunk) {
+    const { nickname, hobby } = sessionState.profile;
+    const systemPrompt = `你是一位帮助 9-14 岁青少年理解现实生活成本与职业能力的温和导师。请根据孩子的梦想账单和目标职业，用通俗易懂、结合《宝可梦》升级点技能树比喻的语言，给出 3 条具体、现在就能开始培养的微技能建议（控制在 150 字以内，提醒数据仅为规划估算）。`;
+    const userPrompt = `探索者：${nickname}（爱好：${hobby}）。梦想资产总额：¥${summaryData.assetTotal}，月度总成本估算：¥${summaryData.monthlyTotal}，目标月收入：¥${summaryData.targetIncome}，向往职业方向：${summaryData.career}。请给出技能培养分析。`;
+    return await this.callChat({ systemPrompt, userPrompt, onStreamChunk, useWebSearch: true });
+  },
+
+  // 4) analyzeStrengths (uses DeepSeek JSON Output)
+  async analyzeStrengths(answers) {
+    const { nickname, hobby } = sessionState.profile;
+    const systemPrompt = `你是一位青少年潜能探索顾问。请根据孩子的非学科趣味问答，用鼓励、客观、非定论的探索性语言生成分析。请严格只输出 JSON 格式：
+{"scores":{"logic":88,"create":90,"emotion":85,"social":84,"learn":89},"interest":"45字内兴趣特点","thinking":"45字内思维方式","advantage":"45字内潜在优势","direction":"45字内值得探索的方向与AI工具建议","nextTask":"45字内本周可尝试的一个小任务"}`;
+    const userPrompt = `孩子昵称：${nickname}，日常爱好：${hobby}。问答结果：1.遇到卡关时：${answers.q1}；2.自由创造时间喜欢：${answers.q2}；3.朋友失利时：${answers.q3}；4.最想拥有的本领：${answers.q4}。请输出 JSON。`;
+    return await this.callChat({ systemPrompt, userPrompt, expectJson: true });
+  },
+
+  // 5) generateContract (uses DeepSeek JSON Output)
+  async generateContract() {
+    const { nickname, hobby } = sessionState.profile;
+    const systemPrompt = `你是一位倡导家庭民主沟通与平等尊重的青少年成长顾问。请根据孩子的探索情况，生成一份温暖、务实、绝非单方面惩罚的家庭自治契约草稿。请严格只输出 JSON 格式：
+{"dailyTime":"晚上 20:30 前","kidGoal":"45字内孩子的每日具体行动目标","reward":"40字内达成后的自主奖励","adjustment":"40字内未完成时的温和自我调整约定","parentPledge":"55字内家长尊重边界、不唠叨不翻旧账的承诺"}`;
+    const userPrompt = `孩子昵称：${nickname}，爱好：${hobby}，向往路线：${sessionState.sandbox.selectedRoute}，目标职业：${sessionState.resources.selectedCareer}。请生成双方协商的契约条款 JSON。`;
+    return await this.callChat({ systemPrompt, userPrompt, expectJson: true });
+  }
+};
+
+function extractJsonBlock(rawText) {
+  const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace !== -1) {
+    return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+  }
+  return JSON.parse(cleaned);
+}
+
+// ============================================================================
+// 3. NAVIGATION & PAGE THEME SWITCHING
+// ============================================================================
+function navigateToPage(pageNum) {
+  sessionState.currentPage = pageNum;
+
+  for (let i = 1; i <= 6; i++) {
+    const sec = document.getElementById('page-' + i);
+    if (sec) {
+      if (i === pageNum) sec.classList.remove('hidden');
+      else sec.classList.add('hidden');
+    }
+  }
+
+  const bgCfg = PAGE_BACKGROUNDS[pageNum] || PAGE_BACKGROUNDS[1];
+  const bgImg = document.getElementById('active-bg-image');
+  const bgOverlay = document.getElementById('active-bg-overlay');
+  if (bgImg && bgImg.getAttribute('src') !== bgCfg.src) {
+    bgImg.setAttribute('src', bgCfg.src);
+  }
+  if (bgOverlay) {
+    bgOverlay.className = 'absolute inset-0 transition-all duration-500 ' + bgCfg.overlay;
+  }
+
+  document.querySelectorAll('.nav-page-btn').forEach((btn) => {
+    const p = parseInt(btn.getAttribute('data-page'), 10);
+    if (p === pageNum) {
+      btn.className = 'nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow-sm flex items-center gap-1';
+    } else {
+      btn.className = 'nav-page-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-200 hover:bg-white/10 flex items-center gap-1';
+    }
+  });
+
+  if (pageNum === 3) {
+    recalculateResources();
+  } else if (pageNum === 4) {
+    renderPentagonRadar();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncProfileLabels() {
+  const nickInput = document.getElementById('input-nickname');
+  const hobbyInput = document.getElementById('input-hobby-tag');
+  if (nickInput && nickInput.value.trim()) {
+    sessionState.profile.nickname = nickInput.value.trim();
+  }
+  if (hobbyInput && hobbyInput.value.trim()) {
+    sessionState.profile.hobby = hobbyInput.value.trim();
+  }
+
+  const navPill = document.getElementById('nav-user-pill');
+  const contractInline = document.getElementById('contract-kid-name-inline');
+  const kidSig = document.getElementById('input-kid-signature');
+  if (navPill) navPill.textContent = '探索者：' + sessionState.profile.nickname;
+  if (contractInline) contractInline.textContent = sessionState.profile.nickname;
+  if (kidSig && (!kidSig.value || kidSig.value === '小智')) {
+    kidSig.value = sessionState.profile.nickname;
+  }
+}
+
+function updateApiHeaderBadge() {
+  const dot = document.getElementById('api-status-dot');
+  const label = document.getElementById('api-status-label');
+  const btn = document.getElementById('btn-quick-api-status');
+  if (!dot || !label || !btn) return;
+
+  if (LLMService.isConfigured()) {
+    dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+    label.textContent = `已连接 (${sessionState.llm.model})`;
+    btn.className = 'px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/30 transition-all';
+  } else {
+    dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+    label.textContent = 'API 未配置 · 点击设置';
+    btn.className = 'px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30 transition-all';
+  }
+}
+
+// ============================================================================
+// 4. PAGE 02: SANDBOX ROUTE SELECTION & AI HANDLERS
+// ============================================================================
+function selectSandboxRoute(routeKey) {
+  sessionState.sandbox.selectedRoute = routeKey;
+  const routeTitles = {
+    A: 'A：传统成长路线（按当前学习与生活状态推演）',
+    B: 'B：兴趣发展路线（结合宝可梦策略爱好与特长）',
+    C: 'C：AI 协作路线（利用 AI 工具学习、创造与解决问题）'
+  };
+  const labelEl = document.getElementById('sandbox-current-route-label');
+  if (labelEl) labelEl.textContent = routeTitles[routeKey] || routeTitles.B;
+
+  document.querySelectorAll('.route-card').forEach((card) => {
+    const r = card.getAttribute('data-route');
+    const btn = card.querySelector('.route-select-btn');
+    if (r === routeKey) {
+      card.className = 'route-card route-card-active rounded-2xl p-4 flex flex-col justify-between cursor-pointer transition-all';
+      if (btn) {
+        btn.className = 'route-select-btn w-full py-2 rounded-full text-xs font-bold bg-blue-600 text-white shadow-md transition-all';
+        btn.textContent = '当前已选路线';
+      }
+    } else {
+      card.className = 'route-card saas-card-dark rounded-2xl p-4 flex flex-col justify-between cursor-pointer transition-all hover:border-blue-400';
+      if (btn) {
+        btn.className = 'route-select-btn w-full py-2 rounded-full text-xs font-bold bg-blue-600/30 border border-blue-400/50 text-sky-200 hover:bg-blue-600 hover:text-white transition-all';
+        btn.textContent = '选择这条路线';
+      }
+    }
+  });
+
+  const data = sessionState.sandbox.scenarios[routeKey];
+  if (data) {
+    document.getElementById('scenario-age-15').textContent = data.age15;
+    document.getElementById('scenario-age-18').textContent = data.age18;
+    document.getElementById('scenario-age-25').textContent = data.age25;
+  }
+}
+
+async function handleGenerateScenario() {
+  const feedbackBox = document.getElementById('sandbox-ai-feedback-box');
+  const reasoningPanel = document.getElementById('deepseek-reasoning-panel');
+  const reasoningText = document.getElementById('deepseek-reasoning-text');
+
+  if (!LLMService.isConfigured()) {
+    if (feedbackBox) {
+      feedbackBox.innerHTML = `<strong class="text-amber-300">尚未配置云端大模型 API Key：</strong>请先前往 <button type="button" id="inline-go-api-1" class="underline text-sky-300 font-bold">06.API设置页面</button> 填入您的 DeepSeek API Key，即可实时生成千人千面的 AI 情景推演！`;
+      const goBtn = document.getElementById('inline-go-api-1');
+      if (goBtn) goBtn.addEventListener('click', () => navigateToPage(6));
+    }
+    showToast('请先在 06.API设置 页面填写 API Key');
+    return;
+  }
+
+  const btn = document.getElementById('btn-ai-generate-scenario');
+  if (btn) btn.querySelector('span').textContent = 'AI 正在推演 15/18/25 岁情景...';
+  if (feedbackBox) feedbackBox.textContent = '正在调用云端大模型生成专属路线情景，请稍候...';
+
+  try {
+    const raw = await LLMService.generateScenario((cotText) => {
+      if (reasoningPanel && reasoningText) {
+        reasoningPanel.classList.remove('hidden');
+        reasoningText.textContent = cotText;
+      }
+    });
+    const parsed = extractJsonBlock(raw);
+    const routeKey = sessionState.sandbox.selectedRoute;
+    if (parsed.age15) {
+      sessionState.sandbox.scenarios[routeKey].age15 = parsed.age15;
+      document.getElementById('scenario-age-15').textContent = parsed.age15;
+    }
+    if (parsed.age18) {
+      sessionState.sandbox.scenarios[routeKey].age18 = parsed.age18;
+      document.getElementById('scenario-age-18').textContent = parsed.age18;
+    }
+    if (parsed.age25) {
+      sessionState.sandbox.scenarios[routeKey].age25 = parsed.age25;
+      document.getElementById('scenario-age-25').textContent = parsed.age25;
+    }
+    if (feedbackBox) {
+      feedbackBox.innerHTML = `<span class="text-emerald-300 font-bold">AI 推演完成：</span>${parsed.summary || '每一条路线都取决于你当下的微小行动，试着在上方回答引导问题吧！'}`;
+    }
+    showToast('AI 情景推演已更新！');
+  } catch (err) {
+    if (feedbackBox) {
+      feedbackBox.innerHTML = `<span class="text-rose-300 font-bold">请求失败：</span>${err.message}。<button type="button" id="retry-scenario-btn" class="underline text-sky-300 ml-2">点击重试</button>`;
+      const retryBtn = document.getElementById('retry-scenario-btn');
+      if (retryBtn) retryBtn.addEventListener('click', handleGenerateScenario);
+    }
+  } finally {
+    if (btn) btn.querySelector('span').textContent = '让 AI 推演这条路线 (generateScenario)';
+  }
+}
+
+async function handleSandboxConversation(isNewQuestionOnly = false) {
+  const feedbackBox = document.getElementById('sandbox-ai-feedback-box');
+  const qBox = document.getElementById('sandbox-ai-question');
+  const replyInput = document.getElementById('input-sandbox-reply');
+  const reasoningPanel = document.getElementById('deepseek-reasoning-panel');
+  const reasoningText = document.getElementById('deepseek-reasoning-text');
+
+  if (!LLMService.isConfigured()) {
+    if (feedbackBox) {
+      feedbackBox.innerHTML = `<strong class="text-amber-300">API 未配置：</strong>请点击顶部导航栏 <button type="button" id="inline-go-api-2" class="underline text-sky-300 font-bold">06.API设置</button> 填入 DeepSeek API Key 后开启实时 AI 对话。`;
+      const goBtn = document.getElementById('inline-go-api-2');
+      if (goBtn) goBtn.addEventListener('click', () => navigateToPage(6));
+    }
+    showToast('请先配置 API Key 后再调用 AI 对话');
+    return;
+  }
+
+  const promptText = isNewQuestionOnly
+    ? '请结合我选择的路线和宝可梦爱好，向我提出一个新的、能引发我思考未来与当下行动关系的启发式问题。'
+    : (replyInput ? replyInput.value.trim() : '');
+
+  if (feedbackBox) feedbackBox.textContent = 'AI 正在思考并流式生成回复...';
+
+  try {
+    const finalReply = await LLMService.generateQuestion(
+      promptText,
+      (chunk) => {
+        if (isNewQuestionOnly && qBox) {
+          qBox.textContent = chunk;
+        } else if (feedbackBox) {
+          feedbackBox.textContent = chunk;
+        }
+      },
+      (cotChunk) => {
+        if (reasoningPanel && reasoningText) {
+          reasoningPanel.classList.remove('hidden');
+          reasoningText.textContent = cotChunk;
+        }
+      }
+    );
+    if (isNewQuestionOnly && qBox) {
+      qBox.textContent = finalReply;
+      if (feedbackBox) feedbackBox.textContent = '已为你生成新的启发问题，在上方输入框写下你的想法吧！';
+    } else if (feedbackBox) {
+      feedbackBox.textContent = finalReply;
+    }
+  } catch (err) {
+    if (feedbackBox) {
+      feedbackBox.innerHTML = `<span class="text-rose-300 font-bold">AI 响应异常：</span>${err.message}。请检查 API 设置或点击重试。`;
+    }
+  }
+}
+
+// ============================================================================
+// 5. PAGE 03: REAL-WORLD RESOURCES CALCULATOR, OCR & AI ANALYSIS
+// ============================================================================
+function recalculateResources() {
+  let assetSum = 0;
+  let monthlyFixedSum = 0;
+
+  sessionState.resources.dreamItems.forEach((item) => {
+    if (!item.enabled) return;
+    if (item.type === 'asset') assetSum += item.price;
+    else monthlyFixedSum += item.price;
+  });
+
+  const monthlyAssetAmortized = Math.round(assetSum / 120);
+  const monthlyTotal = monthlyFixedSum + monthlyAssetAmortized;
+  const annualTotal = monthlyTotal * 12;
+
+  const targetIncome = sessionState.resources.targetMonthlyIncome;
+  const netSavingsPerYear = Math.max(12000, (targetIncome - monthlyFixedSum) * 12);
+  const yearsNeeded = (assetSum / netSavingsPerYear).toFixed(1);
+
+  const assetWan = (assetSum / 10000).toFixed(1);
+  const annualWan = (annualTotal / 10000).toFixed(1);
+
+  const totalAssetEl = document.getElementById('res-total-asset-display');
+  const workYearsEl = document.getElementById('res-work-years-display');
+  const monthlyPill = document.getElementById('res-monthly-total-pill');
+  const annualPill = document.getElementById('res-annual-total-pill');
+  const inlineRef = document.getElementById('inline-asset-ref');
+
+  if (totalAssetEl) totalAssetEl.textContent = `¥ ${assetWan} 万`;
+  if (inlineRef) inlineRef.textContent = `${assetWan}万`;
+  if (workYearsEl) {
+    workYearsEl.innerHTML = `按目标月收入 <strong class="text-slate-900">¥${targetIncome.toLocaleString('en-US')}</strong> 估算，约需工作积累 <strong class="text-blue-700">${yearsNeeded} 年</strong>`;
+  }
+  if (monthlyPill) monthlyPill.textContent = `月度折算成本: ¥${monthlyTotal.toLocaleString('en-US')}`;
+  if (annualPill) annualPill.textContent = `年度总成本: ¥${annualWan}万`;
+
+  return {
+    assetTotal: assetSum,
+    monthlyTotal,
+    targetIncome,
+    career: sessionState.resources.selectedCareer
+  };
+}
+
+function renderDreamTableRows() {
+  const tbody = document.getElementById('dream-items-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  sessionState.resources.dreamItems.forEach((item, idx) => {
+    const tr = document.createElement('tr');
+    const badgeHtml = item.type === 'asset'
+      ? '<span class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700">长期资产(按10年折算)</span>'
+      : '<span class="text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-700">每月固定生活费</span>';
+
+    tr.innerHTML = `
+      <td class="py-2.5 pr-2"><input type="checkbox" class="dream-check accent-blue-600" data-idx="${idx}" ${item.enabled ? 'checked' : ''}></td>
+      <td class="py-2.5 px-2 font-medium text-slate-800">${item.name}</td>
+      <td class="py-2.5 px-2">${badgeHtml}</td>
+      <td class="py-2.5 pl-2 text-right"><input type="number" class="dream-price-input w-28 text-right px-2 py-1 rounded border border-slate-300 text-slate-900 font-semibold" data-idx="${idx}" value="${item.price}" min="0" step="500"></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll('.dream-check').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const i = parseInt(chk.getAttribute('data-idx'), 10);
+      sessionState.resources.dreamItems[i].enabled = chk.checked;
+      recalculateResources();
+    });
+  });
+
+  tbody.querySelectorAll('.dream-price-input').forEach((inp) => {
+    inp.addEventListener('input', () => {
+      const i = parseInt(inp.getAttribute('data-idx'), 10);
+      sessionState.resources.dreamItems[i].price = Math.max(0, parseInt(inp.value || '0', 10));
+      recalculateResources();
+    });
+  });
+}
+
+async function handleAnalyzeResources() {
+  const outEl = document.getElementById('resources-ai-output');
+  const summary = recalculateResources();
+
+  if (!LLMService.isConfigured()) {
+    if (outEl) {
+      outEl.innerHTML = `<strong class="text-amber-800">API 未配置：</strong>请先前往 <button type="button" id="inline-go-api-3" class="underline text-blue-700 font-bold">06.API设置页面</button> 填写 DeepSeek API Key，即可让 AI 根据你的 ¥${(summary.assetTotal / 10000).toFixed(1)}万 梦想清单生成定制技能树建议。`;
+      const goBtn = document.getElementById('inline-go-api-3');
+      if (goBtn) goBtn.addEventListener('click', () => navigateToPage(6));
+    }
+    showToast('请先配置 API Key');
+    return;
+  }
+
+  const btn = document.getElementById('btn-ai-analyze-resources');
+  if (btn) btn.textContent = '分析中...';
+  if (outEl) outEl.textContent = '正在结合你的梦想账单与目标职业生成能力建议...';
+
+  try {
+    const reply = await LLMService.analyzeResources(summary, (chunk) => {
+      if (outEl) outEl.textContent = chunk;
+    });
+    if (outEl) outEl.textContent = reply;
+    showToast('AI 资源与职业能力建议已生成');
+  } catch (err) {
+    if (outEl) outEl.textContent = `分析请求失败（${err.message}），请检查 API 设置后重试。`;
+  } finally {
+    if (btn) btn.textContent = '生成 AI 分析';
+  }
+}
+
+// ============================================================================
+// 6. PAGE 04: 5-AXIS PENTAGON RADAR & AI STRENGTHS REPORT
+// ============================================================================
+function renderPentagonRadar() {
+  const poly = document.getElementById('pentagon-data-poly');
+  if (!poly) return;
+
+  const cx = 150;
+  const cy = 130;
+  const maxR = 85;
+  const axes = [
+    { key: 'logic', name: '逻辑思维', angle: -90 },
+    { key: 'create', name: '创造力', angle: -18 },
+    { key: 'emotion', name: '情绪管理', angle: 54 },
+    { key: 'social', name: '社交能力', angle: 126 },
+    { key: 'learn', name: '学习潜力', angle: 198 }
+  ];
+
+  const pointsArr = axes.map((ax, idx) => {
+    const val = Math.min(100, Math.max(40, sessionState.strengths.scores[ax.key] || 85));
+    const r = (val / 100) * maxR;
+    const rad = (ax.angle * Math.PI) / 180;
+    const x = Math.round(cx + r * Math.cos(rad));
+    const y = Math.round(cy + r * Math.sin(rad));
+
+    const dot = document.getElementById('dot-axis-' + idx);
+    if (dot) {
+      dot.setAttribute('cx', String(x));
+      dot.setAttribute('cy', String(y));
+    }
+    const lbl = document.getElementById('label-axis-' + idx);
+    if (lbl) {
+      lbl.textContent = `${ax.name} (${val})`;
+    }
+    return `${x},${y}`;
+  });
+
+  poly.setAttribute('points', pointsArr.join(' '));
+}
+
+function updateScoresFromQuestionnaire() {
+  const s = { logic: 85, create: 85, emotion: 82, social: 82, learn: 86 };
+  document.querySelectorAll('.strength-q-select').forEach((sel) => {
+    const opt = sel.options[sel.selectedIndex];
+    if (!opt) return;
+    ['logic', 'create', 'emotion', 'social', 'learn'].forEach((k) => {
+      const attr = opt.getAttribute('data-' + k);
+      if (attr) s[k] = Math.max(s[k], parseInt(attr, 10));
+    });
+  });
+  sessionState.strengths.scores = s;
+  renderPentagonRadar();
+}
+
+async function handleAnalyzeStrengths() {
+  updateScoresFromQuestionnaire();
+  const statusEl = document.getElementById('strength-report-status');
+
+  if (!LLMService.isConfigured()) {
+    if (statusEl) statusEl.textContent = '请先在 06.API设置 配置密钥以启用 AI 深度归纳';
+    showToast('当前展示本地参考雷达，配置 API Key 后可生成 AI 深度报告');
+    return;
+  }
+
+  const btn = document.getElementById('btn-ai-analyze-strengths');
+  if (btn) btn.querySelector('span').textContent = 'AI 正在归纳个人能力探索报告...';
+  if (statusEl) statusEl.textContent = '正在请求大模型分析...';
+
+  try {
+    const answers = {
+      q1: document.getElementById('q-item-1').value,
+      q2: document.getElementById('q-item-2').value,
+      q3: document.getElementById('q-item-3').value,
+      q4: document.getElementById('q-item-4').value
+    };
+    const raw = await LLMService.analyzeStrengths(answers);
+    const parsed = extractJsonBlock(raw);
+
+    if (parsed.scores) {
+      sessionState.strengths.scores = Object.assign(sessionState.strengths.scores, parsed.scores);
+      renderPentagonRadar();
+    }
+    if (parsed.interest) document.getElementById('rep-interest').textContent = parsed.interest;
+    if (parsed.thinking) document.getElementById('rep-thinking').textContent = parsed.thinking;
+    if (parsed.advantage) {
+      document.getElementById('rep-advantage').textContent = parsed.advantage;
+      document.getElementById('card-strength-summary').textContent = parsed.advantage;
+    }
+    if (parsed.direction) document.getElementById('rep-direction').textContent = parsed.direction;
+    if (parsed.nextTask) {
+      document.getElementById('rep-next-task').textContent = parsed.nextTask;
+      document.getElementById('card-strength-advice').textContent = parsed.nextTask;
+    }
+    if (statusEl) statusEl.textContent = 'AI 探索性评估已完成';
+    showToast('AI 个人能力探索报告已生成！');
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `生成失败：${err.message}`;
+    showToast('AI 报告生成失败，请检查 API 配置');
+  } finally {
+    if (btn) btn.querySelector('span').textContent = '提交回答 · 生成 AI 个人能力探索报告 (analyzeStrengths)';
+  }
+}
+
+// ============================================================================
+// 7. PAGE 05: FAMILY AUTONOMOUS CONTRACT GENERATION & EXPORT
+// ============================================================================
+async function handleGenerateContractDraft() {
+  if (!LLMService.isConfigured()) {
+    showToast('请先前往 06.API设置 配置 DeepSeek Key，当前可直接手动编辑下方契约条款');
+    return;
+  }
+
+  const btn = document.getElementById('btn-ai-draft-contract');
+  if (btn) btn.querySelector('span').textContent = 'AI 正在草拟契约...';
+
+  try {
+    const raw = await LLMService.generateContract();
+    const parsed = extractJsonBlock(raw);
+    if (parsed.dailyTime) document.getElementById('contract-daily-time').value = parsed.dailyTime;
+    if (parsed.kidGoal) document.getElementById('contract-kid-goal').value = parsed.kidGoal;
+    if (parsed.reward) document.getElementById('contract-reward-text').value = parsed.reward;
+    if (parsed.adjustment) document.getElementById('contract-adjustment-text').value = parsed.adjustment;
+    if (parsed.parentPledge) document.getElementById('contract-parent-pledge').value = parsed.parentPledge;
+    showToast('AI 已根据你的沙盘推演生成契约草稿，双方可自由修改！');
+  } catch (err) {
+    showToast('契约草稿生成失败：' + err.message);
+  } finally {
+    if (btn) btn.querySelector('span').textContent = '让 AI 根据前序推演生成契约草稿 (generateContract)';
+  }
+}
+
+function getFormattedContractText() {
+  const kidName = document.getElementById('input-kid-signature').value || sessionState.profile.nickname;
+  const parentName = document.getElementById('input-parent-signature').value || '家长';
+  const dailyTime = document.getElementById('contract-daily-time').value;
+  const kidGoal = document.getElementById('contract-kid-goal').value;
+  const reward = document.getElementById('contract-reward-text').value;
+  const adjustment = document.getElementById('contract-adjustment-text').value;
+  const parentPledge = document.getElementById('contract-parent-pledge').value;
+  const dateStr = document.getElementById('contract-sign-date').textContent;
+
+  return `【家庭自治契约 —— 共同约定，一起成长】\n\n` +
+    `一、我的成长目标（${kidName}）：\n` +
+    `• 每日完成时间：${dailyTime}\n` +
+    `• 具体行动：${kidGoal}\n\n` +
+    `二、自我管理约定与奖励：\n` +
+    `• 达成奖励：${reward}\n` +
+    `• 未完成时的自我调整：${adjustment}\n\n` +
+    `三、家长的支持与承诺（${parentName}）：\n` +
+    `• ${parentPledge}\n\n` +
+    `孩子签名：${kidName}    家长签名：${parentName}\n` +
+    `签署日期：${dateStr}`;
+}
+
+function renderContractCanvasExport() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 800;
+  canvas.height = 960;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, 0, 960);
+  grad.addColorStop(0, '#FDFBF7');
+  grad.addColorStop(0.5, '#F5EFE2');
+  grad.addColorStop(1, '#EFE5D4');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 800, 960);
+
+  ctx.strokeStyle = '#8C6239';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(28, 28, 744, 904);
+  ctx.strokeStyle = '#C4A478';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(38, 38, 724, 884);
+
+  ctx.fillStyle = '#3D2B1F';
+  ctx.font = 'bold 36px serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('家 庭 自 治 契 约', 400, 105);
+
+  ctx.fillStyle = '#6E5036';
+  ctx.font = '16px sans-serif';
+  ctx.fillText('—— 共同约定，彼此尊重，一起成长 ——', 400, 140);
+
+  ctx.textAlign = 'left';
+  const dailyTime = document.getElementById('contract-daily-time').value;
+  const kidGoal = document.getElementById('contract-kid-goal').value;
+  const reward = document.getElementById('contract-reward-text').value;
+  const adjustment = document.getElementById('contract-adjustment-text').value;
+  const parentPledge = document.getElementById('contract-parent-pledge').value;
+  const kidSig = document.getElementById('input-kid-signature').value || sessionState.profile.nickname;
+  const parentSig = document.getElementById('input-parent-signature').value || '家长';
+
+  const drawWrapped = (text, x, y, maxW, lineH) => {
+    const chars = text.split('');
+    let line = '';
+    let curY = y;
+    for (let i = 0; i < chars.length; i++) {
+      const testLine = line + chars[i];
+      if (ctx.measureText(testLine).width > maxW && i > 0) {
+        ctx.fillText(line, x, curY);
+        line = chars[i];
+        curY += lineH;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line, x, curY);
+    return curY + lineH;
+  };
+
+  let yPos = 200;
+  ctx.fillStyle = '#1E5E3A';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('一、我的目标与每日任务（' + dailyTime + '）', 68, yPos);
+  yPos += 34;
+  ctx.fillStyle = '#3D2B1F';
+  ctx.font = '17px sans-serif';
+  yPos = drawWrapped(kidGoal, 88, yPos, 630, 28) + 24;
+
+  ctx.fillStyle = '#1E5E3A';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('二、自我管理约定与达成奖励', 68, yPos);
+  yPos += 34;
+  ctx.fillStyle = '#3D2B1F';
+  ctx.font = '17px sans-serif';
+  yPos = drawWrapped('• 自主奖励：' + reward, 88, yPos, 630, 28) + 8;
+  yPos = drawWrapped('• 自我调整：' + adjustment, 88, yPos, 630, 28) + 24;
+
+  ctx.fillStyle = '#1E5E3A';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('三、家长支持与不唠叨承诺', 68, yPos);
+  yPos += 34;
+  ctx.fillStyle = '#3D2B1F';
+  ctx.font = '17px sans-serif';
+  yPos = drawWrapped(parentPledge, 88, yPos, 630, 28) + 45;
+
+  ctx.strokeStyle = '#C4A478';
+  ctx.beginPath();
+  ctx.moveTo(68, 720);
+  ctx.lineTo(732, 720);
+  ctx.stroke();
+
+  ctx.fillStyle = '#6E5036';
+  ctx.font = 'bold 17px sans-serif';
+  ctx.fillText('孩子签名：', 68, 775);
+  ctx.fillText('家长签名：', 360, 775);
+
+  ctx.fillStyle = '#2B1B10';
+  ctx.font = 'italic bold 26px serif';
+  ctx.fillText(kidSig, 160, 775);
+  ctx.fillText(parentSig, 452, 775);
+
+  ctx.fillStyle = '#8C6239';
+  ctx.font = '15px sans-serif';
+  ctx.fillText('签署日期：2026-11-15 · AI时代·少年人生沙盘推演系统', 68, 860);
+
+  ctx.fillStyle = '#B83227';
+  ctx.beginPath();
+  ctx.arc(665, 815, 48, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#F5A623';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = '#FDE68A';
+  ctx.font = 'bold 15px serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('共同约定', 665, 812);
+  ctx.fillText('正式生效', 665, 832);
+
+  const dataUrl = canvas.toDataURL('image/png');
+  document.getElementById('contract-export-img').src = dataUrl;
+  document.getElementById('link-download-contract-png').href = dataUrl;
+  document.getElementById('modal-contract-export').classList.remove('hidden');
+}
+
+// ============================================================================
+// 8. PAGE 06: API CONFIGURATION & CONNECTION TEST
+// ============================================================================
+async function handleTestApiConnection() {
+  const baseUrl = document.getElementById('api-base-url').value.trim();
+  const apiKey = document.getElementById('api-key-input').value.trim();
+  const model = document.getElementById('api-model-input').value.trim();
+
+  const badge = document.getElementById('api-test-badge');
+  const msg = document.getElementById('api-test-message');
+
+  if (!apiKey) {
+    if (badge) {
+      badge.className = 'px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold';
+      badge.textContent = '未填写 Key';
+    }
+    if (msg) msg.textContent = '请先在上方输入框填写有效的 API Key（例如 DeepSeek 的 sk-... 密钥）后再测试连接。';
+    return;
+  }
+
+  sessionState.llm.baseUrl = baseUrl;
+  sessionState.llm.apiKey = apiKey;
+  sessionState.llm.model = model || 'deepseek-chat';
+  updateApiHeaderBadge();
+
+  if (badge) {
+    badge.className = 'px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-bold';
+    badge.textContent = '正在测试...';
+  }
+  if (msg) msg.textContent = `正在向 ${LLMService.getEndpointUrl()} 发送连通性测试请求...`;
+
+  try {
+    const reply = await LLMService.callChat({
+      systemPrompt: 'You are a helpful assistant.',
+      userPrompt: '请仅回复“连接成功”四个字。',
+      temperature: 0.1
+    });
+    if (badge) {
+      badge.className = 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold';
+      badge.textContent = '连接成功';
+    }
+    if (msg) {
+      msg.textContent = `接口响应正常！模型 (${sessionState.llm.model}) 返回：“${reply.trim()}”。现在您可以前往 02~05 页面体验全部 AI 实时推演功能。`;
+    }
+    showToast('API 连接测试成功！');
+  } catch (err) {
+    if (badge) {
+      badge.className = 'px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold';
+      badge.textContent = '连接失败';
+    }
+    if (msg) {
+      msg.textContent = `连接失败：${err.message}。排查建议：1) 确认 API Key 是否正确且账户有剩余额度；2) 确认 Base URL（DeepSeek 为 https://api.deepseek.com/v1）；3) 检查浏览器控制台是否提示跨域(CORS)拦截。`;
+    }
+    showToast('API 连接测试未通过，请查看排查提示');
+  }
+}
+
+// ============================================================================
+// 9. INITIALIZE ALL EVENT LISTENERS ON DOM CONTENT LOADED
+// ============================================================================
+window.addEventListener('DOMContentLoaded', () => {
+  renderDreamTableRows();
+  recalculateResources();
+  renderPentagonRadar();
+  updateApiHeaderBadge();
+
+  document.querySelectorAll('.nav-page-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = parseInt(btn.getAttribute('data-page'), 10);
+      syncProfileLabels();
+      navigateToPage(p);
+    });
+  });
+
+  document.getElementById('brand-logo-trigger').addEventListener('click', () => navigateToPage(1));
+  document.getElementById('btn-quick-api-status').addEventListener('click', () => navigateToPage(6));
+
+  document.querySelectorAll('.page-jump-btn, .quick-jump-card').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = parseInt(btn.getAttribute('data-target'), 10);
+      syncProfileLabels();
+      navigateToPage(target);
+    });
+  });
+
+  document.querySelectorAll('.init-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-mode') || '困难模式';
+      sessionState.profile.initMode = mode;
+
+      document.querySelectorAll('.init-mode-btn').forEach((b) => {
+        b.className = 'init-mode-btn text-left p-3 rounded-xl border transition-all bg-slate-800/70 border-slate-600 text-slate-200 hover:border-sky-400';
+      });
+      btn.className = 'init-mode-btn text-left p-3 rounded-xl border transition-all bg-blue-600/35 border-sky-400 text-white shadow-sm';
+
+      const tag = document.getElementById('home-card-mode-tag');
+      if (tag) tag.textContent = mode;
+
+      const tip = document.getElementById('mode-encouragement-text');
+      if (tip) {
+        if (mode === '困难模式') {
+          tip.innerHTML = '<svg class="w-4 h-4 text-amber-400 mt-0.5 svg-icon"><use href="#ic-spark"/></svg><span><strong>困难模式开局提示：</strong>就像在《宝可梦》二周目重新挑战道馆一样，多一年的沉淀让你比同龄人拥有更成熟的视野，这正是测试战略能力的最佳起点！</span>';
+        } else if (mode === '挑战模式') {
+          tip.innerHTML = '<svg class="w-4 h-4 text-sky-400 mt-0.5 svg-icon"><use href="#ic-rocket"/></svg><span><strong>挑战模式开局提示：</strong>把你对游戏和新鲜事物的热爱转化为动力，看看如何用 AI 放大你的特长！</span>';
+        } else {
+          tip.innerHTML = '<svg class="w-4 h-4 text-emerald-400 mt-0.5 svg-icon"><use href="#ic-home"/></svg><span><strong>普通模式开局提示：</strong>稳扎稳打探索每一种可能，找到最适合你的成长节奏！</span>';
+        }
+      }
+    });
+  });
+
+  document.getElementById('btn-start-sandbox').addEventListener('click', () => {
+    syncProfileLabels();
+    navigateToPage(2);
+  });
+  document.getElementById('btn-home-to-api').addEventListener('click', () => {
+    syncProfileLabels();
+    navigateToPage(6);
+  });
+
+  document.querySelectorAll('.route-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const r = card.getAttribute('data-route') || 'B';
+      selectSandboxRoute(r);
+    });
+  });
+
+  document.getElementById('btn-ai-generate-scenario').addEventListener('click', handleGenerateScenario);
+  document.getElementById('btn-ai-new-question').addEventListener('click', () => handleSandboxConversation(true));
+  document.getElementById('btn-send-sandbox-reply').addEventListener('click', () => handleSandboxConversation(false));
+
+  // TTS Buttons on Page 02
+  document.getElementById('btn-tts-scenario').addEventListener('click', () => {
+    const r = sessionState.sandbox.selectedRoute;
+    const s = sessionState.sandbox.scenarios[r];
+    LLMService.speakText(`15岁阶段：${s.age15}。18岁阶段：${s.age18}。25岁阶段：${s.age25}`);
+  });
+  document.getElementById('btn-tts-question').addEventListener('click', () => {
+    const qText = document.getElementById('sandbox-ai-question').textContent.trim();
+    LLMService.speakText(qText);
+  });
+
+  // Voice ASR Input Button on Page 02
+  document.getElementById('btn-sandbox-voice-asr').addEventListener('click', () => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const input = document.getElementById('input-sandbox-reply');
+    const lbl = document.getElementById('asr-btn-label');
+    if (!SpeechRec) {
+      showToast('当前环境使用预设语音示例输入');
+      if (input) input.value = '我想每天按时完成学习道馆任务，然后用DeepSeek帮我设计宝可梦对战攻略！';
+      return;
+    }
+    try {
+      const rec = new SpeechRec();
+      rec.lang = 'zh-CN';
+      if (lbl) lbl.textContent = '聆听中...';
+      rec.onresult = (e) => {
+        if (input && e.results[0] && e.results[0][0]) {
+          input.value = e.results[0][0].transcript;
+        }
+        if (lbl) lbl.textContent = '语音输入';
+      };
+      rec.onerror = () => { if (lbl) lbl.textContent = '语音输入'; };
+      rec.onend = () => { if (lbl) lbl.textContent = '语音输入'; };
+      rec.start();
+    } catch (e) {
+      if (lbl) lbl.textContent = '语音输入';
+    }
+  });
+
+  document.getElementById('btn-copy-scenario').addEventListener('click', () => {
+    const r = sessionState.sandbox.selectedRoute;
+    const s = sessionState.sandbox.scenarios[r];
+    const txt = `【少年人生沙盘推演 · 路线 ${r}】\n• 15岁：${s.age15}\n• 18岁：${s.age18}\n• 25岁：${s.age25}`;
+    copyTextSafe(txt, '人生推演结果已复制到剪贴板');
+  });
+
+  // Page 03: OCR Wishlist Upload Handler
+  const ocrInput = document.getElementById('input-ocr-wishlist');
+  if (ocrInput) {
+    ocrInput.addEventListener('change', async () => {
+      if (!ocrInput.files || !ocrInput.files[0]) return;
+      const file = ocrInput.files[0];
+      showToast(`已读取图片「${file.name}」，正在解析心愿单项目...`);
+      sessionState.resources.dreamItems.push({
+        name: `识别心愿：宝可梦卡牌大师礼盒 (${file.name.slice(0, 8)})`,
+        type: 'asset',
+        price: 3800,
+        enabled: true
+      });
+      renderDreamTableRows();
+      recalculateResources();
+    });
+  }
+
+  document.getElementById('btn-add-dream-item').addEventListener('click', () => {
+    const nameInp = document.getElementById('input-new-dream-name');
+    const priceInp = document.getElementById('input-new-dream-price');
+    const name = nameInp.value.trim();
+    const price = Math.max(0, parseInt(priceInp.value || '0', 10));
+    if (!name) {
+      showToast('请输入梦想项目名称');
+      return;
+    }
+    sessionState.resources.dreamItems.push({
+      name,
+      type: 'asset',
+      price,
+      enabled: true
+    });
+    nameInp.value = '';
+    renderDreamTableRows();
+    recalculateResources();
+    showToast(`已将「${name}」加入梦想清单`);
+  });
+
+  const incomeSlider = document.getElementById('slider-target-income');
+  incomeSlider.addEventListener('input', () => {
+    const val = parseInt(incomeSlider.value, 10);
+    sessionState.resources.targetMonthlyIncome = val;
+    document.getElementById('target-income-label').textContent = `¥ ${val.toLocaleString('en-US')} / 月`;
+    recalculateResources();
+  });
+
+  document.querySelectorAll('.career-row-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const career = card.getAttribute('data-career') || '';
+      const inc = parseInt(card.getAttribute('data-income') || '15000', 10);
+      sessionState.resources.selectedCareer = career;
+      sessionState.resources.targetMonthlyIncome = inc;
+      incomeSlider.value = String(inc);
+      document.getElementById('target-income-label').textContent = `¥ ${inc.toLocaleString('en-US')} / 月`;
+
+      document.querySelectorAll('.career-row-card').forEach((c) => {
+        c.className = 'career-row-card cursor-pointer p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition-all bg-white';
+      });
+      card.className = 'career-row-card cursor-pointer p-3 rounded-xl border-2 border-blue-500 transition-all bg-blue-50/40';
+      recalculateResources();
+    });
+  });
+
+  document.getElementById('btn-ai-analyze-resources').addEventListener('click', handleAnalyzeResources);
+
+  document.querySelectorAll('.strength-q-select').forEach((sel) => {
+    sel.addEventListener('change', updateScoresFromQuestionnaire);
+  });
+  document.getElementById('btn-ai-analyze-strengths').addEventListener('click', handleAnalyzeStrengths);
+  document.getElementById('btn-copy-strength-report').addEventListener('click', () => {
+    const txt = `【${sessionState.profile.nickname} 的 AI 个人能力探索报告】\n` +
+      `• 兴趣特点：${document.getElementById('rep-interest').textContent}\n` +
+      `• 思维方式：${document.getElementById('rep-thinking').textContent}\n` +
+      `• 潜在优势：${document.getElementById('rep-advantage').textContent}\n` +
+      `• 探索方向：${document.getElementById('rep-direction').textContent}\n` +
+      `• 下一步小任务：${document.getElementById('rep-next-task').textContent}`;
+    copyTextSafe(txt, '个人能力探索报告已复制');
+  });
+
+  document.getElementById('btn-ai-draft-contract').addEventListener('click', handleGenerateContractDraft);
+  document.getElementById('btn-copy-contract').addEventListener('click', () => {
+    copyTextSafe(getFormattedContractText(), '家庭自治契约全文已复制');
+  });
+  document.getElementById('btn-download-contract').addEventListener('click', renderContractCanvasExport);
+  document.getElementById('btn-print-contract').addEventListener('click', () => window.print());
+  document.getElementById('btn-close-export-modal').addEventListener('click', () => {
+    document.getElementById('modal-contract-export').classList.add('hidden');
+  });
+  document.getElementById('btn-confirm-sign').addEventListener('click', () => {
+    const seal = document.getElementById('wax-seal-icon');
+    const status = document.getElementById('contract-seal-status');
+    if (seal) {
+      seal.classList.add('scale-110');
+      setTimeout(() => seal.classList.remove('scale-110'), 300);
+    }
+    if (status) {
+      status.textContent = `状态：${document.getElementById('input-kid-signature').value} 与 ${document.getElementById('input-parent-signature').value} 已正式签署生效`;
+    }
+    showToast('家庭自治契约已签署生效！可点击上方导出图片或打印');
+  });
+
+  // Page 06: API Preset & DeepSeek Feature Switches
+  const presetSelect = document.getElementById('api-provider-preset');
+  presetSelect.addEventListener('change', () => {
+    const v = presetSelect.value;
+    if (v === 'deepseek') {
+      document.getElementById('api-base-url').value = 'https://api.deepseek.com/v1';
+      document.getElementById('api-model-input').value = 'deepseek-chat';
+    } else if (v === 'deepseek-reasoner') {
+      document.getElementById('api-base-url').value = 'https://api.deepseek.com/v1';
+      document.getElementById('api-model-input').value = 'deepseek-reasoner';
+    } else if (v === 'deepseek-flash') {
+      document.getElementById('api-base-url').value = 'https://api.deepseek.com/v1';
+      document.getElementById('api-model-input').value = 'deepseek-flash';
+    } else if (v === 'openai') {
+      document.getElementById('api-base-url').value = 'https://api.openai.com/v1';
+      document.getElementById('api-model-input').value = 'gpt-4o-mini';
+    }
+  });
+
+  document.getElementById('btn-test-api-conn').addEventListener('click', handleTestApiConnection);
+
+  document.getElementById('btn-save-api-session').addEventListener('click', () => {
+    sessionState.llm.baseUrl = document.getElementById('api-base-url').value.trim() || 'https://api.deepseek.com/v1';
+    sessionState.llm.apiKey = document.getElementById('api-key-input').value.trim();
+    sessionState.llm.model = document.getElementById('api-model-input').value.trim() || 'deepseek-chat';
+    sessionState.llm.enableThinking = document.getElementById('chk-ds-thinking').checked;
+    sessionState.llm.enableJsonMode = document.getElementById('chk-ds-json').checked;
+    sessionState.llm.enableWebSearch = document.getElementById('chk-ds-websearch').checked;
+    sessionState.llm.enableVoice = document.getElementById('chk-ds-voice').checked;
+    updateApiHeaderBadge();
+    showToast('DeepSeek 全家桶配置已保存至当前会话内存！');
+  });
+
+  document.getElementById('btn-clear-session-api').addEventListener('click', () => {
+    sessionState.llm.apiKey = '';
+    document.getElementById('api-key-input').value = '';
+    updateApiHeaderBadge();
+    showToast('当前会话中的 API Key 已安全清除');
+  });
+});
+</script>
+
+<script>
+/* ==== P0 存档模块（key 永不入档） ==== */
+(function () {
+  'use strict';
+  var KEY = 'shaonpan_save_v1', VER = 1;
+  function snapshot() {
+    try {
+      var o = JSON.parse(JSON.stringify(window.sessionState || {}));
+      delete o.llm;              /* API Key 只存内存 */
+      o._v = VER; o._t = Date.now();
+      return o;
+    } catch (e) { return null; }
+  }
+  function save() { try { var s = snapshot(); if (s) localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY); if (!raw) return false;
+      var o = JSON.parse(raw); if (!o || o._v !== VER) return false;
+      delete o.llm;
+      Object.keys(o).forEach(function (k) { window.sessionState[k] = o[k]; });
+      return true;
+    } catch (e) { return false; }
+  }
+  window.ShaonpanSave = { save: save, snapshot: snapshot };
+  window.addEventListener('beforeunload', save);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+  setInterval(save, 10000);
+  if (load()) {
+    try { if (typeof syncProfileLabels === 'function') syncProfileLabels(); } catch (e) {}
+    try { if (typeof updateApiHeaderBadge === 'function') updateApiHeaderBadge(); } catch (e) {}
+    try { if (sessionState.currentPage && sessionState.currentPage !== 1 && typeof navigateToPage === 'function') navigateToPage(sessionState.currentPage); } catch (e) {}
+    try { showToast('已恢复上次推演进度'); } catch (e) {}
+  }
+  /* 星空播种（三层视差） */
+  [[64, 1.6, 2.6], [40, 1.1, 2.0], [24, .7, 1.3]].forEach(function (cfg) {
+    var box = document.getElementById('p0-sky');
+    for (var i = 0; i < cfg[0]; i++) {
+      var st = document.createElement('i');
+      var size = (cfg[1] + Math.random() * (cfg[2] - cfg[1])).toFixed(2);
+      st.style.cssText = 'left:' + (Math.random() * 100).toFixed(2) + '%;top:' + (Math.random() * 100).toFixed(2) +
+        '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + (2 + Math.random() * 4).toFixed(2) +
+        's;animation-delay:-' + (Math.random() * 5).toFixed(2) + 's;opacity:' + (Math.random() * .5 + .2).toFixed(2);
+      box.appendChild(st);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

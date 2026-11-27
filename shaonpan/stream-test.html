@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>P0.5 · 真机流式复核页（微信内打开）</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100dvh; padding: 16px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0A1630; color: #E8F0FF;
+  }
+  h1 { font-size: 18px; margin: 4px 0 14px; }
+  .card {
+    background: rgba(15,28,58,.82); border: 1px solid rgba(116,176,250,.28);
+    border-radius: 14px; padding: 14px; margin-bottom: 14px;
+  }
+  label { display: block; font-size: 13px; color: #9DB8E8; margin: 10px 0 4px; }
+  input {
+    width: 100%; padding: 11px 12px; font-size: 15px; border-radius: 10px;
+    border: 1px solid #2A4A8F; background: rgba(8,16,38,.9); color: #E8F0FF;
+  }
+  button {
+    width: 100%; margin-top: 14px; padding: 14px; font-size: 16px; font-weight: 700;
+    color: #fff; background: #1D70F5; border: 0; border-radius: 12px;
+    min-height: 48px; /* 儿童触控目标 ≥48dp（方案红线第 8 条） */
+  }
+  button:disabled { background: #2A4A8F; }
+  #log {
+    margin-top: 14px; padding: 12px; min-height: 120px; max-height: 42dvh; overflow-y: auto;
+    background: rgba(8,16,38,.95); border: 1px solid #1E3A70; border-radius: 10px;
+    font-size: 13px; line-height: 1.65; white-space: pre-wrap; word-break: break-all;
+  }
+  .ok  { color: #34D399; }
+  .bad { color: #F87171; }
+  .dim { color: #7E9BC9; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:#1E3A70; color:#9DB8E8; margin-left:6px; }
+  #env { font-size: 12px; color: #9DB8E8; margin-bottom: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<h1>P0.5 · 真机流式复核页 <span class="pill">WeiXin / Safari</span></h1>
+<div id="env"></div>
+
+<div class="card">
+  <label for="key">DeepSeek API Key（仅存本页内存，刷新即失，不落盘不外传）</label>
+  <input id="key" type="password" placeholder="sk-..." autocomplete="off">
+  <button id="go">开始测试：流式 30 字 + 一次性 JSON</button>
+</div>
+
+<div id="log">点上面按钮开始。三项全绿 = LLM 直连路线放行。</div>
+
+<script>
+(function () {
+  'use strict';
+  var log = document.getElementById('log');
+  function line(html, cls) {
+    var div = document.createElement('div');
+    if (cls) div.className = cls;
+    div.innerHTML = html;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+  // 全局兜底：任何脚本错误都显示出来，绝不静默死
+  window.onerror = function (msg, src, lineNo) {
+    line('❌ 页面脚本错误：' + msg + '（行 ' + lineNo + '）——截图发回', 'bad');
+    return false;
+  };
+  line('✅ 脚本引擎就绪——填 Key 点按钮即可', 'dim');
+
+  // 环境侦测（一次全打出来）
+  var env = document.getElementById('env');
+  var ua = navigator.userAgent;
+  var isWeChat = /MicroMessenger/i.test(ua);
+  var wxVer = (ua.match(/MicroMessenger\/([\d.]+)/) || [])[1] || '';
+  function webglOK() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) { return false; }
+  }
+  env.innerHTML =
+    'UA 内核：' + (isWeChat ? '<b class="ok">微信 XWEB（版本 ' + wxVer + '）</b>' : '非微信浏览器（Chrome 也有效，终测建议微信内打开一次）') +
+    '<br>协议来源：' + location.protocol + '//' + location.host +
+    '<br>EventSource：' + (typeof EventSource !== 'undefined' ? '支持' : '不支持') +
+    '｜WebGL：' + (webglOK() ? '支持' : '不支持');
+  if (location.protocol === 'file:') {
+    line('⚠️ 当前是 file:// 本地打开——Origin 为 null，API 大概率被 CORS 拒。请用 http:// 局域网地址在手机上打开本页。', 'bad');
+  }
+
+  document.getElementById('key').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('go').click(); }
+  });
+  document.getElementById('go').addEventListener('click', async function () {
+    var key = document.getElementById('key').value.trim();
+    var btn = this;
+    if (!key) { line('先填 Key。', 'bad'); return; }
+    btn.disabled = true; btn.textContent = '测试中…';
+    log.textContent = '';
+
+    var base = 'https://api.deepseek.com/v1';
+    var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
+
+    // ── 测试①：流式 SSE，逐块吐字 ──────────────────────────
+    line('【测试①】stream:true 流式请求…', 'dim');
+    var t0 = Date.now(), firstChunkAt = 0, chunks = 0, text = '';
+    try {
+      var res = await fetch(base + '/chat/completions', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({
+          model: 'deepseek-chat',
+          stream: true,
+          max_tokens: 60,
+          messages: [
+            { role: 'system', content: '你是测试助手，只回复一句话。' },
+            { role: 'user', content: '用一句话夸夸小训练家，20字以内。' }
+          ]
+        })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + (await res.text()).slice(0, 120));
+      line('响应头 Content-Type: ' + (res.headers.get('content-type') || '(不可读，跨域头未暴露，正常)'), 'dim');
+
+      var reader = res.body.getReader();
+      var decoder = new TextDecoder();
+      var buf = '';
+      while (true) {
+        var r = await reader.read();
+        if (r.done) break;
+        if (!firstChunkAt) firstChunkAt = Date.now() - t0;
+        chunks++;
+        buf += decoder.decode(r.value, { stream: true });
+        // 解析 data: 行，取 content 增量实时上屏
+        var lines = buf.split('\n'); buf = lines.pop() || '';
+        for (var i = 0; i < lines.length; i++) {
+          var l = lines[i].trim();
+          if (l.indexOf('data:') !== 0) continue;
+          var payload = l.slice(5).trim();
+          if (!payload || payload === '[DONE]') continue;
+          try {
+            var delta = JSON.parse(payload).choices[0].delta || {};
+            if (delta.content) { text += delta.content; line('｜' + text, 'ok'); }
+          } catch (e) { /* 半包，下一轮拼接 */ }
+        }
+      }
+      if (chunks >= 3 && firstChunkAt < 8000) {
+        line('✅ 流式通过：' + chunks + ' 个数据块，首块 ' + firstChunkAt + 'ms——逐块吐字成立', 'ok');
+      } else if (chunks >= 1) {
+        line('⚠️ 弱通过：仅 ' + chunks + ' 块（可能被中间层攒包）。按方案降级：改一次性 JSON + 前端分步渲染', 'bad');
+      } else {
+        line('❌ 无数据块', 'bad');
+      }
+    } catch (e) {
+      line('❌ 流式失败：' + e.message + '——若含 CORS/Failed to fetch：微信内不通行，走降级方案', 'bad');
+    }
+
+    // ── 测试②：一次性 JSON mode（降级路线本身也要可用）─────
+    line('', 'dim');
+    line('【测试②】一次性请求 + json_object 模式…', 'dim');
+    var t1 = Date.now();
+    try {
+      var res2 = await fetch(base + '/chat/completions', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({
+          model: 'deepseek-chat',
+          max_tokens: 80,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: '请输出 json，格式 {"cheer":"20字以内夸奖"}' },
+            { role: 'user', content: '夸夸小训练家' }
+          ]
+        })
+      });
+      if (!res2.ok) throw new Error('HTTP ' + res2.status);
+      var data = await res2.json();
+      var j = JSON.parse(data.choices[0].message.content);
+      line('✅ JSON 通过（' + (Date.now() - t1) + 'ms）：' + (j.cheer || '(空)'), 'ok');
+    } catch (e) {
+      line('❌ JSON 失败：' + e.message, 'bad');
+    }
+
+    // ── 测试③：静态页面可达性自证 ──────────────────────────
+    line('', 'dim');
+    line('【测试③】本页可达性：' + location.protocol + '//' + location.host + ' ——截图此页回传即可', 'dim');
+
+    btn.disabled = false; btn.textContent = '再测一次';
+    line('', 'dim');
+    line('—— 完。三项结果截图发给林公子：①✅=流式可用 ②✅=降级可用 ③=托管地址实测 ——', 'dim');
+  });
+})();
+</script>
+</body>
+</html>

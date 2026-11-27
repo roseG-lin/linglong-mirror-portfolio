@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkBuddy × 电声营销 · AI 落地工作台</title>
+  <script src="./vendor/tailwind.js"></script>
+  <script src="./vendor/lucide.min.js"></script>
+  <script src="./data-bundle.js"></script>
+  <style>
+    :root {
+      --apple-bg: #F5F5F7;
+      --apple-card: #FFFFFF;
+      --apple-ink: #1D1D1F;
+      --apple-sub: #6E6E73;
+      --apple-hair: rgba(0, 0, 0, 0.08);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--apple-bg);
+      color: var(--apple-ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .gemini-text {
+      background: linear-gradient(120deg, #1A73E8 0%, #6366F1 52%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gemini-btn {
+      background: linear-gradient(135deg, #1A73E8 0%, #4F46E5 60%, #0284C7 100%);
+    }
+    .gemini-btn:hover {
+      filter: brightness(1.06);
+    }
+    .gemini-glow {
+      background:
+        radial-gradient(600px circle at 18% 0%, rgba(26, 115, 232, 0.09), transparent 60%),
+        radial-gradient(500px circle at 84% 10%, rgba(99, 102, 241, 0.08), transparent 55%),
+        #F5F5F7;
+    }
+    .apple-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--apple-hair);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="gemini-glow min-h-screen pb-20">
+
+  <!-- Apple Frosted Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-black/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Gemini-inspired 4-point sparkle -->
+        <div class="w-8 h-8 rounded-full gemini-btn flex items-center justify-center shadow-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C12.8 7.6 16.4 11.2 22 12C16.4 12.8 12.8 16.4 12 22C11.2 16.4 7.6 12.8 2 12C7.6 11.2 11.2 7.6 12 2Z" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm font-semibold tracking-tight text-[#1D1D1F] leading-none">WorkBuddy × 电声营销</div>
+          <div class="text-[11px] text-[#6E6E73] mt-0.5">AI 内部落地工作台 · 前后端同源确定性引擎</div>
+        </div>
+      </div>
+
+      <!-- Apple Segmented Pill Navigation -->
+      <nav class="hidden md:flex items-center bg-[#EBEBF0]/80 p-1 rounded-full shrink-0">
+        <button type="button" data-view="audit" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">多城结案核查 Skill</button>
+        <button type="button" data-view="kit" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">推广弹药包 · 防编造门禁</button>
+        <button type="button" data-view="roadmap" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">落地全景 · 30/60/90</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://www.remifei.cn/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/50 hover:text-[#1A73E8] transition shrink-0" title="林润基个人作品集">作品集 remifei.cn ↗</a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          零外网 · 数据同源可复演
+        </span>
+      </div>
+    </div>
+
+    <!-- Mobile Pill Nav -->
+    <div class="md:hidden px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button type="button" data-view="audit" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition">多城结案核查</button>
+      <button type="button" data-view="kit" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition">推广弹药包·门禁</button>
+      <button type="button" data-view="roadmap" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition">30/60/90 全景</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-8">
+
+    <!-- ==================== VIEW 1: MULTI-CITY AUDIT SKILL ==================== -->
+    <section id="view-audit" class="view-section space-y-7 fade-up">
+      <!-- Minimalist Hero -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#1A73E8] mb-2">
+            <span>WorkBuddy 自定义技能原型 v2</span>
+            <span class="text-slate-300">·</span>
+            <span class="font-mono text-[#6E6E73]">promo-closeout-auditor</span>
+            <span class="text-slate-300">·</span>
+            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#1A73E8] text-[11px]">5 城 30 行同源样例</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] leading-tight">
+            多城促销数据，<span class="gemini-text">一秒核查与结案</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[#6E6E73] mt-2 leading-relaxed">
+            告别命令行与手工合表。支持 5 城 30 行真实异构数据核查、中文非标准表头自动识别与一键脱敏视图，实时拦截行级异常与城市级作弊/偏离风险。
+          </p>
+          <p class="text-[11px] text-[#6E6E73] mt-2 leading-relaxed">
+            口径说明：本页规则引擎已与后端 <span class="font-mono">merge_and_audit.py</span> v2 对齐（含重复填报、照片合规、费用超标、客流冲突、高客单复核、空值/负数拦截及城市级 ROI 偏离/疑似做帐/连续低客流规则）。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-anon-toggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/40 shadow-xs transition">
+            <span>🔒 脱敏视图：关</span>
+          </button>
+
+          <label for="csv-upload-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:bg-slate-50 shadow-xs transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-[#1A73E8]"></i>
+            上传 CSV (支持中文表头)
+          </label>
+          <input id="csv-upload-input" type="file" accept=".csv" multiple class="hidden" />
+
+          <button id="btn-s5-toggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/40 hover:text-[#1A73E8] shadow-xs transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#6366F1]"></i>
+            <span>模拟 S5：成都 CD001 缺图</span>
+          </button>
+
+          <button id="btn-audit-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/5 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            还原样例
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Demo Presets (Same-source Backend Scenarios) -->
+      <div class="apple-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 text-xs text-[#6E6E73]">
+          <i data-lucide="layers" class="w-4 h-4 text-[#1A73E8] shrink-0"></i>
+          <span class="font-medium text-[#1D1D1F]">一键切换后端实战场景：</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-preset="default" class="audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium border transition">标准样例 · 5 城 30 行</button>
+          <button type="button" data-preset="cn" class="audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium border transition">试跑：华东中文异构表头 (t12 · 自动适配)</button>
+          <button type="button" data-preset="multi" class="audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium border transition">试跑：多品牌隔离 + 跨日连续低客流 (t09+t11)</button>
+        </div>
+      </div>
+
+      <!-- Schema Diagnostic / Exit 3 Guard Card -->
+      <div id="schema-diag-panel" class="hidden rounded-2xl p-4 border text-xs space-y-2.5"></div>
+
+      <!-- Anonymize Status Banner (Visible when enabled) -->
+      <div id="anon-status-banner" class="hidden rounded-2xl px-4 py-3 bg-indigo-50/90 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white font-semibold text-[11px]">🔒 脱敏视图已开启</span>
+          <span>门店名已单向 SHA-256 哈希掩码（首字***-4位短码），促销员仅保留姓氏，金额经确定性 ±3% 微扰动且重算汇总自洽（与后端 Python 输出逐分一致）。</span>
+        </div>
+        <span class="font-mono text-[11px] text-indigo-700">SHA-256 · 与后端 --anonymize 逐字同构</span>
+      </div>
+
+      <!-- 4 Apple KPI Cards -->
+      <div id="audit-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Main Split: Interactive Editable Table + Live Anomaly Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 cols: Live Editable Table -->
+        <div class="lg:col-span-7 apple-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-[#1D1D1F]">多城原始执行表（支持现场直接点改）</h2>
+              <p class="text-xs text-[#6E6E73] mt-0.5">点击「照片状态」循环切换 OK / BLURRY / MISSING；点击费用或删除行实时重算</p>
+            </div>
+            <span id="audit-source-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73]">5 城 30 行脱敏样例</span>
+            <div class="flex flex-wrap items-center gap-2 mt-1 sm:mt-0">
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-[#6E6E73] bg-[#F5F5F7] px-2.5 py-1 rounded-full">
+                <span>费用红线 ¥</span>
+                <input id="cost-limit-input" type="number" value="2500" min="500" max="10000" step="100" class="w-16 bg-white border border-black/10 rounded-md px-1.5 py-0.5 text-xs font-mono text-[#1D1D1F] focus:outline-none focus:border-[#1A73E8]" />
+              </label>
+              <button id="btn-toggle-add-row" type="button" class="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8] hover:bg-blue-100 transition">+ 现场录一条</button>
+            </div>
+          </div>
+
+          <div id="add-row-panel" class="hidden p-3.5 rounded-2xl bg-[#F5F5F7] border border-black/8 space-y-2.5">
+            <div class="text-xs font-semibold text-[#1D1D1F]">现场录入一条门店数据（支持多项目隔离与即时规则核查）</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+              <input id="add-project" type="text" placeholder="项目ID (DEFAULT)" value="DEFAULT" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <input id="add-city" type="text" placeholder="城市 (如 上海)" value="上海" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <input id="add-store-id" type="text" placeholder="门店号 (如 SH001)" value="SH001" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <input id="add-store-name" type="text" placeholder="门店名" value="静安嘉里快闪" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <input id="add-date" type="text" placeholder="日期 (YYYY-MM-DD)" value="2026-11-26" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <select id="add-photo" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10">
+                <option value="MISSING">照片: MISSING</option>
+                <option value="OK">照片: OK</option>
+                <option value="BLURRY">照片: BLURRY</option>
+              </select>
+              <input id="add-footfall" type="number" placeholder="客流" value="280" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <input id="add-sales" type="number" placeholder="销售额(元)" value="15600" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <input id="add-cost" type="number" placeholder="费用(元)" value="2800" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
+              <button id="btn-submit-add-row" type="button" class="gemini-btn text-white font-medium rounded-lg px-3 py-1.5 transition">加入并重算</button>
+            </div>
+          </div>
+
+          <!-- City & Anomaly Filter Pills -->
+          <div id="audit-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="overflow-x-auto max-h-[440px] overflow-y-auto -mx-2 px-2">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-white/95 backdrop-blur-xs z-10">
+                <tr class="border-b border-black/8 text-[#6E6E73]">
+                  <th class="py-2.5 pr-2 font-medium">城市/门店</th>
+                  <th class="py-2.5 px-2 font-medium text-right">客流</th>
+                  <th class="py-2.5 px-2 font-medium text-right">销售额</th>
+                  <th class="py-2.5 px-2 font-medium text-right">费用(红线<span id="cost-limit-th">2500</span>)</th>
+                  <th class="py-2.5 px-2 font-medium text-center">照片状态</th>
+                  <th class="py-2.5 pl-2 font-medium text-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body" class="divide-y divide-black/5">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- City Breakdown Mini Bars -->
+          <div class="pt-3 border-t border-black/5">
+            <div class="text-xs font-medium text-[#6E6E73] mb-3">分城市实时汇总（5 城确定性实算）</div>
+            <div id="audit-city-bars" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Anomaly Intercepts + Human Sign-off + Export -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
+                <h2 class="text-base font-semibold text-[#1D1D1F]">确定性异常拦截清单</h2>
+              </div>
+              <span id="anomaly-pill" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600">12 条待处理</span>
+            </div>
+            <div id="audit-anomaly-list" class="space-y-3 max-h-[430px] overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Human-in-the-loop Sign-off + Export -->
+          <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-[#1D1D1F]">需人工签字确认（AI 不替人承诺）</h3>
+              <span class="text-[11px] text-[#6E6E73]">发客户前必勾</span>
+            </div>
+            <div id="signoff-list" class="space-y-2 text-xs text-[#1D1D1F]">
+              <!-- Populated by JS -->
+            </div>
+            <div class="pt-2 flex flex-wrap items-center gap-2">
+              <button id="btn-export-md" type="button" class="flex-1 min-w-[130px] gemini-btn text-white text-xs font-medium py-2.5 px-3.5 rounded-full shadow-sm transition inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                导出结案初稿 (.md)
+              </button>
+              <button id="btn-export-csv" type="button" class="px-3.5 py-2.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition inline-flex items-center gap-1">
+                <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                导出清洗 CSV
+              </button>
+              <button id="btn-preview-md" type="button" class="px-3.5 py-2.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] transition">
+                预览全文
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PROMOTION KIT & ANTI-HALLUCINATION GATE ==================== -->
+    <section id="view-kit" class="view-section hidden space-y-7 fade-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6366F1] mb-2">
+            <span>WorkBuddy 落地第一公里</span>
+            <span class="text-slate-300">·</span>
+            <span class="font-mono text-[#6E6E73]">kit.py 确定性防编造引擎</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] leading-tight">
+            推广弹药包与<span class="gemini-text">防编造硬门禁</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[#6E6E73] mt-2 leading-relaxed">
+            输入官方文档逐字存档 + 业务条线工序，自动组装一页六件套推广物料。每条引用必须字面命中原文，AI 编造超 30% 系统直接拒稿。
+          </p>
+        </div>
+
+        <!-- Business Line Switcher -->
+        <div class="inline-flex bg-[#EBEBF0]/90 p-1 rounded-full self-start md:self-end shrink-0">
+          <button type="button" data-line="promo" class="line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">条线 1 · 体验式营销 (14 工序)</button>
+          <button type="button" data-line="hq" class="line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">条线 2 · 总部职能 (9 工序 · 零改码)</button>
+        </div>
+      </div>
+
+      <!-- Stress Test Selector Bar -->
+      <div class="apple-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#F5F5F7] flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5 text-[#1A73E8]"></i>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-[#1D1D1F]">现场红队压力测试（一键演示门禁不是摆设）</div>
+            <div class="text-xs text-[#6E6E73]">点击切换不同质量的上游 AI 拆解输入，观察规则引擎如何放行、净化或熔断拒稿</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-mode="clean" class="kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition">正常输入 · 0% 编造</button>
+          <button type="button" data-mode="mild" class="kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition">轻度编造 · 净化剔除</button>
+          <button type="button" data-mode="reject" class="kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition">重度编造 · 超30%拒稿 (Exit 5)</button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-2.5">
+        <button id="btn-open-skill-gen" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#6366F1]/50 hover:text-[#6366F1] shadow-xs transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#6366F1]"></i>
+          一键生成 SKILL.md 骨架 + 企微推广文案
+        </button>
+        <button id="btn-export-kit-md" type="button" class="gemini-btn text-white inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium shadow-sm transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          导出完整弹药包 (.md)
+        </button>
+      </div>
+
+      <!-- Gate Status Banner -->
+      <div id="kit-status-banner" class="rounded-3xl p-5 border transition">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Kit Content Container (Normal/Mild vs Reject Block Screen) -->
+      <div id="kit-main-body" class="space-y-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 30/60/90 ROADMAP & HONEST BOUNDARIES ==================== -->
+    <section id="view-roadmap" class="view-section hidden space-y-7 fade-up">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#0284C7] mb-2">
+          <span>商业洞察与落地路线</span>
+          <span class="text-slate-300">·</span>
+          <span class="text-[#6E6E73]">面向业务总监的一页汇报</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] leading-tight">
+          自有 AI 管一线，<span class="gemini-text">WorkBuddy 管办公室</span>
+        </h1>
+        <p class="text-sm sm:text-base text-[#6E6E73] mt-2 leading-relaxed">
+          基于电声股份（300805.SZ）2026 年三季报公开数据（营收 22.16 亿 +19.96%，归母净利 2,221 万 -33.87%，净利率约 1.00%；以公司正式披露口径为准），在 300+ 地级市、近 1400 个县域执行网络下，后端策划、多城合表与结案人效是直接影响利润的核心杠杆。
+        </p>
+      </div>
+
+      <!-- Architecture Complementary Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="apple-card rounded-3xl p-6 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">电声既有 AI 产品线</div>
+          <h2 class="text-lg font-semibold text-[#1D1D1F]">主攻：一线现场执行与督导</h2>
+          <p class="text-sm text-[#6E6E73] leading-relaxed">智能语音工牌、AI 活动及合规检查、AI 智能数据处理工作流、客服质检陪练——聚焦终端门店促销员与 300+ 城现场巡检采集。</p>
+        </div>
+        <div class="apple-card rounded-3xl p-6 space-y-3 border-[#1A73E8]/25">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-[#1A73E8]">本岗位 · WorkBuddy + RPA 靶区</div>
+          <h2 class="text-lg font-semibold text-[#1D1D1F]">主攻：办公室策划、多城合表与结案复用</h2>
+          <p class="text-sm text-[#6E6E73] leading-relaxed">承接一线产出的数据，依托自定义 Skill（多城审计 + Schema 异构表头自适应 + 确定性脱敏）、企微结果推送与资料库，将重复性表格合并与结案报告压缩至分钟级。</p>
+        </div>
+      </div>
+
+      <!-- 30 / 60 / 90 Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="apple-card rounded-3xl p-6 space-y-3">
+          <div class="text-xs font-mono font-semibold text-[#1A73E8]">DAY 01 — 30</div>
+          <h3 class="text-lg font-semibold text-[#1D1D1F]">单线打样 · 立基线</h3>
+          <ul class="text-sm text-[#6E6E73] space-y-2 list-disc pl-4">
+            <li>蹲点 1 条最忙的快消/零售线，用真实表头与 5 城 30 行多城审计范式校准技能包；</li>
+            <li>找 2 位种子骨干按 Day 1–5 试点剧本跑通「多城合表 + 异常核查」样板；</li>
+            <li>对接 WorkBuddy 企业版效能平台，立好活跃与采纳率基线。</li>
+          </ul>
+        </div>
+        <div class="apple-card rounded-3xl p-6 space-y-3">
+          <div class="text-xs font-mono font-semibold text-[#6366F1]">DAY 31 — 60</div>
+          <h3 class="text-lg font-semibold text-[#1D1D1F]">企微推送 · 跨线复制</h3>
+          <ul class="text-sm text-[#6E6E73] space-y-2 list-disc pl-4">
+            <li>沉淀高频卡点入 FAQ 预答库与团队资料库（经防编造逐字核对）；</li>
+            <li>结合定时任务与企微机器人结果推送，降低近 1400 县域协同阻力；</li>
+            <li>零改码复制到总部职能等第 2 条业务线。</li>
+          </ul>
+        </div>
+        <div class="apple-card rounded-3xl p-6 space-y-3">
+          <div class="text-xs font-mono font-semibold text-[#0284C7]">DAY 61 — 90</div>
+          <h3 class="text-lg font-semibold text-[#1D1D1F]">双轨 ROI · 规模沉淀</h3>
+          <ul class="text-sm text-[#6E6E73] space-y-2 list-disc pl-4">
+            <li>输出「后台活跃 + 业务产出采纳率 + 中位数省时」三层账本；</li>
+            <li>沉淀 3–5 个企业级高频 Skill 入公司技能市场；</li>
+            <li>形成可复制的跨部门推广 SOP 与季度降本复盘。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Verified vs Pending Capability Matrix + Front/Back Boundary (Doc 18) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="apple-card rounded-3xl p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[#1D1D1F]">WorkBuddy 能力诚实分级（不冒充装过企业版）</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-[#6E6E73]">入职第 1 周 8 问清</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-2">
+              <span class="font-bold text-emerald-700 shrink-0">✓ 已核实</span>
+              <span class="text-emerald-950/90 leading-relaxed">自定义技能上传（SKILL.md 格式）、腾讯乐享知识库连接器、定时任务结果推送企微机器人、默认权限 + 隔离沙箱 + 删除保护（个人版 5.3.8 已实操上传）。</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-amber-50/75 border border-amber-200/80 flex items-start gap-2">
+              <span class="font-bold text-amber-800 shrink-0">⚠ 待核对</span>
+              <span class="text-amber-950/90 leading-relaxed">企业版效能运营平台（使用率后台自动采集）、企微会话直接派活、DLP 敏感拦截与 AgentID 审计——公开文档未见逐字原文，入职首周与 IT 逐条核实开通档位。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-card rounded-3xl p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[#1D1D1F]">前场 AI × 后场 WorkBuddy × RPA 协同边界</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-50 text-[#1A73E8]">不越界抢盘子</span>
+          </div>
+          <div class="space-y-2 text-xs text-[#6E6E73] leading-relaxed">
+            <div class="p-2.5 rounded-xl bg-[#F5F5F7]"><strong class="text-[#1D1D1F]">① 一线采集（已有 AI）</strong>：智能语音工牌录音转写、AI 活动及合规检查输出初筛状态（OK / BLURRY / MISSING）。</div>
+            <div class="p-2.5 rounded-xl bg-[#F5F5F7]"><strong class="text-[#1D1D1F]">② 跨系统搬运（RPA 适用）</strong>：多城市 OA/考勤机/ERP 定时无人工干预机械导表与系统回填。</div>
+            <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/60"><strong class="text-[#1A73E8]">③ 办公室判断与交付（WorkBuddy 靶区）</strong>：承接前端与 RPA 导出的异构表格（CSV / XLSX），执行 Schema 适配、多城审计、推广弹药生成与结案汇报初稿。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest Boundaries -->
+      <div class="apple-card rounded-3xl p-6 space-y-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-[#6E6E73]"></i>
+          <h3 class="text-sm font-semibold text-[#1D1D1F]">诚实边界与数据声明</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#6E6E73] leading-relaxed">
+          <div><strong class="text-[#1D1D1F] block mb-1">公开资料推演</strong>所有业务工序（14 工序 / 9 工序）与 5 城 30 行促销样例表均为基于公开资料与行业通识构造的脱敏演示数据，非任何公司内部 SOP 或真实经营记录。</div>
+          <div><strong class="text-[#1D1D1F] block mb-1">官方规范封装</strong>技能包严格按 WorkBuddy 官方自定义 Skill 格式封装，待拿到贵司企业版租户后即可现场验证上传路径与企业版能力开通范围。</div>
+          <div><strong class="text-[#1D1D1F] block mb-1">人工最终签版</strong>AI 与规则引擎仅负责整理初稿与异常拦截；凡涉及费用扣减、对外报价与合规承诺，强制交由人工签字确认。</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Markdown Preview Modal -->
+  <div id="md-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden fade-up">
+      <div class="px-6 py-4 border-b border-black/5 flex items-center justify-between">
+        <div class="text-sm font-semibold text-[#1D1D1F]">结案报告初稿预览（closeout_draft_preview.md · 演示层）</div>
+        <button id="btn-close-md" type="button" class="p-1.5 rounded-full hover:bg-black/5 text-[#6E6E73] transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <pre id="md-preview-content" class="p-6 text-xs font-mono text-[#1D1D1F] bg-[#F5F5F7] overflow-y-auto whitespace-pre-wrap leading-relaxed"></pre>
+      <div class="px-6 py-3.5 border-t border-black/5 flex justify-end gap-2 bg-white">
+        <button id="btn-modal-download" type="button" class="gemini-btn text-white text-xs font-medium px-4 py-2 rounded-full transition">下载 Markdown 文件</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILL.md & WeCom Copy Modal -->
+  <div id="skill-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-up">
+      <div class="px-6 py-4 border-b border-black/5 flex items-center justify-between">
+        <div class="text-sm font-semibold text-[#1D1D1F]">v2 进阶产出：半成品 SKILL.md 骨架 + 企微群推广文案</div>
+        <button id="btn-close-skill-modal" type="button" class="p-1.5 rounded-full hover:bg-black/5 text-[#6E6E73] transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 bg-[#F5F5F7]">
+        <div class="bg-white rounded-2xl p-4 border border-black/8 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#1A73E8]">企业微信群推广短文案（直接发业务试点群）</span>
+            <button id="btn-copy-wecom" type="button" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8] hover:bg-blue-100 transition">一键复制文案</button>
+          </div>
+          <div id="wecom-copy-box" class="text-xs text-[#1D1D1F] leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-black/8 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#6366F1]">WorkBuddy 半成品 SKILL.md 骨架（可直接传技能市场）</span>
+            <button id="btn-download-skill-md" type="button" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-[#6366F1] hover:bg-indigo-100 transition">下载 SKILL.md</button>
+          </div>
+          <pre id="skill-md-box" class="text-[11px] font-mono text-[#1D1D1F] bg-[#F5F5F7] p-3.5 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-wrap" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<script>
+(function () {
+  const BUNDLE = window.WB_BUNDLE || {
+    meta: { citiesCount: 0, rowsCount: 0 },
+    initialRows: [],
+    kitData: { promo: { name: '数据加载异常', stats: {}, capabilities: [], matches: [], training: [], faqs: [], metrics: [], confirm: [], pilotPlaybook: [] }, hq: { name: '数据加载异常', stats: {}, capabilities: [], matches: [], training: [], faqs: [], metrics: [], confirm: [], pilotPlaybook: [] } },
+    docRules: []
+  };
+
+  function cloneInitialRows() {
+    return (BUNDLE.initialRows || []).map(r => Object.assign({}, r));
+  }
+
+  function cloneKitData() {
+    return JSON.parse(JSON.stringify(BUNDLE.kitData || {}));
+  }
+
+  const SIGNOFF_ITEMS = [
+    { id: 's1', text: '异常门店处置裁决（要求 24h 内补拍照片 / 或扣减对应执行费用）' },
+    { id: 's2', text: '对外结算口径确认（发客户前是否剔除重复填报与高客单异常行）' },
+    { id: 's3', text: '交付脱敏确认（是否隐藏驻店促销员姓名与内部采购单价）' }
+  ];
+
+  // 与后端 merge_and_audit.py 一致的 Schema 表头别名与关键词字典
+  const STANDARD_FIELDS = new Set([
+    'city', 'store_id', 'store_name', 'date', 'footfall',
+    'sales_amount', 'promo_cost', 'photo_proof', 'promoter', 'project_id'
+  ]);
+
+  const SCHEMA_EXACT_ALIASES = {
+    city: ['城市', '城市名', '大区', '大区城市', '所属城市', '所在城市', '区域', '地区', 'city_name'],
+    store_id: ['门店号', '门店编号', '门店编码', '店号', '店铺编号', '店铺编码', '网点编号', '终端编号', 'store_code', 'shop_id'],
+    store_name: ['店名', '门店名称', '门店名', '店铺名称', '商场名称', '商场点位', '点位名称', '门店点位', '点位', '终端名称', 'shop_name'],
+    date: ['日期', '执行日期', '活动日期', '填报日期', '上报日期', '统计日期', 'exec_date', 'report_date'],
+    footfall: ['客流', '进店客流', '进店人数', '进店人次', '人流量', '客流量', '进店客流量', 'visitors', 'traffic'],
+    sales_amount: ['销售额', '核销额', '核销销售额', '核销金额', '当日核销金额', '销售金额', '成交金额', '营业额', 'gmv', 'sales', 'revenue'],
+    promo_cost: ['费用', '执行费用', '活动费用', '活动执行费用', '促销费用', '成本', '花费', '支出', 'cost', 'budget', 'spend'],
+    photo_proof: ['照片', '巡检照片', '巡检照片状态', '现场照片', '照片状态', '合规照片', '拍照状态', '凭证照片', 'photo', 'photo_status'],
+    promoter: ['促销员', '导购', '驻店导购', '驻店促销员', '督导', '执行人', '员工姓名', 'promoter_name', 'staff'],
+    project_id: ['项目', '项目编号', '项目id', '品牌项目', '活动项目', '项目名称', 'project', 'campaign_id', 'project_code']
+  };
+
+  const SCHEMA_KEYWORDS = {
+    city: ['城市', '大区', '省市', '区域', 'city'],
+    store_id: ['门店编号', '门店编码', '门店号', '店铺编号', '店铺编码', '店号', 'store_id', 'storeid', '编码', '编号'],
+    store_name: ['门店名称', '门店名', '店铺名称', '商场点位', '点位', '商场', '店名', 'store_name', 'storename', 'shop_name'],
+    date: ['执行日期', '活动日期', '日期', 'date'],
+    footfall: ['进店人数', '进店人次', '进店客流', '客流', '人次', '人流', 'footfall', 'traffic'],
+    sales_amount: ['核销额', '核销金额', '销售额', '销售金额', '成交额', '营业额', '核销', '销售', 'gmv', 'sales', 'revenue'],
+    promo_cost: ['执行费用', '促销费用', '活动费用', '费用', '支出', '成本', 'cost', 'promo_cost', 'spend', 'budget'],
+    photo_proof: ['巡检照片', '现场照片', '照片状态', '照片', '拍照', 'photo', 'proof'],
+    promoter: ['驻店导购', '促销员', '导购', '督导', 'promoter', 'staff'],
+    project_id: ['品牌项目', '项目编号', '项目id', '项目', 'project', 'campaign']
+  };
+
+  const FAKE_CLAIMS = [
+    'WorkBuddy 支持直接替公司自动签署具法律效力的电子商业合同（官方原文无此表述）',
+    '内置全自动银行网银转账接口，可免审批直接给促销员发薪（官方原文无此表述）',
+    '支持绕过企业微信权限直接读取全员私人微信聊天记录（官方原文无此表述）',
+    '官方承诺安装后 7 天内保证企业净利润翻倍（官方原文无此表述）',
+    '自带线下摄像头人脸识别考勤硬件模块（官方原文无此表述）',
+    '支持无视 DLP 策略将脱敏前客户手机号直发公网模型（官方原文无此表述）',
+    '内置自动修改工商税务申报表并一键提交功能（官方原文无此表述）',
+    '可完全替代法务与项目经理自动对外出具正式结算报价单（官方原文无此表述）'
+  ];
+
+  const KIT_DATA = cloneKitData();
+  const DOC_RULES = BUNDLE.docRules || [];
+
+  let state = {
+    view: 'audit',
+    presetKey: 'default',
+    rows: cloneInitialRows(),
+    sourceLabel: `${BUNDLE.meta.citiesCount || 5} 城 ${BUNDLE.meta.rowsCount || 30} 行脱敏样例`,
+    schemaDiag: null,
+    s5Active: false,
+    anonymize: false,
+    filterKey: 'ALL',
+    signoffs: {},
+    costLimit: 2500,
+    kitLine: 'promo',
+    kitMode: 'clean',
+    kitTab: 'matrix',
+    selectedMatrixIdx: 0,
+    faqFeedback: null
+  };
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function toast(msg, type) {
+    const wrap = document.getElementById('toast-wrap');
+    while (wrap.children.length >= 2) {
+      wrap.firstElementChild.remove();
+    }
+    const el = document.createElement('div');
+    const cls = type === 'warn' ? 'bg-rose-600 text-white' : 'bg-[#1D1D1F] text-white';
+    el.className = `${cls} text-xs font-medium px-4 py-2.5 rounded-full shadow-lg fade-up`;
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s';
+      setTimeout(() => el.remove(), 250);
+    }, 2600);
+  }
+
+  // ==================== DETERMINISTIC ANONYMIZATION (SHA-256 · 与后端完全同构) ====================
+  const SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+
+  function sha256Bytes(str) {
+    const data = new TextEncoder().encode(str);
+    const bitLen = data.length * 8;
+    const padLen = ((data.length + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(padLen);
+    buf.set(data);
+    buf[data.length] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    const out = new Uint8Array(32);
+    const outView = new DataView(out.buffer);
+    [h0, h1, h2, h3, h4, h5, h6, h7].forEach((val, idx) => outView.setUint32(idx * 4, val, false));
+    return out;
+  }
+
+  function anonymizeStoreName(storeId, storeName) {
+    const raw = (storeName || '').trim();
+    const bytes = sha256Bytes(`${storeId}|${raw}`);
+    const digest = Array.from(bytes.slice(0, 2)).map(b => b.toString(16).padStart(2, '0')).join('');
+    if (!raw) return `未***-${digest}`;
+    return `${raw[0]}***-${digest}`;
+  }
+
+  function anonymizePromoter(promoter) {
+    const raw = (promoter || '').trim();
+    if (!raw || raw === '未填') return '未填';
+    return `${raw[0]}*`;
+  }
+
+  function roundHalfToEven2(v) {
+    // 精确解码 IEEE-754 float64 为有理数执行银行家舍入，与 Python round(x, 2) 零误差同构
+    if (!Number.isFinite(v) || v === 0) return 0;
+    const sign = v < 0 ? -1 : 1;
+    const a = Math.abs(v);
+    const ab = new ArrayBuffer(8);
+    const dv = new DataView(ab);
+    dv.setFloat64(0, a, false);
+    const bits = dv.getBigUint64(0, false);
+    const eRaw = Number((bits >> 52n) & 0x7ffn);
+    const mRaw = bits & ((1n << 52n) - 1n);
+    const m = eRaw === 0 ? mRaw : ((1n << 52n) | mRaw);
+    const shift = (eRaw === 0 ? -1022 : eRaw - 1023) - 52;
+    let num = m * 100n;
+    let den = 1n;
+    if (shift >= 0) num <<= BigInt(shift);
+    else den <<= BigInt(-shift);
+    const q = num / den;
+    const rem = num % den;
+    const twoRem = rem * 2n;
+    let r;
+    if (twoRem < den) r = q;
+    else if (twoRem > den) r = q + 1n;
+    else r = (q % 2n === 0n) ? q : (q + 1n);
+    return (sign * Number(r)) / 100;
+  }
+
+  function perturbAmount(value, seedKey) {
+    if (value === 0) return 0;
+    const bytes = sha256Bytes(`PROMO_ANON_V1|${seedKey}`);
+    let valBig = 0n;
+    for (let i = 0; i < 8; i++) {
+      valBig = (valBig << 8n) | BigInt(bytes[i]);
+    }
+    const offset = (Number(valBig % 6001n) - 3000) / 100000.0; // [-0.03000, +0.03000]
+    return roundHalfToEven2(value * (1 + offset));
+  }
+
+  function copyTextToClipboard(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast(okMsg)).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove(); toast(okMsg);
+      });
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); toast(okMsg);
+    }
+  }
+
+  function formatMoney(num) {
+    const rounded = Math.round(num * 100) / 100;
+    return rounded.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+  }
+
+  // ==================== VIEW SWITCHING ====================
+  function renderView() {
+    ['audit', 'kit', 'roadmap'].forEach(v => {
+      document.getElementById(`view-${v}`).classList.toggle('hidden', state.view !== v);
+    });
+    document.querySelectorAll('.nav-pill').forEach(btn => {
+      const active = btn.dataset.view === state.view;
+      btn.className = active
+        ? 'nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] shadow-xs transition'
+        : 'nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition';
+    });
+    document.querySelectorAll('.nav-pill-m').forEach(btn => {
+      const active = btn.dataset.view === state.view;
+      btn.className = active
+        ? 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white transition'
+        : 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EBEBF0] text-[#6E6E73] transition';
+    });
+  }
+
+  document.querySelectorAll('.nav-pill, .nav-pill-m').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.view;
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ==================== VIEW 1: AUDIT ENGINE (v2 ALIGNED) ====================
+  function parseNumberField(rawVal, fieldName, rowRef, rowAnomalies, anonymize) {
+    if (typeof rawVal === 'number') {
+      if (Number.isNaN(rawVal)) {
+        rowAnomalies.push({ tag: '非法数值', tone: 'rose', text: `[${rowRef}] 字段 \`${fieldName}\` 非法数值，已按 0 处理` });
+        return 0;
+      }
+      if (rawVal < 0) {
+        const valText = anonymize && (fieldName === 'sales_amount' || fieldName === 'promo_cost') ? '[已脱敏]' : String(rawVal);
+        rowAnomalies.push({ tag: '负数异常', tone: 'rose', text: `[${rowRef}] 字段 \`${fieldName}\` 出现负数 ${valText}，疑似录入错误` });
+      }
+      return rawVal;
+    }
+    const raw = String(rawVal == null ? '' : rawVal).trim();
+    if (raw === '') {
+      rowAnomalies.push({ tag: '空值缺失', tone: 'amber', text: `[${rowRef}] 字段 \`${fieldName}\` 为空值，已按 0 处理，需督导补录` });
+      return 0;
+    }
+    const num = Number(raw);
+    if (Number.isNaN(num)) {
+      rowAnomalies.push({ tag: '非法数值', tone: 'rose', text: `[${rowRef}] 字段 \`${fieldName}\` 非法数值 \`${raw}\`，已按 0 处理` });
+      return 0;
+    }
+    if (num < 0) {
+      const valText = anonymize && (fieldName === 'sales_amount' || fieldName === 'promo_cost') ? '[已脱敏]' : `\`${num}\``;
+      rowAnomalies.push({ tag: '负数异常', tone: 'rose', text: `[${rowRef}] 字段 \`${fieldName}\` 出现负数 ${valText}，疑似录入错误` });
+    }
+    return num;
+  }
+
+  function runDeterministicAudit(rows) {
+    const seen = {};
+    const rowAnomalies = [];
+    const cityAnomalies = [];
+    const rawByCity = {};
+    const anonByCity = {};
+    const cityCosts = {};
+    const storeDateSeries = {};
+    const rowHasAnomaly = rows.map(() => false);
+    const displayRows = [];
+    const limit = Number(state.costLimit) || 2500;
+    const anon = state.anonymize;
+
+    rows.forEach((r, idx) => {
+      const projectId = (r.project_id || 'DEFAULT').trim() || 'DEFAULT';
+      const city = (r.city || '未知城市').trim();
+      const storeId = (r.store_id || '').trim();
+      const storeName = (r.store_name || '').trim();
+      const dateStr = (r.date || '').trim();
+      const photo = (r.photo || '').trim().toUpperCase();
+      const promoter = (r.promoter || '未填').trim();
+
+      const dispStoreName = anon ? anonymizeStoreName(storeId, storeName) : storeName;
+      const dispPromoter = anon ? anonymizePromoter(promoter) : promoter;
+      const prefix = projectId !== 'DEFAULT' ? `[${projectId}] ` : '';
+      const rowRef = `${r.file}:L${r.line || idx + 2} | ${prefix}${city}-${storeId}(${dispStoreName})`;
+
+      const beforeCount = rowAnomalies.length;
+
+      // 1. 重复填报拦截（支持 project_id）
+      if (storeId && dateStr) {
+        const dedupKey = `${projectId}||${storeId}||${dateStr}`;
+        if (seen[dedupKey]) {
+          rowAnomalies.push({
+            tag: '重复填报',
+            tone: 'rose',
+            text: `[${rowRef}] 重复填报拦截：与 \`${seen[dedupKey]}\` 存在相同门店+日期记录`
+          });
+        } else {
+          seen[dedupKey] = `${r.file}:L${r.line || idx + 2}`;
+        }
+      }
+
+      // 2. 数值解析与空值/负数/非法数值拦截（基于原始真实值）
+      const footfall = parseNumberField(r.raw_footfall !== undefined ? r.raw_footfall : r.footfall, 'footfall', rowRef, rowAnomalies, anon);
+      const sales = parseNumberField(r.raw_sales !== undefined ? r.raw_sales : r.sales, 'sales_amount', rowRef, rowAnomalies, anon);
+      const cost = parseNumberField(r.raw_cost !== undefined ? r.raw_cost : r.cost, 'promo_cost', rowRef, rowAnomalies, anon);
+
+      // 3. 巡检照片合规拦截
+      if (photo !== 'OK') {
+        rowAnomalies.push({
+          tag: '照片合规',
+          tone: 'amber',
+          text: `[${rowRef}] 合规照片异常：当前状态 \`${photo || 'EMPTY'}\`（促销员：${dispPromoter}），需 24h 内补拍`
+        });
+      }
+
+      // 4. 费用超标预警
+      if (cost > limit) {
+        rowAnomalies.push({
+          tag: '费用超标',
+          tone: 'rose',
+          text: anon
+            ? `[${rowRef}] 费用超标预警：执行费用 [已脱敏]（原值超过单店红线 ${limit.toFixed(2)} 元）`
+            : `[${rowRef}] 费用超标预警：执行费用 ${cost.toFixed(2)} 元超过单店红线 ${limit.toFixed(2)} 元`
+        });
+      }
+
+      // 5. 客流与销售额逻辑冲突 & 高客单复核
+      if (sales > 0 && footfall === 0) {
+        rowAnomalies.push({
+          tag: '逻辑冲突',
+          tone: 'purple',
+          text: anon
+            ? `[${rowRef}] 逻辑冲突：销售额 [已脱敏]（>0）但进店客流为 0，疑似漏填客流或刷单`
+            : `[${rowRef}] 逻辑冲突：销售额 ${sales.toFixed(2)} 元但进店客流为 0，疑似漏填客流或刷单`
+        });
+      } else if (footfall > 0 && (sales / footfall) > 500) {
+        rowAnomalies.push({
+          tag: '高客单复核',
+          tone: 'blue',
+          text: anon
+            ? `[${rowRef}] 高客单复核提醒：单客产值 [已脱敏]（>500 元偏高），请核对是否误填整月数据`
+            : `[${rowRef}] 高客单复核提醒：单客产值 ${(sales / footfall).toFixed(1)} 元偏高，请核对是否误填整月数据`
+        });
+      }
+
+      if (rowAnomalies.length > beforeCount) {
+        rowHasAnomaly[idx] = true;
+      }
+
+      // 记录跨日客流序列（去重同日重报）
+      if (storeId && dateStr) {
+        const seriesKey = `${projectId}||${storeId}`;
+        if (!storeDateSeries[seriesKey]) storeDateSeries[seriesKey] = {};
+        if (!storeDateSeries[seriesKey][dateStr]) {
+          storeDateSeries[seriesKey][dateStr] = { footfall, city, dispStoreName, projectId, storeId };
+        }
+      }
+
+      // 累加原始与脱敏汇总
+      if (!rawByCity[city]) rawByCity[city] = { records: 0, footfall: 0, sales: 0, cost: 0, photoOk: 0 };
+      if (!anonByCity[city]) anonByCity[city] = { records: 0, footfall: 0, sales: 0, cost: 0, photoOk: 0 };
+      if (!cityCosts[city]) cityCosts[city] = [];
+
+      rawByCity[city].records += 1;
+      rawByCity[city].footfall += footfall;
+      rawByCity[city].sales += sales;
+      rawByCity[city].cost += cost;
+      if (photo === 'OK') rawByCity[city].photoOk += 1;
+      cityCosts[city].push(cost);
+
+      const dispSales = anon ? perturbAmount(sales, `sales|${projectId}|${storeId}|${dateStr}`) : sales;
+      const dispCost = anon ? perturbAmount(cost, `cost|${projectId}|${storeId}|${dateStr}`) : cost;
+      anonByCity[city].records += 1;
+      anonByCity[city].footfall += footfall;
+      anonByCity[city].sales = Math.round((anonByCity[city].sales + dispSales) * 100) / 100;
+      anonByCity[city].cost = Math.round((anonByCity[city].cost + dispCost) * 100) / 100;
+      if (photo === 'OK') anonByCity[city].photoOk += 1;
+
+      const rowTags = rowAnomalies.slice(beforeCount).map(a => a.tag);
+      displayRows.push({
+        origIdx: idx,
+        projectId,
+        city,
+        storeId,
+        dispStoreName,
+        dispPromoter,
+        dateStr,
+        footfall,
+        dispSales,
+        dispCost,
+        rawCost: cost,
+        photo: photo || 'EMPTY',
+        hasAnomaly: rowHasAnomaly[idx],
+        rowTags,
+        sourceRef: `${r.file}:L${r.line || idx + 2}`
+      });
+    });
+
+    // 规则 6：时序异常（跨日连续低客流 <20）
+    Object.keys(storeDateSeries).sort().forEach(seriesKey => {
+      const dateMap = storeDateSeries[seriesKey];
+      const dates = Object.keys(dateMap).sort();
+      if (dates.length < 2) return;
+      let streak = [];
+      let triggered = false;
+      for (const d of dates) {
+        const entry = dateMap[d];
+        if (entry.footfall < 20) {
+          streak.push(Object.assign({ date: d }, entry));
+        } else {
+          if (streak.length >= 2) {
+            triggered = true;
+            break;
+          }
+          streak = [];
+        }
+      }
+      if (streak.length >= 2) triggered = true;
+      if (triggered) {
+        const first = streak[0];
+        const prefix = first.projectId !== 'DEFAULT' ? `[${first.projectId}] ` : '';
+        const datesText = streak.map(s => s.date).join(' -> ');
+        const ffText = streak.map(s => (Number.isInteger(s.footfall) ? String(s.footfall) : s.footfall.toFixed(1))).join(' -> ');
+        cityAnomalies.push({
+          tag: '连续低客流',
+          tone: 'amber',
+          text: `[时序预警 | ${prefix}${first.city}-${first.storeId}(${first.dispStoreName})] 连续 ${streak.length} 个执行日客流低于 20（日期：${datesText}，客流：${ffText}），需核查门店运营或客流统计故障`
+        });
+      }
+    });
+
+    // 规则 7：城市级 ROI 偏离全局均值 ±50%
+    const rawTotalSales = Object.values(rawByCity).reduce((s, c) => s + c.sales, 0);
+    const rawTotalCost = Object.values(rawByCity).reduce((s, c) => s + c.cost, 0);
+    const rawOverallRoi = rawTotalCost > 0 ? rawTotalSales / rawTotalCost : 0;
+    const validRoiCities = Object.keys(rawByCity).filter(c => rawByCity[c].cost > 0).sort();
+
+    const anonTotalSales = Object.values(anonByCity).reduce((s, c) => s + c.sales, 0);
+    const anonTotalCost = Object.values(anonByCity).reduce((s, c) => s + c.cost, 0);
+    const anonOverallRoi = anonTotalCost > 0 ? anonTotalSales / anonTotalCost : 0;
+
+    if (rawOverallRoi > 0 && validRoiCities.length >= 2) {
+      validRoiCities.forEach(city => {
+        const st = rawByCity[city];
+        const cRoi = st.sales / st.cost;
+        if (cRoi < rawOverallRoi * 0.5 || cRoi > rawOverallRoi * 1.5) {
+          if (anon && anonByCity[city].cost > 0 && anonOverallRoi > 0) {
+            const aSt = anonByCity[city];
+            const aRoi = aSt.sales / aSt.cost;
+            const aDiff = ((aRoi - anonOverallRoi) / anonOverallRoi) * 100;
+            cityAnomalies.push({
+              tag: 'ROI 偏离',
+              tone: 'rose',
+              text: `[城市汇总 | ${city}] 城市级 ROI 偏离预警：该城 ROI 为 ${aRoi.toFixed(2)}，全局均值 ${anonOverallRoi.toFixed(2)}（偏离 ${aDiff >= 0 ? '+' : ''}${aDiff.toFixed(1)}%，超 ±50% 阈值，已按脱敏口径重算）`
+            });
+          } else {
+            const diffPct = ((cRoi - rawOverallRoi) / rawOverallRoi) * 100;
+            cityAnomalies.push({
+              tag: 'ROI 偏离',
+              tone: 'rose',
+              text: `[城市汇总 | ${city}] 城市级 ROI 偏离预警：该城 ROI 为 ${cRoi.toFixed(2)}，全局均值 ${rawOverallRoi.toFixed(2)}（偏离 ${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%，超 ±50% 阈值），需核查费用或销售归集口径`
+            });
+          }
+        }
+      });
+    }
+
+    // 规则 8：单城费用 ≥80% 落在红线 90%~100% 区间（疑似做帐预警）
+    const lowBound = limit * 0.9;
+    Object.keys(cityCosts).sort().forEach(city => {
+      const costs = cityCosts[city];
+      const records = costs.length;
+      if (records >= 3) {
+        const nearLimitCount = costs.filter(c => c >= lowBound && c <= limit).length;
+        const ratio = nearLimitCount / records;
+        if (ratio >= 0.8) {
+          cityAnomalies.push({
+            tag: '疑似做帐',
+            tone: 'purple',
+            text: `[城市汇总 | ${city}] 费用分布异常（疑似统一做帐预警）：${nearLimitCount}/${records} 条（${(ratio * 100).toFixed(1)}%）单店费用集中在红线 90%~100% 区间（${lowBound.toFixed(2)}~${limit.toFixed(2)} 元），疑似贴线凑单报销`
+          });
+        }
+      }
+    });
+
+    const outByCity = anon ? anonByCity : rawByCity;
+    const totalFootfall = Object.values(outByCity).reduce((s, c) => s + c.footfall, 0);
+    const totalSales = Math.round(Object.values(outByCity).reduce((s, c) => s + c.sales, 0) * 100) / 100;
+    const totalCost = Math.round(Object.values(outByCity).reduce((s, c) => s + c.cost, 0) * 100) / 100;
+    const totalPhotoOk = Object.values(outByCity).reduce((s, c) => s + c.photoOk, 0);
+    const roi = totalCost > 0 ? (totalSales / totalCost).toFixed(2) : '0.00';
+    const photoPct = rows.length > 0 ? ((totalPhotoOk / rows.length) * 100).toFixed(1) : '0.0';
+    const allAnomalies = rowAnomalies.concat(cityAnomalies);
+
+    return {
+      totalFootfall,
+      totalSales,
+      totalCost,
+      roi,
+      photoPct,
+      anomalies: allAnomalies,
+      rowAnomalies,
+      cityAnomalies,
+      byCity: outByCity,
+      displayRows,
+      anomalyRowCount: rowHasAnomaly.filter(Boolean).length
+    };
+  }
+
+  function renderSchemaDiagCard() {
+    const panel = document.getElementById('schema-diag-panel');
+    if (!panel) return;
+    const diag = state.schemaDiag;
+    if (!diag) {
+      panel.classList.add('hidden');
+      panel.innerHTML = '';
+      return;
+    }
+    panel.classList.remove('hidden');
+    if (diag.errorMsg) {
+      panel.className = 'rounded-2xl p-4 border border-rose-300 bg-rose-50/90 text-xs space-y-2';
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 font-semibold text-rose-900">
+            <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[11px]">EXIT 3 · 缺必填列拦截</span>
+            <span>${escapeHtml(diag.errorMsg)}</span>
+          </div>
+          <button type="button" id="btn-close-schema-diag" class="text-rose-700 hover:text-rose-950 font-medium">收起</button>
+        </div>
+        <div class="text-rose-800">为守住确定性边界，缺少必填字段时不猜测、不补造数据。请检查 CSV 表头或配合 <span class="font-mono">--field-map</span> 映射后重试。</div>
+      `;
+    } else {
+      panel.className = 'rounded-2xl p-4 border border-blue-200 bg-blue-50/80 text-xs space-y-2.5';
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-[#1A73E8] text-white font-mono text-[11px]">U1 Schema 自动识别</span>
+            <span class="font-semibold text-[#1D1D1F]">来源「${escapeHtml(diag.fileLabel)}」：自动完成 ${diag.adaptedItems.length} 个异构表头映射（对齐后端 <span class="font-mono">--check-schema</span>）</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-dl-fieldmap" class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[#1A73E8] font-medium hover:bg-blue-50 transition">下载 field_map.json</button>
+            <button type="button" id="btn-close-schema-diag" class="text-[#6E6E73] hover:text-[#1D1D1F] font-medium">收起</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${diag.adaptedItems.map(it => `<span class="px-2.5 py-1 rounded-lg bg-white border border-black/8 font-mono text-[11px] text-[#1D1D1F]">“${escapeHtml(it.source)}” → <strong class="text-[#1A73E8]">${escapeHtml(it.target)}</strong> <span class="text-[#6E6E73]">[${escapeHtml(it.reason)}]</span></span>`).join('')}
+        </div>
+      `;
+      const dlBtn = document.getElementById('btn-dl-fieldmap');
+      if (dlBtn) {
+        dlBtn.addEventListener('click', () => {
+          downloadTextFile('suggested_field_map.json', JSON.stringify(diag.fieldMap, null, 2));
+          toast('已导出 suggested_field_map.json（可直接喂给后端 --field-map）');
+        });
+      }
+    }
+    const closeBtn = document.getElementById('btn-close-schema-diag');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        state.schemaDiag = null;
+        renderSchemaDiagCard();
+      });
+    }
+  }
+
+  function renderAudit() {
+    const res = runDeterministicAudit(state.rows);
+    document.getElementById('audit-source-badge').textContent = state.sourceLabel;
+
+    document.querySelectorAll('.audit-preset-btn').forEach(btn => {
+      const active = btn.dataset.preset === state.presetKey;
+      btn.className = active
+        ? 'audit-preset-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1D1D1F] text-white border border-[#1D1D1F] transition'
+        : 'audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#6E6E73] border border-black/10 hover:text-[#1D1D1F] transition';
+    });
+    renderSchemaDiagCard();
+
+    // Anon button & banner
+    const anonBtn = document.getElementById('btn-anon-toggle');
+    const anonBanner = document.getElementById('anon-status-banner');
+    if (state.anonymize) {
+      anonBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-xs transition';
+      anonBtn.innerHTML = '<span>🔒 脱敏视图：开</span>';
+      anonBanner.classList.remove('hidden');
+    } else {
+      anonBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/40 shadow-xs transition';
+      anonBtn.innerHTML = '<span>🔒 脱敏视图：关</span>';
+      anonBanner.classList.add('hidden');
+    }
+
+    // KPI Cards
+    const anomColor = res.anomalies.length === 0 ? 'text-emerald-600' : 'text-rose-600';
+    document.getElementById('audit-kpi-grid').innerHTML = `
+      <div class="apple-card rounded-3xl p-5">
+        <div class="text-xs font-medium text-[#6E6E73]">合并门店记录</div>
+        <div class="text-3xl font-semibold tracking-tight tabular text-[#1D1D1F] mt-1.5">${state.rows.length}</div>
+        <div class="text-xs text-[#6E6E73] mt-1">覆盖 ${Object.keys(res.byCity).length} 个城市 · 客流 ${res.totalFootfall.toLocaleString()}</div>
+      </div>
+      <div class="apple-card rounded-3xl p-5">
+        <div class="text-xs font-medium text-[#6E6E73]">累计核销销售额${state.anonymize ? ' (脱敏微扰)' : ''}</div>
+        <div class="text-3xl font-semibold tracking-tight tabular text-[#1A73E8] mt-1.5">¥${formatMoney(res.totalSales)}</div>
+        <div class="text-xs text-[#6E6E73] mt-1">费销比 ROI ${res.roi}</div>
+      </div>
+      <div class="apple-card rounded-3xl p-5">
+        <div class="text-xs font-medium text-[#6E6E73]">现场照片合规率</div>
+        <div class="text-3xl font-semibold tracking-tight tabular ${Number(res.photoPct) === 100 ? 'text-emerald-600' : 'text-amber-600'} mt-1.5">${res.photoPct}%</div>
+        <div class="text-xs text-[#6E6E73] mt-1">点击表格照片徽章可改状态</div>
+      </div>
+      <div class="apple-card rounded-3xl p-5">
+        <div class="text-xs font-medium text-[#6E6E73]">拦截异常条目</div>
+        <div class="text-3xl font-semibold tracking-tight tabular ${anomColor} mt-1.5">${res.anomalies.length}</div>
+        <div class="text-xs text-[#6E6E73] mt-1">${res.anomalies.length === 0 ? '已全部清零，可签版' : `行级 ${res.rowAnomalies.length} 条 + 城市/跨日 ${res.cityAnomalies.length} 条`}</div>
+      </div>
+    `;
+
+    // Filter Bar (All / Anomaly Only / Cities)
+    const cityNames = Object.keys(res.byCity);
+    if (state.filterKey !== 'ALL' && state.filterKey !== 'ANOMALY' && !res.byCity[state.filterKey]) {
+      state.filterKey = 'ALL';
+    }
+    const filterItems = [
+      { key: 'ALL', label: `全部 ${state.rows.length}` },
+      { key: 'ANOMALY', label: `仅异常行 ${res.anomalyRowCount}` },
+      ...cityNames.map(c => ({ key: c, label: `${c} ${res.byCity[c].records}` }))
+    ];
+    const filterBar = document.getElementById('audit-filter-bar');
+    filterBar.innerHTML = filterItems.map(it => {
+      const active = state.filterKey === it.key;
+      const cls = active
+        ? (it.key === 'ANOMALY' ? 'bg-rose-600 text-white' : 'bg-[#1D1D1F] text-white')
+        : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]';
+      return `<button type="button" data-filter="${escapeHtml(it.key)}" class="audit-filter-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition ${cls}">${escapeHtml(it.label)}</button>`;
+    }).join('');
+
+    filterBar.querySelectorAll('.audit-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filterKey = btn.dataset.filter;
+        renderAudit();
+      });
+    });
+
+    // Filtered Table Body
+    const filteredRows = res.displayRows.filter(dr => {
+      if (state.filterKey === 'ALL') return true;
+      if (state.filterKey === 'ANOMALY') return dr.hasAnomaly;
+      return dr.city === state.filterKey;
+    });
+
+    const tbody = document.getElementById('audit-table-body');
+    const limitVal = Number(state.costLimit) || 2500;
+    if (filteredRows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-[#6E6E73]">当前筛选条件下无匹配门店记录</td></tr>`;
+    } else {
+      tbody.innerHTML = filteredRows.map(dr => {
+        const idx = dr.origIdx;
+        const photoCls = dr.photo === 'OK'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : dr.photo === 'BLURRY'
+            ? 'bg-amber-50 text-amber-700 border-amber-200'
+            : 'bg-rose-50 text-rose-700 border-rose-200';
+        const costCls = dr.rawCost > limitVal ? 'text-rose-600 font-semibold' : 'text-[#1D1D1F]';
+        const rowHighlight = dr.hasAnomaly ? 'bg-rose-50/25 hover:bg-rose-50/45' : 'hover:bg-[#F5F5F7]/70';
+        return `
+          <tr class="${rowHighlight} transition">
+            <td class="py-2.5 pr-2">
+              <div class="font-medium text-[#1D1D1F] flex flex-wrap items-center gap-1.5">
+                <span>${escapeHtml(dr.city)} · ${escapeHtml(dr.storeId)}</span>
+                ${dr.projectId !== 'DEFAULT' ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-mono border border-indigo-200/70">${escapeHtml(dr.projectId)}</span>` : ''}
+                ${dr.hasAnomaly ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" title="存在异常"></span>' : ''}
+              </div>
+              <div class="text-[11px] text-[#6E6E73]">${escapeHtml(dr.dispStoreName)} · ${escapeHtml(dr.dispPromoter)}${dr.dateStr ? ` · ${escapeHtml(dr.dateStr)}` : ''}</div>
+            </td>
+            <td class="py-2.5 px-2 text-right tabular ${dr.footfall <= 0 ? 'text-rose-600 font-semibold' : 'text-[#1D1D1F]'}">${dr.footfall}</td>
+            <td class="py-2.5 px-2 text-right tabular text-[#1D1D1F]">¥${formatMoney(dr.dispSales)}</td>
+            <td class="py-2.5 px-2 text-right tabular ${costCls}">
+              <button type="button" data-cost-idx="${idx}" class="cost-toggle-btn underline decoration-dotted hover:text-[#1A73E8] transition" title="点击在超标/正常费用间切换">¥${formatMoney(dr.dispCost)}</button>
+            </td>
+            <td class="py-2.5 px-2 text-center">
+              <button type="button" data-photo-idx="${idx}" class="photo-toggle-btn px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border transition ${photoCls}">${escapeHtml(dr.photo)}</button>
+            </td>
+            <td class="py-2.5 pl-2 text-right">
+              <button type="button" data-del-idx="${idx}" class="del-row-btn text-[#6E6E73] hover:text-rose-600 transition p-1" title="删除此行">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    tbody.querySelectorAll('.photo-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.photoIdx);
+        const order = ['OK', 'MISSING', 'BLURRY'];
+        const cur = order.indexOf(state.rows[i].photo);
+        state.rows[i].photo = order[(cur + 1) % order.length];
+        renderAudit();
+      });
+    });
+
+    tbody.querySelectorAll('.cost-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.costIdx);
+        const lim = Number(state.costLimit) || 2500;
+        state.rows[i].cost = state.rows[i].cost > lim ? Math.max(500, lim - 300) : lim + 400;
+        delete state.rows[i].raw_cost;
+        renderAudit();
+      });
+    });
+
+    tbody.querySelectorAll('.del-row-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.delIdx);
+        const removed = state.rows.splice(i, 1)[0];
+        toast(`已移除 ${removed.city}-${removed.store_id} 记录`);
+        renderAudit();
+      });
+    });
+
+    // City Breakdown Cards (5 cities)
+    const cityKeys = Object.keys(res.byCity);
+    document.getElementById('audit-city-bars').innerHTML = cityKeys.map(city => {
+      const c = res.byCity[city];
+      const cRoi = c.cost > 0 ? (c.sales / c.cost).toFixed(2) : '0.00';
+      const cPhoto = c.records > 0 ? Math.round((c.photoOk / c.records) * 100) : 0;
+      const isLowRoi = Number(res.roi) > 0 && c.cost > 0 && ((c.sales / c.cost) < Number(res.roi) * 0.5 || (c.sales / c.cost) > Number(res.roi) * 1.5);
+      return `
+        <div class="p-3 rounded-2xl ${isLowRoi ? 'bg-rose-50/70 border border-rose-200/70' : 'bg-[#F5F5F7]'} space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#1D1D1F]">${escapeHtml(city)}</span>
+            <span class="font-mono ${isLowRoi ? 'text-rose-600 font-semibold' : 'text-[#1A73E8]'}">ROI ${cRoi}</span>
+          </div>
+          <div class="text-[11px] text-[#6E6E73] tabular">¥${formatMoney(c.sales)} · ${c.records}条</div>
+          <div class="w-full h-1.5 rounded-full bg-black/8 overflow-hidden">
+            <div class="h-full ${isLowRoi ? 'bg-rose-500' : 'bg-[#1A73E8]'} rounded-full transition-all duration-300" style="width:${cPhoto}%"></div>
+          </div>
+          <div class="text-[11px] text-[#6E6E73]">照片合规 ${cPhoto}%</div>
+        </div>
+      `;
+    }).join('');
+
+    // Anomaly List (Sectioned: Row-level vs City & Cross-day)
+    const pill = document.getElementById('anomaly-pill');
+    pill.textContent = res.anomalies.length === 0
+      ? '0 条异常 · 通过'
+      : `${res.anomalies.length} 条（行级 ${res.rowAnomalies.length} + 城/跨日 ${res.cityAnomalies.length}）`;
+    pill.className = res.anomalies.length === 0
+      ? 'text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700'
+      : 'text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600';
+
+    function renderAnomCard(a, idx) {
+      const badge = a.tone === 'rose'
+        ? 'bg-rose-100 text-rose-700'
+        : a.tone === 'amber'
+          ? 'bg-amber-100 text-amber-800'
+          : a.tone === 'purple'
+            ? 'bg-purple-100 text-purple-700'
+            : 'bg-blue-100 text-blue-700';
+      return `
+        <div class="p-2.5 rounded-2xl bg-[#F5F5F7] flex items-start gap-2 text-xs">
+          <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold ${badge}">${escapeHtml(a.tag)}</span>
+          <span class="text-[#1D1D1F] leading-relaxed">${idx + 1}. ${escapeHtml(a.text)}</span>
+        </div>
+      `;
+    }
+
+    const listEl = document.getElementById('audit-anomaly-list');
+    if (res.anomalies.length === 0) {
+      listEl.innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-xs text-emerald-800 font-medium">全部核查规则通过！当前数据无重复、无缺图、无超标、无城市级异常，可交项目经理签字发客户。</div>`;
+    } else {
+      listEl.innerHTML = `
+        <details open class="group rounded-2xl border border-black/6 bg-white/60 p-3 space-y-2">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-semibold text-[#1D1D1F]">
+            <span>① 逐条门店异常（${res.rowAnomalies.length} 条）</span>
+            <span class="text-[11px] font-mono text-[#6E6E73] group-open:hidden">展开</span>
+            <span class="text-[11px] font-mono text-[#6E6E73] hidden group-open:inline">收起</span>
+          </summary>
+          <div class="space-y-2 pt-1">
+            ${res.rowAnomalies.length ? res.rowAnomalies.map((a, i) => renderAnomCard(a, i)).join('') : '<div class="text-xs text-emerald-700 py-1">无逐条门店异常</div>'}
+          </div>
+        </details>
+        <details open class="group rounded-2xl border border-purple-200/70 bg-purple-50/30 p-3 space-y-2">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-semibold text-[#1D1D1F]">
+            <span>② 城市级与跨日汇总异常（${res.cityAnomalies.length} 条）</span>
+            <span class="text-[11px] font-mono text-purple-700 group-open:hidden">展开</span>
+            <span class="text-[11px] font-mono text-purple-700 hidden group-open:inline">收起</span>
+          </summary>
+          <div class="space-y-2 pt-1">
+            ${res.cityAnomalies.length ? res.cityAnomalies.map((a, i) => renderAnomCard(a, i)).join('') : '<div class="text-xs text-emerald-700 py-1">无城市级或跨日异常</div>'}
+          </div>
+        </details>
+      `;
+    }
+
+    // Signoff checklist
+    const signBox = document.getElementById('signoff-list');
+    signBox.innerHTML = SIGNOFF_ITEMS.map(item => `
+      <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F5F5F7] cursor-pointer hover:bg-[#EBEBF0]/80 transition">
+        <input type="checkbox" data-sign="${item.id}" ${state.signoffs[item.id] ? 'checked' : ''} class="sign-chk mt-0.5 accent-[#1A73E8] rounded" />
+        <span class="${state.signoffs[item.id] ? 'line-through text-[#6E6E73]' : 'text-[#1D1D1F]'} leading-snug">${item.text}</span>
+      </label>
+    `).join('');
+    signBox.querySelectorAll('.sign-chk').forEach(chk => {
+      chk.addEventListener('change', () => {
+        state.signoffs[chk.dataset.sign] = chk.checked;
+        renderAudit();
+      });
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  function inferActionHint(tags) {
+    const hints = [];
+    if (tags.includes('照片合规')) hints.push('24h 内补拍清晰陈列照');
+    if (tags.includes('费用超标')) hints.push('补充超标审批单或核减结算');
+    if (tags.includes('重复填报')) hints.push('确认是否同日误重报并剔除重复行');
+    if (tags.includes('逻辑冲突') || tags.includes('高客单复核')) hints.push('核对客流计数器或整月误填口径');
+    if (tags.includes('空值缺失') || tags.includes('负数异常') || tags.includes('非法数值')) hints.push('补录缺失或修正负数/非法数值');
+    return hints.join('；') || '人工复核';
+  }
+
+  function buildCloseoutMarkdown() {
+    const res = runDeterministicAudit(state.rows);
+    const anomalyDisplayRows = res.displayRows.filter(dr => dr.hasAnomaly);
+    const lines = [
+      '# 线下促销活动 · 多城执行核查与结案报告（初稿）',
+      '',
+      '> 生成方式：WorkBuddy 自定义技能前端工作台确定性汇总 ｜ 覆盖城市：' + Object.keys(res.byCity).length + ' 个 ｜ 合并记录：' + state.rows.length + ' 条',
+      '> 口径说明：本文件由浏览器演示层生成，指标与异常口径以后端 merge_and_audit.py 技能包为准（含空值/负数拦截及城市级规则）。',
+      ...(state.anonymize ? ['> 🔒 当前报告已启用脱敏视图：门店名称单向 SHA-256 哈希、促销员仅保留姓氏、金额经确定性 ±3% 微扰动并重算汇总。'] : []),
+      '',
+      '## 一、核心执行总览',
+      `- 累计进店客流：${res.totalFootfall.toLocaleString()} 人次`,
+      `- 累计核销销售额：¥${formatMoney(res.totalSales)}`,
+      `- 累计执行费用：¥${formatMoney(res.totalCost)}`,
+      `- 整体费销比 ROI：${res.roi}`,
+      `- 现场照片合规率：${res.photoPct}%`,
+      `- 拦截异常条目：${res.anomalies.length} 条（行级 ${res.rowAnomalies.length} 条 ＋ 城市/跨日 ${res.cityAnomalies.length} 条）`,
+      '',
+      '## 二、分城市明细',
+      '| 城市 | 记录数 | 进店客流 | 核销销售额（元） | 执行费用（元） | ROI | 照片合规率 |',
+      '|---|---:|---:|---:|---:|---:|---:|',
+      ...Object.keys(res.byCity).sort().map(city => {
+        const c = res.byCity[city];
+        const cRoi = c.cost > 0 ? (c.sales / c.cost).toFixed(2) : '0.00';
+        const cPhoto = c.records > 0 ? ((c.photoOk / c.records) * 100).toFixed(1) : '0.0';
+        return `| ${city} | ${c.records} | ${c.footfall} | ${formatMoney(c.sales)} | ${formatMoney(c.cost)} | ${cRoi} | ${cPhoto}% |`;
+      }),
+      '',
+      '## 三、异常拦截清单',
+      '### 3.1 逐条门店异常',
+      ...(res.rowAnomalies.length ? res.rowAnomalies.map((a, i) => `${i + 1}. [${a.tag}] ${a.text}`) : ['- 无逐条门店异常']),
+      '',
+      '### 3.2 城市级与跨日汇总异常',
+      ...(res.cityAnomalies.length ? res.cityAnomalies.map((a, i) => `${i + 1}. [${a.tag}] ${a.text}`) : ['- 无城市级或跨日汇总异常']),
+      '',
+      '### 3.3 24 小时整改催办派单汇总（按城市归组）',
+      ...(anomalyDisplayRows.length
+        ? [
+            '| 城市 | 待整改门店 | 责任执行人 | 命中规则 | 建议整改动作 | 来源定位 |',
+            '|---|---|---|---|---|---|',
+            ...anomalyDisplayRows.map(dr => `| ${dr.city} | ${dr.storeId}(${dr.dispStoreName}) | ${dr.dispPromoter} | ${dr.rowTags.join('、')} | ${inferActionHint(dr.rowTags)} | \`${dr.sourceRef}\` |`)
+          ]
+        : ['- 当前无逐条整改派单']),
+      '',
+      '## 四、需人工签字确认清单',
+      ...SIGNOFF_ITEMS.map(it => `- [${state.signoffs[it.id] ? 'x' : ' '}] ${it.text}`)
+    ];
+    return lines.join('\n');
+  }
+
+  function buildCleanCsv() {
+    const res = runDeterministicAudit(state.rows);
+    const escCsv = (val) => {
+      const s = String(val == null ? '' : val);
+      return (s.includes(',') || s.includes('"') || s.includes('\n')) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const header = ['project_id', 'city', 'store_id', 'store_name', 'date', 'footfall', 'sales_amount', 'promo_cost', 'photo_proof', 'promoter', 'is_anomaly', 'anomaly_tags', 'source_ref'].join(',');
+    const body = res.displayRows.map(dr => [
+      dr.projectId, dr.city, dr.storeId, dr.dispStoreName, dr.dateStr,
+      dr.footfall, dr.dispSales, dr.dispCost, dr.photo, dr.dispPromoter,
+      dr.hasAnomaly ? 'YES' : 'NO', dr.rowTags.join('|'), dr.sourceRef
+    ].map(escCsv).join(','));
+    return '\uFEFF' + [header, ...body].join('\r\n');
+  }
+
+  // Anonymize toggle
+  document.getElementById('btn-anon-toggle').addEventListener('click', () => {
+    state.anonymize = !state.anonymize;
+    toast(state.anonymize ? '已开启脱敏视图（门店哈希 / 姓* / 金额确定性 ±3% 微扰）' : '已切换回明文视图');
+    renderAudit();
+  });
+
+  // S5 Demo Toggle
+  document.getElementById('btn-s5-toggle').addEventListener('click', () => {
+    const cd = state.rows.find(r => r.store_id === 'CD001');
+    if (!cd) {
+      toast('当前表中无 CD001，请先还原样例数据', 'warn');
+      return;
+    }
+    cd.photo = cd.photo === 'OK' ? 'MISSING' : 'OK';
+    state.s5Active = cd.photo === 'MISSING';
+    toast(state.s5Active ? 'S5 触发：成都 CD001 照片改为 MISSING，异常数实时 +1' : '已恢复成都 CD001 照片为 OK');
+    renderAudit();
+  });
+
+  document.getElementById('btn-audit-reset').addEventListener('click', () => {
+    state.presetKey = 'default';
+    state.rows = cloneInitialRows();
+    state.sourceLabel = `${BUNDLE.meta.citiesCount || 5} 城 ${BUNDLE.meta.rowsCount || 30} 行脱敏样例`;
+    state.schemaDiag = null;
+    state.s5Active = false;
+    state.filterKey = 'ALL';
+    toast('已还原 5 城 30 行原始脱敏样例数据');
+    renderAudit();
+  });
+
+  // Quick Presets (default / cn Chinese headers / multiProject + cross-day low footfall)
+  document.querySelectorAll('.audit-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      state.presetKey = p;
+      state.filterKey = 'ALL';
+      state.s5Active = false;
+      if (p === 'default') {
+        state.rows = cloneInitialRows();
+        state.sourceLabel = `${BUNDLE.meta.citiesCount || 5} 城 ${BUNDLE.meta.rowsCount || 30} 行脱敏样例`;
+        state.schemaDiag = null;
+        toast('已切换：5 城 30 行标准脱敏样例');
+        renderAudit();
+      } else if (p === 'cn') {
+        const csvTxt = (BUNDLE.samplePresets && BUNDLE.samplePresets.cnHeaderCsvText) || '';
+        const fn = (BUNDLE.samplePresets && BUNDLE.samplePresets.cnHeaderFileName) || 'huadong_promo.csv';
+        const parsed = parseCsvTexts([{ name: fn, text: csvTxt }]);
+        if (!parsed.error) {
+          state.rows = parsed.rows;
+          state.sourceLabel = `${fn}（中文异构表头 · ${parsed.rows.length} 行）`;
+          state.schemaDiag = parsed.diag;
+          toast(`Schema 自动适配成功：识别 ${parsed.diag.adaptedItems.length} 列非标准中文表头`);
+          renderAudit();
+        }
+      } else if (p === 'multi') {
+        const mp = ((BUNDLE.samplePresets && BUNDLE.samplePresets.multiProjectRows) || []).map(r => Object.assign({}, r));
+        state.rows = mp;
+        state.sourceLabel = `多品牌并行 + 跨日低客流情景（${mp.length} 行）`;
+        state.schemaDiag = null;
+        toast('已加载多品牌 project_id 隔离 + 连续低客流演示场景');
+        renderAudit();
+      }
+    });
+  });
+
+  // ==================== SCHEMA AUTO-DETECTION & CSV PARSER ====================
+  const REQUIRED_FIELDS = [
+    'city', 'store_id', 'store_name', 'date', 'footfall',
+    'sales_amount', 'promo_cost', 'photo_proof', 'promoter'
+  ];
+
+  function parseCsvLine(line) {
+    const out = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i += 1;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === ',' && !inQuotes) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function buildAliasLookup() {
+    const lookup = {};
+    STANDARD_FIELDS.forEach(f => { lookup[f.toLowerCase()] = f; });
+    Object.entries(SCHEMA_EXACT_ALIASES).forEach(([field, aliases]) => {
+      aliases.forEach(a => { lookup[a.toLowerCase()] = field; });
+    });
+    return lookup;
+  }
+
+  function suggestTargetField(rawCol, claimed, aliasLookup) {
+    const low = rawCol.trim().toLowerCase();
+    if (!low) return null;
+    if (aliasLookup[low] && !claimed.has(aliasLookup[low])) {
+      return { target: aliasLookup[low], reason: '别名精确匹配' };
+    }
+    const kwHits = [];
+    Object.entries(SCHEMA_KEYWORDS).forEach(([field, keywords]) => {
+      if (claimed.has(field)) return;
+      keywords.forEach(kw => {
+        if (low.includes(kw)) kwHits.push({ len: kw.length, field, kw });
+      });
+    });
+    if (kwHits.length) {
+      kwHits.sort((a, b) => b.len - a.len);
+      return { target: kwHits[0].field, reason: `关键词(${kwHits[0].kw})` };
+    }
+    return null;
+  }
+
+  function resolveCsvHeaders(rawHeaders) {
+    const aliasLookup = buildAliasLookup();
+    const claimed = new Set();
+    const mapped = new Array(rawHeaders.length);
+    const adaptedItems = [];
+    const fieldMap = {};
+
+    rawHeaders.forEach((h, idx) => {
+      const normH = h.replace(/^\uFEFF/, '').trim();
+      if (STANDARD_FIELDS.has(normH) && !claimed.has(normH)) {
+        mapped[idx] = normH;
+        claimed.add(normH);
+      }
+    });
+
+    rawHeaders.forEach((h, idx) => {
+      if (mapped[idx]) return;
+      const normH = h.replace(/^\uFEFF/, '').trim();
+      const hit = suggestTargetField(normH, claimed, aliasLookup);
+      if (hit) {
+        mapped[idx] = hit.target;
+        claimed.add(hit.target);
+        adaptedItems.push({ source: normH, target: hit.target, reason: hit.reason });
+        fieldMap[normH] = hit.target;
+      } else {
+        mapped[idx] = normH;
+      }
+    });
+
+    const missingRequired = REQUIRED_FIELDS.filter(f => !claimed.has(f));
+    return { mapped, adaptedItems, fieldMap, missingRequired };
+  }
+
+  function parseCsvTexts(fileTexts) {
+    const parsedRows = [];
+    const adaptedItems = [];
+    const seenAdapt = new Set();
+    const fieldMap = {};
+
+    for (const ft of fileTexts) {
+      const text = String(ft.text || '').replace(/^\uFEFF/, '');
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) continue;
+      const rawHeaders = parseCsvLine(lines[0]);
+      const res = resolveCsvHeaders(rawHeaders);
+      if (res.missingRequired.length > 0) {
+        return {
+          error: `文件「${ft.name}」缺少必填标准列：${res.missingRequired.join(', ')}（未发现可映射表头）`
+        };
+      }
+      res.adaptedItems.forEach(it => {
+        const k = `${it.source}->${it.target}`;
+        if (!seenAdapt.has(k)) {
+          seenAdapt.add(k);
+          adaptedItems.push(it);
+        }
+        fieldMap[it.source] = it.target;
+      });
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        const obj = {};
+        res.mapped.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ''; });
+        const rawFootfall = obj.footfall !== undefined ? String(obj.footfall).trim() : '';
+        const rawSales = obj.sales_amount !== undefined ? String(obj.sales_amount).trim() : '';
+        const rawCost = obj.promo_cost !== undefined ? String(obj.promo_cost).trim() : '';
+        parsedRows.push({
+          id: `u_${ft.name}_${i}`,
+          file: ft.name,
+          line: i + 1,
+          project_id: (obj.project_id || '').trim() || 'DEFAULT',
+          city: (obj.city || '未知城市').trim(),
+          store_id: (obj.store_id || `S${i}`).trim(),
+          store_name: (obj.store_name || '未命名门店').trim(),
+          date: (obj.date || '').trim(),
+          footfall: Number(rawFootfall) || 0,
+          sales: Number(rawSales) || 0,
+          cost: Number(rawCost) || 0,
+          raw_footfall: rawFootfall,
+          raw_sales: rawSales,
+          raw_cost: rawCost,
+          photo: (obj.photo_proof || '').trim().toUpperCase(),
+          promoter: (obj.promoter || '未填').trim()
+        });
+      }
+    }
+    return {
+      rows: parsedRows,
+      diag: adaptedItems.length > 0 ? {
+        fileLabel: fileTexts.map(f => f.name).join(', '),
+        adaptedItems,
+        fieldMap
+      } : null
+    };
+  }
+
+  document.getElementById('csv-upload-input').addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const loaded = [];
+    let pending = files.length;
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        loaded.push({ name: file.name, text: String(reader.result || '') });
+        pending -= 1;
+        if (pending === 0) {
+          const parsed = parseCsvTexts(loaded);
+          if (parsed.error) {
+            state.schemaDiag = { errorMsg: parsed.error };
+            toast('Schema 校验未通过：已触发 Exit 3 拦截', 'warn');
+            renderAudit();
+          } else if (parsed.rows && parsed.rows.length > 0) {
+            state.presetKey = 'custom';
+            state.rows = parsed.rows;
+            state.filterKey = 'ALL';
+            state.schemaDiag = parsed.diag;
+            state.sourceLabel = `已导入 ${files.length} 份 CSV · ${parsed.rows.length} 行`;
+            const adaptTip = parsed.diag
+              ? `｜已自动适配 ${parsed.diag.adaptedItems.length} 列异构表头`
+              : '';
+            toast(`成功导入 ${files.length} 份 CSV（共 ${parsed.rows.length} 条）${adaptTip}`);
+            renderAudit();
+          } else {
+            toast('CSV 内容为空或缺少数据行', 'warn');
+          }
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+    e.target.value = '';
+  });
+
+  function downloadMarkdown() {
+    const md = buildCloseoutMarkdown();
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'closeout_draft_preview.md';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast('已导出 closeout_draft_preview.md（演示层版本）');
+  }
+
+  document.getElementById('btn-export-md').addEventListener('click', downloadMarkdown);
+  document.getElementById('btn-export-csv').addEventListener('click', () => {
+    const csvTxt = buildCleanCsv();
+    const blob = new Blob([csvTxt], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = state.anonymize ? 'clean_merged_anon.csv' : 'clean_merged_preview.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast(`已导出 ${state.anonymize ? 'clean_merged_anon.csv（已脱敏）' : 'clean_merged_preview.csv'}`);
+  });
+  document.getElementById('btn-modal-download').addEventListener('click', downloadMarkdown);
+
+  const mdModal = document.getElementById('md-modal');
+  document.getElementById('btn-preview-md').addEventListener('click', () => {
+    document.getElementById('md-preview-content').textContent = buildCloseoutMarkdown();
+    mdModal.classList.remove('hidden');
+    mdModal.classList.add('flex');
+  });
+  document.getElementById('btn-close-md').addEventListener('click', () => {
+    mdModal.classList.add('hidden');
+    mdModal.classList.remove('flex');
+  });
+
+  // ==================== VIEW 2: KIT ENGINE (U5 + U11) ====================
+  function getKitGateViewData(data) {
+    const mildActive = state.kitMode === 'mild';
+    const totalQuotes = data.stats.totalQuotes || (data.capabilities.length + data.faqs.length);
+
+    if (!mildActive) {
+      return {
+        mildActive: false,
+        capsCount: data.capabilities.length,
+        matrixRows: data.matches,
+        faqs: data.faqs,
+        droppedRows: [],
+        droppedQuotes: 0,
+        dropRatePct: '0.0',
+        weeklyHoursLow: data.stats.weeklyHoursLow || 0,
+        weeklyHoursHigh: data.stats.weeklyHoursHigh || 0
+      };
+    }
+
+    // 轻度编造模拟：剔除 1 条能力（选出有对应矩阵行的能力）+ 1 条 FAQ，共 2 条未命中原文（剔除率 < 30% 净化放行）
+    const droppedCapId = state.kitLine === 'promo' ? 'C8' : 'C2';
+    const droppedCap = data.capabilities.find(c => c.id === droppedCapId) || data.capabilities[0];
+    const droppedFaq = data.faqs[0];
+    const droppedRows = [];
+    const keptMatrix = [];
+    data.matches.forEach(m => {
+      if (m.capability === droppedCap.id) {
+        droppedRows.push(m);
+      } else {
+        keptMatrix.push(m);
+      }
+    });
+    const keptFaqs = data.faqs.slice(1);
+    const droppedQuotes = 2;
+    const dropRatePct = totalQuotes > 0 ? ((droppedQuotes / totalQuotes) * 100).toFixed(1) : '0.0';
+
+    // 重算过滤后周省时
+    let lowSum = 0;
+    let highSum = 0;
+    const reWeekly = /约?\s*(\d+(?:\.\d+)?)\s*[-–—~至到]\s*(\d+(?:\.\d+)?)\s*h\/周/i;
+    keptMatrix.forEach(m => {
+      const hit = reWeekly.exec(m.time_saved || '');
+      if (hit) {
+        lowSum += Math.min(Number(hit[1]), Number(hit[2]));
+        highSum += Math.max(Number(hit[1]), Number(hit[2]));
+      }
+    });
+
+    return {
+      mildActive: true,
+      capsCount: Math.max(0, data.capabilities.length - 1),
+      matrixRows: keptMatrix,
+      faqs: keptFaqs,
+      droppedCap,
+      droppedFaq,
+      droppedRows,
+      droppedQuotes,
+      dropRatePct,
+      weeklyHoursLow: Math.round(lowSum * 10) / 10,
+      weeklyHoursHigh: Math.round(highSum * 10) / 10
+    };
+  }
+
+  function levelBadgeClass(level) {
+    if (level === '适用') return 'bg-emerald-100 text-emerald-800 border border-emerald-200/80';
+    if (level === '部分') return 'bg-amber-100 text-amber-800 border border-amber-200/80';
+    return 'bg-slate-200 text-slate-700 border border-slate-300/80';
+  }
+
+  function compactTimeBadge(ts) {
+    if (!ts) return '⏱ 未计';
+    const hit = /约\s*\d+(?:\.\d+)?[-–—]\d+(?:\.\d+)?h\/周/.exec(ts);
+    if (hit) return `⏱ ${hit[0]}（推测）`;
+    if (ts.includes('不单独叠加')) return '⏱ 兜底不叠加';
+    return `⏱ ${ts}`;
+  }
+
+  function renderKit() {
+    const data = KIT_DATA[state.kitLine];
+
+    document.querySelectorAll('.line-btn').forEach(btn => {
+      const active = btn.dataset.line === state.kitLine;
+      btn.className = active
+        ? 'line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] shadow-xs transition'
+        : 'line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition';
+    });
+
+    document.querySelectorAll('.kit-mode-btn').forEach(btn => {
+      const m = btn.dataset.mode;
+      const active = m === state.kitMode;
+      const tone = m === 'reject'
+        ? (active ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50')
+        : m === 'mild'
+          ? (active ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-amber-800 border-amber-200 hover:bg-amber-50')
+          : (active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50');
+      btn.className = `kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition ${tone}`;
+    });
+
+    const banner = document.getElementById('kit-status-banner');
+    const body = document.getElementById('kit-main-body');
+
+    if (state.kitMode === 'reject') {
+      const totalQ = data.stats.totalQuotes || 23;
+      const rejectPct = ((8 / totalQ) * 100).toFixed(1);
+      banner.className = 'rounded-3xl p-5 border border-rose-200 bg-rose-50/90 flex flex-wrap items-center justify-between gap-3';
+      banner.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-mono text-xs font-semibold">EXIT 5 · 门禁拒稿</span>
+          <div class="text-sm font-semibold text-rose-950">剔除率 ${rejectPct}% 超过 30% 红线 — AI 拆解不可信，系统拒绝出稿</div>
+        </div>
+        <span class="text-xs font-mono text-rose-700">${totalQ} 条引用中 8 条未命中原文</span>
+      `;
+      body.innerHTML = `
+        <div class="apple-card rounded-3xl p-6 sm:p-8 border-rose-200/80 space-y-5 fade-up">
+          <div class="max-w-xl">
+            <h2 class="text-xl font-semibold text-[#1D1D1F]">宁可不出稿，绝不把 AI 编造的功能发给业务团队</h2>
+            <p class="text-sm text-[#6E6E73] mt-1.5 leading-relaxed">确定性规则引擎逐字比对了 WorkBuddy 官方文档存档（workbuddy-doc.md），以下 8 条 AI 摘录均未在原文中出现，触发 30% 熔断机制并阻止生成推广物料。</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-rose-700 font-semibold">当前编造剔除率：${rejectPct}%</span>
+              <span class="text-[#6E6E73]">熔断红线：30.0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden relative">
+              <div class="h-full bg-rose-600 rounded-full" style="width:${Math.min(100, Number(rejectPct))}%"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${FAKE_CLAIMS.map((c, i) => `
+              <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/60 text-xs text-rose-950 flex items-start gap-2">
+                <span class="font-mono font-bold text-rose-600">✗</span>
+                <span>${i + 1}. ${c}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const gv = getKitGateViewData(data);
+
+    if (gv.mildActive) {
+      banner.className = 'rounded-3xl p-5 border border-amber-200 bg-amber-50/90 flex flex-wrap items-center justify-between gap-3';
+      banner.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-amber-500 text-white font-mono text-xs font-semibold">EXIT 0 · 净化放行</span>
+          <div class="text-sm font-semibold text-amber-950">拦截并剔除 ${gv.droppedQuotes} 条未命中原文的 AI 发挥（剔除率 ${gv.dropRatePct}% &le; 30%），剩余条目 100% 有原文依据</div>
+        </div>
+        <span class="text-xs font-mono text-amber-800">能力 ${gv.capsCount} · 矩阵 ${gv.matrixRows.length} · FAQ ${gv.faqs.length} · 预估周省时 约 ${gv.weeklyHoursLow.toFixed(1)}–${gv.weeklyHoursHigh.toFixed(1)}h/周</span>
+      `;
+    } else {
+      banner.className = 'rounded-3xl p-5 border border-emerald-200 bg-emerald-50/80 flex flex-wrap items-center justify-between gap-3';
+      banner.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-mono text-xs font-semibold">EXIT 0 · 核验全过</span>
+          <div class="text-sm font-semibold text-emerald-950">${escapeHtml(data.name)}：${data.stats.totalQuotes}/${data.stats.totalQuotes} 条引用逐字命中官方原文，0 编造剔除</div>
+        </div>
+        <span class="text-xs font-mono text-emerald-800">能力 ${gv.capsCount} · 矩阵 ${gv.matrixRows.length} · FAQ ${gv.faqs.length} · 预估周省时 约 ${gv.weeklyHoursLow.toFixed(1)}–${gv.weeklyHoursHigh.toFixed(1)}h/周</span>
+      `;
+    }
+
+    const tabs = [
+      { id: 'matrix', label: '① 场景匹配矩阵（可点看原文）' },
+      { id: 'training', label: '② 三层培训脚本' },
+      { id: 'faq', label: '③ FAQ 预答库' },
+      { id: 'metrics', label: '④ 双轨效能指标' },
+      { id: 'confirm', label: '⑤ 需人确认清单' },
+      { id: 'playbook', label: '⑥ Day 1–5 试点剧本' }
+    ];
+
+    let tabContent = '';
+    if (state.kitTab === 'matrix') {
+      const matrixRows = gv.matrixRows;
+      const selIdx = Math.min(state.selectedMatrixIdx, Math.max(0, matrixRows.length - 1));
+      const selRow = matrixRows[selIdx] || { step: '-', cap: '-', fit: '不适用', how: '-', why: '-', time_saved: '-', quote: '-' };
+      tabContent = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
+            ${gv.mildActive ? `
+              <div class="p-3 rounded-2xl bg-amber-50/80 border border-dashed border-amber-300 text-xs text-amber-950 flex items-start gap-2">
+                <span class="font-mono font-bold shrink-0 text-amber-700">✗ 已剔除</span>
+                <span>能力「${escapeHtml(gv.droppedCap.name)}」及关联工序（${gv.droppedRows.map(r => escapeHtml(r.step)).join('、')}）＋ 1 条 FAQ —— 引用未逐字命中官方存档，规则门禁已整行拦截（对应负向测试 t01）</span>
+              </div>
+            ` : ''}
+            ${matrixRows.map((row, idx) => `
+              <button type="button" data-midx="${idx}" class="matrix-row-btn w-full text-left p-4 rounded-2xl border transition ${
+                idx === selIdx ? 'bg-blue-50/70 border-[#1A73E8]/45 shadow-xs' : 'bg-[#F5F5F7]/75 border-transparent hover:bg-[#F5F5F7]'
+              }">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-[#1D1D1F]">${escapeHtml(row.step)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/90 border border-black/8 text-[#6E6E73]">${escapeHtml(compactTimeBadge(row.time_saved))}</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${levelBadgeClass(row.fit)}">${escapeHtml(row.fit)}</span>
+                  </div>
+                </div>
+                <div class="text-xs text-[#1A73E8] font-medium mt-1">对应能力：${escapeHtml(row.cap)}（${escapeHtml(row.capability)}）</div>
+                <div class="text-xs text-[#6E6E73] mt-1 leading-relaxed">${escapeHtml(row.how)}</div>
+              </button>
+            `).join('')}
+          </div>
+          <div class="lg:col-span-5 lg:sticky lg:top-24 p-5 rounded-2xl bg-[#1D1D1F] text-white space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-emerald-400">✓ 官方原文逐字核对通过</span>
+              <span class="text-[11px] font-mono text-slate-400">workbuddy-doc.md</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-semibold">${escapeHtml(selRow.step)} × ${escapeHtml(selRow.cap)}</div>
+              <span class="text-[11px] px-2 py-0.5 rounded-full ${selRow.fit === '适用' ? 'bg-emerald-500/20 text-emerald-300' : selRow.fit === '部分' ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-500/30 text-slate-300'}">${escapeHtml(selRow.fit)}</span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white/5 space-y-1">
+                <div class="text-[11px] font-semibold text-sky-300">这一步怎么用</div>
+                <div class="text-slate-200 leading-relaxed">${escapeHtml(selRow.how)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 space-y-1">
+                <div class="text-[11px] font-semibold text-indigo-300">匹配依据（为什么这样定）</div>
+                <div class="text-slate-200 leading-relaxed">${escapeHtml(selRow.why)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-amber-300 shrink-0">预估省时（推测）</span>
+                <span class="text-[11px] font-mono text-slate-200 text-right">${escapeHtml(selRow.time_saved || '-')}</span>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[11px] font-mono text-emerald-400">逐字原文出处：</div>
+              <blockquote class="p-3.5 rounded-xl bg-white/10 text-xs text-slate-100 leading-relaxed border-l-2 border-[#60A5FA]">
+                “${escapeHtml(selRow.quote)}”
+              </blockquote>
+            </div>
+            <button id="btn-copy-step-prompt" type="button" class="w-full py-2 px-3 rounded-xl bg-[#1A73E8] hover:bg-[#155EC1] text-white text-xs font-medium transition flex items-center justify-center gap-1.5">
+              <span>📋 复制此工序的 WorkBuddy 实战对话指令</span>
+            </button>
+            <div class="text-[11px] text-slate-400">注：省时为基于条线频次测算的推测区间，待与条线主管校准，不作为承诺。</div>
+          </div>
+        </div>
+      `;
+    } else if (state.kitTab === 'training') {
+      tabContent = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${data.training.map(t => `
+            <div class="p-5 rounded-2xl bg-[#F5F5F7] space-y-2.5">
+              <div class="text-xs font-semibold text-[#1A73E8]">${escapeHtml(t.focus)}</div>
+              <h3 class="text-base font-semibold text-[#1D1D1F]">${escapeHtml(t.role)}</h3>
+              <ul class="text-xs text-[#6E6E73] space-y-2 leading-relaxed list-disc pl-4">
+                ${t.items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (state.kitTab === 'faq') {
+      tabContent = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-blue-50/60 border border-[#1A73E8]/20 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#1A73E8]">v2 闭环演示：真实员工卡点反哺 FAQ（现场核对官方文档原文）</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-sample-q="员工在企微群里怎么直接接收任务结果？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-[#1D1D1F] hover:border-[#1A73E8]">试一试：合法问题</button>
+                <button type="button" data-sample-q="能看后台全员使用率统计吗？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-amber-800 hover:bg-amber-50">试一试：企业版待核对</button>
+                <button type="button" data-sample-q="WorkBuddy 能直接自动给促销员发工资吗？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-rose-200 text-rose-700 hover:bg-rose-50">试一试：越界假需求</button>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="faq-feedback-input" type="text" placeholder="输入试点群里员工问的新卡点（如：企微推送、上传技能、表格清洗、使用率统计、发工资）..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-black/10 text-xs focus:outline-none focus:border-[#1A73E8]" />
+              <button id="btn-verify-faq" type="button" class="gemini-btn text-white text-xs font-medium px-4 py-2 rounded-xl shrink-0 transition">原文核验并入库</button>
+            </div>
+            <div id="faq-verify-msg" class="${state.faqFeedback ? escapeHtml(state.faqFeedback.cls) : 'hidden text-xs p-2.5 rounded-xl'}">${state.faqFeedback ? escapeHtml(state.faqFeedback.text) : ''}</div>
+          </div>
+          ${gv.mildActive ? `
+            <div class="p-3 rounded-2xl bg-amber-50/80 border border-dashed border-amber-300 text-xs text-amber-950 flex items-center gap-2">
+              <span class="font-mono font-bold shrink-0 text-amber-700">✗ 已剔除</span>
+              <span>轻度编造模拟：1 条 FAQ（${escapeHtml(gv.droppedFaq.q.slice(0, 26))}…）因未逐字命中官方存档已被门禁剔除</span>
+            </div>
+          ` : ''}
+          ${gv.faqs.some(f => f.isNew) ? `
+            <div class="flex justify-end">
+              <button type="button" id="btn-reset-faq-added" class="text-[11px] text-[#6E6E73] hover:text-rose-600 underline">清空现场新增 FAQ</button>
+            </div>
+          ` : ''}
+          <div class="space-y-3">
+            ${gv.faqs.map((f, idx) => `
+              <div class="p-4 rounded-2xl bg-[#F5F5F7] space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-[#1D1D1F]">Q${idx + 1}：${escapeHtml(f.q)}</span>
+                  <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">${f.isNew ? '✓ 现场反哺入库' : '✓ 原文已核对'}</span>
+                </div>
+                <div class="text-xs text-[#1D1D1F] leading-relaxed">A：${escapeHtml(f.a)}</div>
+                <div class="text-[11px] text-[#6E6E73] border-l-2 border-black/15 pl-2.5">官方原文：“${escapeHtml(f.quote)}”</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (state.kitTab === 'metrics') {
+      tabContent = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${data.metrics.map(m => `
+            <div class="p-5 rounded-2xl bg-[#F5F5F7] space-y-2 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="text-sm font-semibold text-[#1D1D1F]">${escapeHtml(m.name)}</div>
+                <div class="text-xs text-[#6E6E73] leading-relaxed">${escapeHtml(m.definition)}</div>
+              </div>
+              <div class="pt-2 border-t border-black/5 text-[11px] font-medium text-[#1A73E8]">责任岗位：${escapeHtml(m.owner)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (state.kitTab === 'confirm') {
+      tabContent = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
+              <div class="font-semibold text-emerald-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>绿灯 · 一线可直接用</div>
+              <p class="text-emerald-950/80 leading-relaxed">脱敏后的多城促销表合并、巡检照片合规预查、标准促销话术问答、会议纪要整理。</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">
+              <div class="font-semibold text-amber-900 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>黄灯 · 需主管审批接入</div>
+              <p class="text-amber-950/80 leading-relaxed">团队资料库分权目录接入、企业版技能市场自定义 Skill 上传与企微机器人绑定。</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200/80 space-y-2">
+              <div class="font-semibold text-rose-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>红灯 · 严禁 AI 拍板或出域</div>
+              <p class="text-rose-950/80 leading-relaxed">品牌方最终结算报价单、违约扣款裁决、员工薪酬与未脱敏个人信息直发公网模型。</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${data.confirm.map((c, i) => `
+              <div class="p-3.5 rounded-2xl bg-[#F5F5F7] flex items-start gap-3 text-xs text-[#1D1D1F] font-medium leading-relaxed">
+                <span class="w-6 h-6 rounded-full bg-white text-[#1A73E8] font-mono flex items-center justify-center shadow-xs shrink-0">${i + 1}</span>
+                <span>${escapeHtml(c)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      // ⑥ Day 1–5 试点剧本 (pilotPlaybook)
+      const playbook = data.pilotPlaybook || [];
+      tabContent = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div>
+              <h3 class="text-sm font-semibold text-[#1D1D1F]">首周入职试点执行剧本（Day 1–5 · 待与条线主管校准）</h3>
+              <p class="text-xs text-[#6E6E73] mt-0.5">把抽象方法论拆成入职前 5 天每天「找谁、干什么、用哪个弹药包模块、交出什么文档」</p>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8]">共 ${playbook.length} 天闭环节奏</span>
+          </div>
+          <div class="space-y-3">
+            ${playbook.map((p, idx) => `
+              <div class="p-4 sm:p-5 rounded-2xl bg-[#F5F5F7] border border-black/5 flex flex-col md:flex-row md:items-start gap-4">
+                <div class="flex items-center gap-3 md:w-44 shrink-0">
+                  <div class="w-10 h-10 rounded-2xl gemini-btn text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">${escapeHtml(p.day)}</div>
+                  <div>
+                    <div class="text-[11px] text-[#6E6E73]">对接角色</div>
+                    <div class="text-xs font-semibold text-[#1D1D1F]">${escapeHtml(p.target_role)}</div>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-2 text-xs">
+                  <div class="text-[#1D1D1F] font-medium leading-relaxed">${escapeHtml(p.action)}</div>
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-black/8 text-[#1A73E8] font-medium">调用模块：${escapeHtml(p.kit_module)}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-800 font-medium">当天产出：${escapeHtml(p.deliverable)}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    body.innerHTML = `
+      <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-5 fade-up">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          ${tabs.map(t => `
+            <button type="button" data-ktab="${t.id}" class="kit-tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+              state.kitTab === t.id ? 'bg-[#1D1D1F] text-white' : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]'
+            }">${t.label}</button>
+          `).join('')}
+        </div>
+        <div>${tabContent}</div>
+      </div>
+    `;
+
+    body.querySelectorAll('.kit-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.kitTab = btn.dataset.ktab;
+        renderKit();
+      });
+    });
+
+    body.querySelectorAll('.matrix-row-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedMatrixIdx = Number(btn.dataset.midx);
+        renderKit();
+      });
+    });
+
+    body.querySelectorAll('.faq-sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById('faq-feedback-input');
+        if (inp) inp.value = btn.dataset.sampleQ;
+      });
+    });
+
+    const copyStepBtn = document.getElementById('btn-copy-step-prompt');
+    if (copyStepBtn) {
+      copyStepBtn.addEventListener('click', () => {
+        const matrixRows = gv.matrixRows;
+        const selIdx = Math.min(state.selectedMatrixIdx, Math.max(0, matrixRows.length - 1));
+        const selRow = matrixRows[selIdx];
+        if (!selRow) return;
+        const promptTxt = `请帮我处理【${selRow.step}】环节任务：\n1. 目标与输入：${selRow.how}\n2. 约束红线：所有汇总/指标必须实算自输入文件，严禁估算未提供字段；凡涉及对外报价、违约扣款或客户最终口径，请在末尾单列「需人工签字确认项」。`;
+        copyTextToClipboard(promptTxt, `已复制「${selRow.step}」WorkBuddy 对话指令`);
+      });
+    }
+
+    const resetFaqBtn = document.getElementById('btn-reset-faq-added');
+    if (resetFaqBtn) {
+      resetFaqBtn.addEventListener('click', () => {
+        data.faqs = data.faqs.filter(f => !f.isNew);
+        data.stats.faqs = data.faqs.length;
+        state.faqFeedback = null;
+        toast('已清空现场新增 FAQ');
+        renderKit();
+      });
+    }
+
+    const verifyBtn = document.getElementById('btn-verify-faq');
+    if (verifyBtn) {
+      verifyBtn.addEventListener('click', () => {
+        const inp = document.getElementById('faq-feedback-input');
+        const qText = (inp ? inp.value : '').trim();
+        if (!qText) {
+          toast('请先输入一条员工卡点问题', 'warn');
+          return;
+        }
+        const hit = DOC_RULES.find(r => (r.keys || []).some(k => qText.toLowerCase().includes(k)));
+        if (hit && hit.pending) {
+          state.faqFeedback = {
+            cls: 'text-xs p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-medium',
+            text: '⚠ 该能力属企业版（安全与效能运营平台），公开文档未见逐字原文——按防编造纪律标记「待人工核对」，不自动入库。'
+          };
+          toast('企业版能力无逐字原文，已标记待人工核对', 'warn');
+          renderKit();
+        } else if (hit) {
+          data.faqs.unshift({ q: qText, a: hit.a, quote: hit.quote, isNew: true });
+          data.stats.faqs = data.faqs.length;
+          state.faqFeedback = {
+            cls: 'text-xs p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium',
+            text: `✓ 核验通过！问题「${qText}」已精准命中官方原文并入库（见下方 Q1）。`
+          };
+          toast('✓ 命中官方原文！已自动追加进 FAQ 预答库');
+          renderKit();
+        } else {
+          state.faqFeedback = {
+            cls: 'text-xs p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-medium',
+            text: '✗ 防编造拦截：WorkBuddy 官方文档原文库中未找到支持该功能的条款，系统已拒绝入库，防止错误答复流向业务团队。'
+          };
+          toast('官方文档无此依据，已拦截入库', 'warn');
+          renderKit();
+        }
+      });
+    }
+  }
+
+  document.querySelectorAll('.line-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.kitLine = btn.dataset.line;
+      state.selectedMatrixIdx = 0;
+      renderKit();
+    });
+  });
+
+  document.querySelectorAll('.kit-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.kitMode = btn.dataset.mode;
+      state.selectedMatrixIdx = 0;
+      renderKit();
+    });
+  });
+
+  // Cost limit live control
+  document.getElementById('cost-limit-input').addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    if (val >= 500) {
+      state.costLimit = val;
+      document.getElementById('cost-limit-th').textContent = String(val);
+      renderAudit();
+    }
+  });
+
+  // Toggle Add Row panel
+  document.getElementById('btn-toggle-add-row').addEventListener('click', () => {
+    document.getElementById('add-row-panel').classList.toggle('hidden');
+  });
+
+  document.getElementById('btn-submit-add-row').addEventListener('click', () => {
+    const projectId = (document.getElementById('add-project').value || 'DEFAULT').trim() || 'DEFAULT';
+    const city = (document.getElementById('add-city').value || '上海').trim();
+    const storeId = (document.getElementById('add-store-id').value || 'SH001').trim();
+    const storeName = (document.getElementById('add-store-name').value || '新增门店').trim();
+    const dateStr = (document.getElementById('add-date').value || '2026-11-26').trim();
+    const photo = document.getElementById('add-photo').value || 'MISSING';
+    const rawFootfall = document.getElementById('add-footfall').value;
+    const rawSales = document.getElementById('add-sales').value;
+    const rawCost = document.getElementById('add-cost').value;
+    state.rows.push({
+      id: 'live_' + Date.now(),
+      file: 'live_input.csv',
+      line: state.rows.length + 2,
+      project_id: projectId,
+      city,
+      store_id: storeId,
+      store_name: storeName,
+      date: dateStr,
+      footfall: Number(rawFootfall) || 0,
+      sales: Number(rawSales) || 0,
+      cost: Number(rawCost) || 0,
+      raw_footfall: rawFootfall,
+      raw_sales: rawSales,
+      raw_cost: rawCost,
+      photo,
+      promoter: '现场录入'
+    });
+    toast(`已加入 ${projectId !== 'DEFAULT' ? '[' + projectId + '] ' : ''}${city}-${storeId} 并实时重算异常`);
+    renderAudit();
+  });
+
+  // Export full Kit Markdown (U11: includes weekly hours, time_saved column & Day 1-5 playbook)
+  function downloadTextFile(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('btn-export-kit-md').addEventListener('click', () => {
+    const d = KIT_DATA[state.kitLine];
+    const gv = getKitGateViewData(d);
+    const lines = [
+      `# WorkBuddy 落地第一公里推广弹药包 · ${d.name}`,
+      '',
+      `> 预估周省时（推测）：约 ${gv.weeklyHoursLow.toFixed(1)}–${gv.weeklyHoursHigh.toFixed(1)}h/周（按各工序保守/乐观区间累加，待条线校准，非承诺）`,
+      ...(gv.mildActive ? [`> 轻度编造模式导出：已剔除 ${gv.droppedQuotes} 条未命中原文的引用（剔除率 ${gv.dropRatePct}% ≤ 30%，对齐负向测试 t01）。`] : []),
+      '',
+      '## 一、场景匹配矩阵（每条挂官方原文依据 + 预估省时）',
+      '| 工序 | 工具能力 | 判定 | 这一步怎么用 | 依据 | 预估省时（推测） | 官方原文（逐字） |',
+      '|---|---|---|---|---|---|---|',
+      ...gv.matrixRows.map(m => `| ${m.step} | ${m.cap} | **${m.fit}** | ${m.how} | ${m.why} | ${m.time_saved || '-'} | “${m.quote}” |`),
+      '',
+      '## 二、分层培训脚本',
+      ...d.training.map(t => `### ${t.role}（${t.focus}）\n` + t.items.map(i => `- ${i}`).join('\n')),
+      '',
+      '## 三、FAQ 预答库',
+      ...gv.faqs.map((f, idx) => `${idx + 1}. **Q：${f.q}**\n   A：${f.a}（原文：“${f.quote}”）`),
+      '',
+      '## 四、双轨效能指标',
+      '| 指标 | 口径（谁填 / 周期 / 单位） | 责任岗位 |',
+      '|---|---|---|',
+      ...d.metrics.map(m => `| ${m.name} | ${m.definition} | ${m.owner} |`),
+      '',
+      '## 五、需人确认清单',
+      ...d.confirm.map((c, i) => `${i + 1}. [ ] ${c}`),
+      '',
+      '## 六、首周试点剧本（Day 1–5 入职执行手册 · 待与条线主管校准）',
+      '| 日程 | 关键动作 | 对接角色 | 调用弹药包模块 | 当天产出物 |',
+      '|---|---|---|---|---|',
+      ...(d.pilotPlaybook || []).map(p => `| ${p.day} | ${p.action} | ${p.target_role} | ${p.kit_module} | ${p.deliverable} |`)
+    ];
+    downloadTextFile(`workbuddy_kit_${state.kitLine}.md`, lines.join('\n'));
+    toast(`已导出 workbuddy_kit_${state.kitLine}.md`);
+  });
+
+  // SKILL.md Skeleton + WeCom Promo Copy Modal
+  const skillModal = document.getElementById('skill-modal');
+  function buildSkillSkeleton(d) {
+    const gv = getKitGateViewData(d);
+    return `---
+name: diansheng-${state.kitLine}-assistant
+description: 面向电声股份【${d.name}】的 WorkBuddy 标准化执行技能。覆盖${gv.matrixRows.slice(0, 6).map(m => m.step).join('、')}等核心环节；引用逐字核对 ${d.stats.totalQuotes}/${d.stats.totalQuotes}，强制保留人工签字红线。
+---
+
+# ${d.name} · WorkBuddy 标准化执行技能（由弹药包自动编译）
+
+## 执行步骤与能力依据
+${gv.matrixRows.map((m, i) => `${i + 1}. **${m.step}（${m.fit} · ${m.cap}）**：${m.how}\n   - 能力依据：「${m.quote}」\n   - 省时测算参考：${m.time_saved || '待与条线校准'}`).join('\n')}
+
+## 安全红线与需人签字确认（严禁越权）
+${d.confirm.map(c => `- [ ] ${c}`).join('\n')}
+
+## 配套双轨效能跟踪指标
+${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('\n')}
+`;
+  }
+
+  function buildWeComCopy(d) {
+    const first = d.matches[0] || { step: 'P1', how: '输入材料输出初稿' };
+    const mid = d.matches[Math.min(1, d.matches.length - 1)] || first;
+    return `【试点群通知｜今天就能少加 30 分钟班】\n各位小伙伴，针对咱们【${d.name}】每周最耗人的重复表格和整理活，我已经按 WorkBuddy 官方规范封装好了第一版一键技能包。\n\n不用学写复杂提示词，今天直接试试这 2 件事：\n1. ${first.step}：${first.how}\n2. ${mid.step}：${mid.how}\n\n遇到任何卡点直接在群里 @ 我，我当天帮大家迭代优化！`;
+  }
+
+  document.getElementById('btn-open-skill-gen').addEventListener('click', () => {
+    const d = KIT_DATA[state.kitLine];
+    document.getElementById('wecom-copy-box').textContent = buildWeComCopy(d);
+    document.getElementById('skill-md-box').textContent = buildSkillSkeleton(d);
+    skillModal.classList.remove('hidden');
+    skillModal.classList.add('flex');
+  });
+
+  document.getElementById('btn-close-skill-modal').addEventListener('click', () => {
+    skillModal.classList.add('hidden');
+    skillModal.classList.remove('flex');
+  });
+
+  document.getElementById('btn-copy-wecom').addEventListener('click', () => {
+    const txt = document.getElementById('wecom-copy-box').textContent || '';
+    copyTextToClipboard(txt, '企微推广文案已复制');
+  });
+
+  document.getElementById('btn-download-skill-md').addEventListener('click', () => {
+    const d = KIT_DATA[state.kitLine];
+    downloadTextFile(`SKILL_${state.kitLine}.md`, buildSkillSkeleton(d));
+    toast(`已导出 SKILL_${state.kitLine}.md`);
+  });
+
+  // Init
+  renderView();
+  renderAudit();
+  renderKit();
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+})();
+</script>
+</body>
+</html>
