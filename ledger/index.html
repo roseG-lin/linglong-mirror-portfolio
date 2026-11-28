@@ -954,7 +954,7 @@ footer a{color:var(--accent);text-decoration:none}
       </div>
       <div class="tgrp" role="group" aria-label="更多操作">
         <button class="tbtn" id="btnVideoPip" type="button" title="小窗悬浮播放">画中画</button>
-        <a class="tbtn" href="./assets/intro-video-hd.mp4" download="林润基-FDE-48秒介绍-1080P.mp4" title="下载 1080P 视频（8.7MB）">下载 8.7MB</a>
+        <a class="tbtn" href="./assets/intro-video-hd.mp4" download="林润基-FDE-48秒介绍-1080P.mp4" title="下载 1080P 视频（8.7MB）">下载 6.6MB</a>
       </div>
     </div>
   </div>
@@ -2700,6 +2700,23 @@ footer a{color:var(--accent);text-decoration:none}
           } else pipBtn.hidden=true;
         }
         markQuality();
+
+        /* 可见即预热：视频区进入视口后静默拉流，点开即播（省流/2g 跳过） */
+        var warmed=false;
+        if('IntersectionObserver' in window){
+          var io=new IntersectionObserver(function(es){
+            for(var i=0;i<es.length;i++){
+              if(es[i].isIntersecting&&!warmed){
+                warmed=true; io.disconnect();
+                var cn=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
+                if(cn.saveData||/^(slow-)?2g$/i.test(cn.effectiveType||'')) return;
+                if(!vid.getAttribute('src')) vid.src=STREAMS[curQ].url;
+                vid.preload='auto';
+              }
+            }
+          },{threshold:0.25});
+          io.observe(thumb);
+        }
       }catch(err){ /* 视频为增强功能，任何异常不影响台账主链路 */ }
     })();
 
