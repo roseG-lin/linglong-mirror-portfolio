@@ -143,8 +143,13 @@
         <button type="button" data-view="roadmap" class="nav-pill relative h-full inline-flex items-center px-1 text-[15px] font-bold transition whitespace-nowrap">30/60/90 全景</button>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="https://www.remifei.cn/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] hover:text-[#1985FF] transition shrink-0" title="林润基个人作品集">作品集 remifei.cn ↗</a>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-header-video" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bm-btn transition shrink-0" title="观看 45 秒个人介绍与双原型演示视频">
+          <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">45秒介绍视频</span>
+          <span class="sm:hidden">视频</span>
+        </button>
+        <a href="https://www.remifei.cn/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] hover:text-[#1985FF] transition shrink-0" title="林润基个人作品集">作品集 <span class="hidden sm:inline">remifei.cn </span>↗</a>
         <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/25">
           <span class="w-1.5 h-1.5 rounded-full bg-[#1985FF]"></span>
           零外网 · 数据同源
@@ -160,7 +165,83 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pb-12 space-y-7 sm:space-y-8 overflow-x-hidden">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pb-12 space-y-6 sm:space-y-8 overflow-x-hidden">
+
+    <!-- ==================== CANDIDATE 45s VIDEO INTRO & CHAPTER PLAYER ==================== -->
+    <section id="video-intro-section" aria-label="45 秒个人介绍与原型演示视频" class="bm-card rounded-2xl p-3.5 sm:p-5 space-y-4 min-w-0">
+      <div class="flex flex-col md:flex-row md:items-center gap-4 min-w-0">
+        <!-- Left: Clickable 16:9 Video Thumbnail -->
+        <button id="btn-thumb-play" type="button" class="group relative w-full md:w-56 aspect-video rounded-xl overflow-hidden border border-[#E4E7ED] bg-[#091A47] shrink-0 text-left focus:outline-none focus:ring-2 focus:ring-[#1985FF]" title="点击展开播放 45 秒视频">
+          <img src="./assets/intro-poster.jpg" width="1920" height="1080" alt="林润基 45 秒自我介绍与电声双原型演示视频封面" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+          <div class="absolute inset-0 bg-[#091A47]/25 group-hover:bg-[#091A47]/10 transition flex items-center justify-center">
+            <span class="w-11 h-11 rounded-full bg-[#1985FF]/95 text-white shadow-lg flex items-center justify-center group-hover:scale-110 transition">
+              <i data-lucide="play" class="w-5 h-5 fill-white ml-0.5"></i>
+            </span>
+          </div>
+          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-[#091A47]/85 text-white font-mono text-[10px] font-semibold">00:45 · 1080P</span>
+          <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#1985FF]/90 text-white text-[10px] font-semibold">先看 45 秒介绍</span>
+        </button>
+
+        <!-- Center: Simple Intro + 5 Interactive Chapter Jump Chips -->
+        <div class="flex-1 min-w-0 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-[#303133] tracking-tight">林润基 · 45 秒个人介绍与电声双原型导览</h2>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/30">有声讲解 · 含清晰字幕</span>
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-[#F5F7FA] text-[#606266] border border-[#E4E7ED]">支持倍速 · 章节直达 · 画中画</span>
+          </div>
+          <p class="text-xs text-[#606266] leading-relaxed">
+            从电声股份公开三季报（营收 22.16 亿 / 净利率约 1.00%）切入「向交付与结案要人效」，45 秒速览 38 个月政企售前与 AI 落地实绩，并直击中文表头自适应、SHA-256 脱敏与 <span class="font-mono text-[#1985FF] font-semibold">EXIT 5</span> 防编造拒稿门禁（30/30 测试全绿）。
+          </p>
+          <div id="video-strip-chapters" class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Inline Expand & Cinema Modal Triggers -->
+        <div class="flex sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2 shrink-0">
+          <button id="btn-toggle-inline-video" type="button" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bm-btn transition whitespace-nowrap">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i>
+            <span id="inline-video-btn-label">展开视频播放</span>
+          </button>
+          <button id="btn-open-video-modal" type="button" class="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] hover:text-[#1985FF] transition whitespace-nowrap">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#1985FF]"></i>
+            <span>影院大屏观看</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Inline Theater Player -->
+      <div id="inline-video-drawer" class="hidden pt-2 border-t border-[#EBEEF5] space-y-3 fade-up">
+        <div class="rounded-2xl overflow-hidden bg-[#091A47] border border-[#1985FF]/35 shadow-lg">
+          <div class="max-w-4xl mx-auto">
+            <video id="intro-video-inline" class="w-full aspect-video block bg-black" controls playsinline preload="metadata" poster="./assets/intro-poster.jpg" src="./assets/intro-demo.mp4">
+              您的浏览器暂不支持 HTML5 视频播放，可下载或使用现代浏览器打开。
+            </video>
+          </div>
+        </div>
+        <!-- Player Experience Enhancement Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-[#F5F7FA] border border-[#E4E7ED] rounded-xl px-3.5 py-2.5 text-xs">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="font-semibold text-[#303133] shrink-0">当前章节：</span>
+            <span id="inline-chapter-status" class="px-2 py-0.5 rounded bg-[#EBF5FF] text-[#1985FF] font-semibold">00:00 破题切入</span>
+            <button id="btn-video-jump-demo" type="button" class="text-[11px] font-medium text-[#1985FF] hover:underline shrink-0">↓ 去下方实操沙盘试试看</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-1 bg-white border border-[#DCDFE6] rounded-md p-0.5">
+              <span class="text-[10px] text-[#909399] px-1.5">倍速</span>
+              <button type="button" data-rate="1" class="video-rate-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-[#1985FF] text-white transition">1.0x</button>
+              <button type="button" data-rate="1.25" class="video-rate-btn px-2 py-0.5 rounded text-[11px] font-medium text-[#606266] hover:text-[#1985FF] transition">1.25x</button>
+              <button type="button" data-rate="1.5" class="video-rate-btn px-2 py-0.5 rounded text-[11px] font-medium text-[#606266] hover:text-[#1985FF] transition">1.5x</button>
+            </div>
+            <button id="btn-video-pip" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DCDFE6] text-[#303133] hover:border-[#1985FF] hover:text-[#1985FF] text-[11px] font-medium transition" title="开启小窗悬浮，边看讲解边操作下方工作台">
+              <i data-lucide="picture-in-picture-2" class="w-3.5 h-3.5 text-[#1985FF]"></i>
+              <span>小窗边看边试</span>
+            </button>
+            <button id="btn-collapse-inline-video" type="button" class="px-2.5 py-1 rounded-md text-[11px] text-[#909399] hover:text-[#303133] hover:bg-white transition">收起播放器 ▲</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== BRANDMAX-INSPIRED 4-PILLAR BUSINESS ACCORDION RAIL ==================== -->
     <section aria-label="电声四大业务场景与原型映射" class="space-y-2.5 min-w-0">
@@ -636,6 +717,10 @@
         <div class="text-xl sm:text-2xl font-bold tracking-tight">把一线「自然发热」的经验，变成办公室分钟级可复用的确定性系统</div>
         <p class="text-xs sm:text-sm text-white/80 leading-relaxed">我负责需求拆解、规则边界定义、防编造门禁与多端验收；AI 负责生成实现与繁杂工序整理——欢迎随时切换任一视图实测。</p>
         <div class="flex flex-wrap items-center gap-5 pt-2 text-xs sm:text-sm font-medium">
+          <button id="btn-footer-video" type="button" class="inline-flex items-center gap-2 text-white hover:opacity-80 transition">
+            <span class="w-5 h-5 rounded-full bg-[#1985FF] border border-white/60 inline-flex items-center justify-center text-[10px]">▶</span>
+            <span>观看 45 秒介绍视频</span>
+          </button>
           <button type="button" data-jump-view="audit" class="bm-quick-jump inline-flex items-center gap-2 text-white hover:opacity-80 transition">
             <span class="w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center text-[10px]">→</span>
             <span>实测多城结案核查</span>
@@ -664,6 +749,37 @@
       求职定向验证原型 · 界面色板（#FFFFFF / #1985FF / #409EFF / #091A47）与功能排版节奏致敬电声股份官网公开风格，严禁且未冒用任何企业商标 Logo · 数据均为公开资料构造的脱敏模拟样例
     </div>
   </footer>
+
+  <!-- Cinema Video Modal (Fullscreen Theater Mode) -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#06102D]/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-[#091A47] border border-[#409EFF]/35 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden fade-up text-white">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-white/15 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-sm font-bold truncate">林润基 · 45 秒个人介绍与电声双原型演示（影院视图）</div>
+          <div class="text-[11px] text-[#79BBFF] truncate">支持点选章节直跳 / 1.0x-1.5x 倍速播放 / 按 Esc 退出</div>
+        </div>
+        <button id="btn-close-video-modal" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-white/80 hover:text-white transition shrink-0" aria-label="关闭视频">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="bg-black">
+        <video id="intro-video-modal" class="w-full aspect-video max-h-[65vh] block mx-auto" controls playsinline preload="none" poster="./assets/intro-poster.jpg" src="./assets/intro-demo.mp4">
+          您的浏览器暂不支持 HTML5 视频播放。
+        </video>
+      </div>
+      <div class="px-4 sm:px-6 py-3.5 bg-[#0D235C] border-t border-white/15 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <div id="video-modal-chapters" class="flex flex-wrap items-center gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[11px] text-white/70">倍速</span>
+          <button type="button" data-rate="1" class="video-rate-btn px-2 py-1 rounded text-[11px] font-semibold bg-[#1985FF] text-white transition">1.0x</button>
+          <button type="button" data-rate="1.25" class="video-rate-btn px-2 py-1 rounded text-[11px] font-medium text-white/80 hover:text-white bg-white/10 transition">1.25x</button>
+          <button type="button" data-rate="1.5" class="video-rate-btn px-2 py-1 rounded text-[11px] font-medium text-white/80 hover:text-white bg-white/10 transition">1.5x</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Markdown Preview Modal -->
   <div id="md-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#091A47]/45 backdrop-blur-xs p-4">
@@ -2647,6 +2763,237 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
     downloadTextFile(`SKILL_${state.kitLine}.md`, buildSkillSkeleton(d));
     toast(`已导出 SKILL_${state.kitLine}.md`);
   });
+
+  // ==================== CANDIDATE INTRO VIDEO & THEATER EXPERIENCE ====================
+  (function initVideoExperience() {
+    const CHAPTERS = [
+      { id: 's1', start: 0, label: '00:00 破题切入', view: 'roadmap' },
+      { id: 's2', start: 6, label: '00:06 38个月战绩', view: 'roadmap' },
+      { id: 's3', start: 15, label: '00:15 四步闭环法', view: 'roadmap' },
+      { id: 's4', start: 24, label: '00:24 双原型实操', view: 'audit' },
+      { id: 's5', start: 35, label: '00:35 30项测试与联系', view: 'kit' }
+    ];
+
+    const inlineDrawer = document.getElementById('inline-video-drawer');
+    const inlineVid = document.getElementById('intro-video-inline');
+    const modalEl = document.getElementById('video-modal');
+    const modalVid = document.getElementById('intro-video-modal');
+    const stripChaptersEl = document.getElementById('video-strip-chapters');
+    const modalChaptersEl = document.getElementById('video-modal-chapters');
+    const statusBadge = document.getElementById('inline-chapter-status');
+    const toggleBtnLabel = document.getElementById('inline-video-btn-label');
+
+    if (!inlineDrawer || !inlineVid || !modalEl || !modalVid) return;
+
+    let activeChapterIdx = 0;
+    let currentRate = 1;
+
+    function getChapterIdxByTime(sec) {
+      let idx = 0;
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        if (sec >= CHAPTERS[i].start - 0.15) idx = i;
+      }
+      return idx;
+    }
+
+    function renderChapterButtons() {
+      if (stripChaptersEl) {
+        stripChaptersEl.innerHTML = CHAPTERS.map((ch, idx) => `
+          <button type="button" data-ch-idx="${idx}" class="v-strip-ch px-2.5 py-1 rounded-md text-[11px] font-medium border transition ${
+            idx === activeChapterIdx
+              ? 'bg-[#1985FF] text-white border-[#1985FF]'
+              : 'bg-[#F5F7FA] text-[#606266] border-[#E4E7ED] hover:border-[#1985FF] hover:text-[#1985FF]'
+          }">${escapeHtml(ch.label)}</button>
+        `).join('');
+        stripChaptersEl.querySelectorAll('.v-strip-ch').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.chIdx);
+            openInlineVideo(CHAPTERS[idx].start, true);
+          });
+        });
+      }
+      if (modalChaptersEl) {
+        modalChaptersEl.innerHTML = CHAPTERS.map((ch, idx) => `
+          <button type="button" data-mch-idx="${idx}" class="v-modal-ch px-2.5 py-1 rounded-md text-[11px] font-medium border transition ${
+            idx === activeChapterIdx
+              ? 'bg-[#1985FF] text-white border-[#1985FF]'
+              : 'bg-white/10 text-white/85 border-white/15 hover:bg-white/20'
+          }">${escapeHtml(ch.label)}</button>
+        `).join('');
+        modalChaptersEl.querySelectorAll('.v-modal-ch').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.mchIdx);
+            seekAndPlay(modalVid, CHAPTERS[idx].start);
+          });
+        });
+      }
+      if (statusBadge) {
+        statusBadge.textContent = CHAPTERS[activeChapterIdx].label;
+      }
+    }
+
+    function seekAndPlay(vidEl, sec) {
+      const target = Math.max(0, Number(sec) || 0);
+      if (vidEl.readyState >= 1) {
+        vidEl.currentTime = target;
+        vidEl.playbackRate = currentRate;
+        vidEl.play().catch(() => {});
+      } else {
+        const onMeta = () => {
+          vidEl.currentTime = target;
+          vidEl.playbackRate = currentRate;
+          vidEl.play().catch(() => {});
+        };
+        vidEl.addEventListener('loadedmetadata', onMeta, { once: true });
+        vidEl.load();
+      }
+      activeChapterIdx = getChapterIdxByTime(target);
+      renderChapterButtons();
+    }
+
+    function closeVideoModal() {
+      const lastModalTime = modalVid.currentTime || 0;
+      modalVid.pause();
+      if (lastModalTime > 0 && !inlineDrawer.classList.contains('hidden')) {
+        if (inlineVid.readyState >= 1) {
+          inlineVid.currentTime = lastModalTime;
+        }
+      }
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+    }
+
+    function openInlineVideo(seekSec, autoPlay) {
+      if (!modalEl.classList.contains('hidden')) closeVideoModal();
+      inlineDrawer.classList.remove('hidden');
+      if (toggleBtnLabel) toggleBtnLabel.textContent = '收起播放器';
+      if (typeof seekSec === 'number') {
+        seekAndPlay(inlineVid, seekSec);
+      } else if (autoPlay) {
+        inlineVid.playbackRate = currentRate;
+        inlineVid.play().catch(() => {});
+      }
+    }
+
+    function closeInlineVideo() {
+      inlineVid.pause();
+      inlineDrawer.classList.add('hidden');
+      if (toggleBtnLabel) toggleBtnLabel.textContent = '展开视频播放';
+    }
+
+    function openVideoModal(seekSec) {
+      const carryTime = typeof seekSec === 'number' ? seekSec : (inlineVid.currentTime || 0);
+      inlineVid.pause();
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+      seekAndPlay(modalVid, carryTime);
+    }
+
+    function applyPlaybackRate(rate) {
+      currentRate = Number(rate) || 1;
+      inlineVid.playbackRate = currentRate;
+      modalVid.playbackRate = currentRate;
+      document.querySelectorAll('.video-rate-btn').forEach(btn => {
+        const active = Number(btn.dataset.rate) === currentRate;
+        const inModal = Boolean(btn.closest('#video-modal'));
+        if (inModal) {
+          btn.className = active
+            ? 'video-rate-btn px-2 py-1 rounded text-[11px] font-semibold bg-[#1985FF] text-white transition'
+            : 'video-rate-btn px-2 py-1 rounded text-[11px] font-medium text-white/80 hover:text-white bg-white/10 transition';
+        } else {
+          btn.className = active
+            ? 'video-rate-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-[#1985FF] text-white transition'
+            : 'video-rate-btn px-2 py-0.5 rounded text-[11px] font-medium text-[#606266] hover:text-[#1985FF] transition';
+        }
+      });
+    }
+
+    [inlineVid, modalVid].forEach(vid => {
+      vid.addEventListener('timeupdate', () => {
+        const idx = getChapterIdxByTime(vid.currentTime);
+        if (idx !== activeChapterIdx) {
+          activeChapterIdx = idx;
+          renderChapterButtons();
+        }
+      });
+      vid.addEventListener('play', () => {
+        const other = vid === inlineVid ? modalVid : inlineVid;
+        if (!other.paused) other.pause();
+      });
+    });
+
+    document.getElementById('btn-toggle-inline-video').addEventListener('click', () => {
+      if (inlineDrawer.classList.contains('hidden')) openInlineVideo(undefined, true);
+      else closeInlineVideo();
+    });
+    document.getElementById('btn-thumb-play').addEventListener('click', () => openInlineVideo(0, true));
+    document.getElementById('btn-collapse-inline-video').addEventListener('click', closeInlineVideo);
+    document.getElementById('btn-open-video-modal').addEventListener('click', () => openVideoModal());
+    document.getElementById('btn-close-video-modal').addEventListener('click', closeVideoModal);
+
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+        closeVideoModal();
+      }
+    });
+
+    const headerVideoBtn = document.getElementById('btn-header-video');
+    if (headerVideoBtn) {
+      headerVideoBtn.addEventListener('click', () => {
+        openInlineVideo(0, true);
+        document.getElementById('video-intro-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    const footerVideoBtn = document.getElementById('btn-footer-video');
+    if (footerVideoBtn) {
+      footerVideoBtn.addEventListener('click', () => openVideoModal(0));
+    }
+
+    document.querySelectorAll('.video-rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyPlaybackRate(btn.dataset.rate);
+        toast(`已切换视频倍速：${btn.dataset.rate}x`);
+      });
+    });
+
+    const pipBtn = document.getElementById('btn-video-pip');
+    if (pipBtn) {
+      pipBtn.addEventListener('click', async () => {
+        if (!document.pictureInPictureEnabled || typeof inlineVid.requestPictureInPicture !== 'function') {
+          toast('当前浏览器环境暂不支持画中画小窗，可使用下方“影院大屏观看”', 'warn');
+          return;
+        }
+        try {
+          if (document.pictureInPictureElement) {
+            await document.exitPictureInPicture();
+          } else {
+            if (inlineVid.paused) await inlineVid.play().catch(() => {});
+            await inlineVid.requestPictureInPicture();
+            toast('已开启画中画小窗，可边看讲解边实操下方工作台');
+          }
+        } catch (err) {
+          toast('请先点击播放后再开启画中画小窗', 'warn');
+        }
+      });
+    }
+
+    const jumpDemoBtn = document.getElementById('btn-video-jump-demo');
+    if (jumpDemoBtn) {
+      jumpDemoBtn.addEventListener('click', () => {
+        const targetView = CHAPTERS[activeChapterIdx].view || 'audit';
+        state.view = targetView;
+        renderView();
+        const el = document.getElementById(`view-${targetView}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderChapterButtons();
+    applyPlaybackRate(1);
+  })();
 
   // Init
   renderView();
