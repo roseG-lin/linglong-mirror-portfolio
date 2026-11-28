@@ -213,10 +213,21 @@
       <!-- Expandable Inline Theater Player -->
       <div id="inline-video-drawer" class="hidden pt-2 border-t border-[#EBEEF5] space-y-3 fade-up">
         <div class="rounded-2xl overflow-hidden bg-[#091A47] border border-[#1985FF]/35 shadow-lg">
-          <div class="max-w-4xl mx-auto">
-            <video id="intro-video-inline" class="w-full aspect-video block bg-black" controls playsinline preload="metadata" poster="./assets/intro-poster.jpg" src="./assets/intro-demo.mp4">
-              您的浏览器暂不支持 HTML5 视频播放，可下载或使用现代浏览器打开。
-            </video>
+          <div id="inline-video-slot" class="max-w-4xl mx-auto">
+            <div id="video-stage-box" class="relative w-full aspect-video bg-black">
+              <video id="intro-video-inline" class="w-full h-full block bg-black object-contain" controls playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" x-webkit-airplay="allow" preload="metadata" poster="./assets/intro-poster.jpg">
+                您的浏览器暂不支持 HTML5 视频播放，可点击下方下载离线观看。
+              </video>
+              <div id="video-loading-overlay" class="hidden absolute inset-0 bg-[#091A47]/80 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2.5 p-4 text-center text-white z-10 pointer-events-none">
+                <div class="w-7 h-7 rounded-full border-2 border-[#79BBFF] border-t-transparent animate-spin"></div>
+                <div id="video-loading-text" class="text-xs sm:text-sm font-medium">正在加载视频首帧…</div>
+                <div id="video-loading-actions" class="hidden pointer-events-auto flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button id="btn-video-retry" type="button" class="px-3 py-1.5 rounded-lg bg-[#1985FF] hover:bg-[#409EFF] text-white text-xs font-semibold transition">点击立即播放 ▶</button>
+                  <button id="btn-video-switch-lite" type="button" class="hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-medium transition">切极速 540P (1.9MB)</button>
+                  <a id="btn-video-download-fallback" href="./assets/intro-demo-mobile.mp4" download="林润基-电声AI产品经理45秒介绍.mp4" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-medium transition">下载离线看</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <!-- Player Experience Enhancement Bar -->
@@ -228,6 +239,11 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex items-center gap-1 bg-white border border-[#DCDFE6] rounded-md p-0.5">
+              <span class="text-[10px] text-[#909399] px-1.5">清晰度</span>
+              <button type="button" data-quality="mobile" class="video-quality-btn px-2 py-0.5 rounded text-[11px] font-medium text-[#606266] hover:text-[#1985FF] transition">极速 540P</button>
+              <button type="button" data-quality="hd" class="video-quality-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-[#1985FF] text-white transition">高清 720P</button>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-white border border-[#DCDFE6] rounded-md p-0.5">
               <span class="text-[10px] text-[#909399] px-1.5">倍速</span>
               <button type="button" data-rate="1" class="video-rate-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-[#1985FF] text-white transition">1.0x</button>
               <button type="button" data-rate="1.25" class="video-rate-btn px-2 py-0.5 rounded text-[11px] font-medium text-[#606266] hover:text-[#1985FF] transition">1.25x</button>
@@ -237,6 +253,9 @@
               <i data-lucide="picture-in-picture-2" class="w-3.5 h-3.5 text-[#1985FF]"></i>
               <span>小窗边看边试</span>
             </button>
+            <a href="./assets/intro-demo-mobile.mp4" download="林润基-电声AI产品经理45秒介绍.mp4" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DCDFE6] text-[#606266] hover:border-[#1985FF] hover:text-[#1985FF] text-[11px] font-medium transition" title="离线下载极速版 1.9MB MP4">
+              <span>下载(1.9MB)</span>
+            </a>
             <button id="btn-collapse-inline-video" type="button" class="px-2.5 py-1 rounded-md text-[11px] text-[#909399] hover:text-[#303133] hover:bg-white transition">收起播放器 ▲</button>
           </div>
         </div>
@@ -762,11 +781,7 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="bg-black">
-        <video id="intro-video-modal" class="w-full aspect-video max-h-[65vh] block mx-auto" controls playsinline preload="none" poster="./assets/intro-poster.jpg" src="./assets/intro-demo.mp4">
-          您的浏览器暂不支持 HTML5 视频播放。
-        </video>
-      </div>
+      <div id="modal-video-slot" class="bg-black w-full flex items-center justify-center"></div>
       <div class="px-4 sm:px-6 py-3.5 bg-[#0D235C] border-t border-white/15 flex flex-wrap items-center justify-between gap-2.5 text-xs">
         <div id="video-modal-chapters" class="flex flex-wrap items-center gap-1.5">
           <!-- Populated by JS -->
@@ -2773,20 +2788,119 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
       { id: 's4', start: 24, label: '00:24 双原型实操', view: 'audit' },
       { id: 's5', start: 35, label: '00:35 30项测试与联系', view: 'kit' }
     ];
+    const STREAMS = {
+      mobile: { url: './assets/intro-demo-mobile.mp4', label: '极速 540P' },
+      hd: { url: './assets/intro-demo.mp4', label: '高清 720P' }
+    };
 
     const inlineDrawer = document.getElementById('inline-video-drawer');
-    const inlineVid = document.getElementById('intro-video-inline');
+    const inlineSlot = document.getElementById('inline-video-slot');
+    const stageBox = document.getElementById('video-stage-box');
+    const vidEl = document.getElementById('intro-video-inline');
+    const loadingOverlay = document.getElementById('video-loading-overlay');
+    const loadingText = document.getElementById('video-loading-text');
+    const loadingActions = document.getElementById('video-loading-actions');
+    const switchLiteBtn = document.getElementById('btn-video-switch-lite');
+    const retryBtn = document.getElementById('btn-video-retry');
     const modalEl = document.getElementById('video-modal');
-    const modalVid = document.getElementById('intro-video-modal');
+    const modalSlot = document.getElementById('modal-video-slot');
     const stripChaptersEl = document.getElementById('video-strip-chapters');
     const modalChaptersEl = document.getElementById('video-modal-chapters');
     const statusBadge = document.getElementById('inline-chapter-status');
     const toggleBtnLabel = document.getElementById('inline-video-btn-label');
 
-    if (!inlineDrawer || !inlineVid || !modalEl || !modalVid) return;
+    if (!inlineDrawer || !inlineSlot || !stageBox || !vidEl || !modalEl || !modalSlot) return;
+
+    function detectMobileFastDefault() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+      const narrow = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+      const slowNet = Boolean(conn.saveData) || /^(slow-)?2g|3g$/i.test(conn.effectiveType || '');
+      return narrow || slowNet;
+    }
 
     let activeChapterIdx = 0;
     let currentRate = 1;
+    let currentQuality = detectMobileFastDefault() ? 'mobile' : 'hd';
+    let wantPlay = false;
+    let pendingSeekSec = null;
+    let stallTimer = null;
+
+    function clearStallTimer() {
+      if (stallTimer) {
+        clearTimeout(stallTimer);
+        stallTimer = null;
+      }
+    }
+
+    function getBufferedPct() {
+      if (!vidEl.duration || !isFinite(vidEl.duration) || !vidEl.buffered || vidEl.buffered.length === 0) return 0;
+      try {
+        const end = vidEl.buffered.end(vidEl.buffered.length - 1);
+        return Math.min(100, Math.max(0, Math.round((end / vidEl.duration) * 100)));
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function showLoadingState(msg, showActions) {
+      if (!loadingOverlay) return;
+      loadingOverlay.classList.remove('hidden');
+      if (loadingText) loadingText.textContent = msg;
+      if (loadingActions) {
+        loadingActions.classList.toggle('hidden', !showActions);
+      }
+      if (switchLiteBtn) {
+        switchLiteBtn.classList.toggle('hidden', currentQuality === 'mobile');
+      }
+    }
+
+    function hideLoadingState() {
+      clearStallTimer();
+      if (!loadingOverlay) return;
+      loadingOverlay.classList.add('hidden');
+      if (loadingActions) loadingActions.classList.add('hidden');
+    }
+
+    function startStallGuard() {
+      clearStallTimer();
+      stallTimer = setTimeout(() => {
+        if (wantPlay && (vidEl.paused || vidEl.readyState < 3)) {
+          const pct = getBufferedPct();
+          showLoadingState(
+            `当前网络缓冲较慢（${STREAMS[currentQuality].label} · 已缓冲 ${pct}%），可点重连或切极速离线版`,
+            true
+          );
+        }
+      }, 6000);
+    }
+
+    // Synchronous play call inside user gesture unlocks iOS Safari & WeChat X5
+    function playSyncWithUiGuard() {
+      wantPlay = true;
+      vidEl.playbackRate = currentRate;
+      if (vidEl.readyState < 3) {
+        const pct = getBufferedPct();
+        showLoadingState(`正在缓冲${STREAMS[currentQuality].label}视频（${pct}%）…`, false);
+        startStallGuard();
+      } else {
+        hideLoadingState();
+      }
+      try {
+        const p = vidEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (vidEl.readyState >= 3) hideLoadingState();
+          }).catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            wantPlay = false;
+            clearStallTimer();
+            showLoadingState('请再轻点一次“立即播放”启动声音画面', true);
+          });
+        }
+      } catch (e) {
+        showLoadingState('请点击播放按钮或下载离线观看', true);
+      }
+    }
 
     function getChapterIdxByTime(sec) {
       let idx = 0;
@@ -2823,7 +2937,7 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
         modalChaptersEl.querySelectorAll('.v-modal-ch').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.mchIdx);
-            seekAndPlay(modalVid, CHAPTERS[idx].start);
+            seekAndPlay(CHAPTERS[idx].start);
           });
         });
       }
@@ -2832,35 +2946,22 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
       }
     }
 
-    function seekAndPlay(vidEl, sec) {
+    function seekAndPlay(sec) {
       const target = Math.max(0, Number(sec) || 0);
-      if (vidEl.readyState >= 1) {
+      if (target === 0 && (vidEl.currentTime || 0) < 0.25) {
+        pendingSeekSec = null;
+        playSyncWithUiGuard();
+      } else if (vidEl.readyState >= 1) {
+        pendingSeekSec = null;
         vidEl.currentTime = target;
-        vidEl.playbackRate = currentRate;
-        vidEl.play().catch(() => {});
+        playSyncWithUiGuard();
       } else {
-        const onMeta = () => {
-          vidEl.currentTime = target;
-          vidEl.playbackRate = currentRate;
-          vidEl.play().catch(() => {});
-        };
-        vidEl.addEventListener('loadedmetadata', onMeta, { once: true });
-        vidEl.load();
+        // Store target seek and immediately trigger synchronous play() to keep mobile tap gesture!
+        pendingSeekSec = target;
+        playSyncWithUiGuard();
       }
       activeChapterIdx = getChapterIdxByTime(target);
       renderChapterButtons();
-    }
-
-    function closeVideoModal() {
-      const lastModalTime = modalVid.currentTime || 0;
-      modalVid.pause();
-      if (lastModalTime > 0 && !inlineDrawer.classList.contains('hidden')) {
-        if (inlineVid.readyState >= 1) {
-          inlineVid.currentTime = lastModalTime;
-        }
-      }
-      modalEl.classList.add('hidden');
-      modalEl.classList.remove('flex');
     }
 
     function openInlineVideo(seekSec, autoPlay) {
@@ -2868,31 +2969,59 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
       inlineDrawer.classList.remove('hidden');
       if (toggleBtnLabel) toggleBtnLabel.textContent = '收起播放器';
       if (typeof seekSec === 'number') {
-        seekAndPlay(inlineVid, seekSec);
+        seekAndPlay(seekSec);
       } else if (autoPlay) {
-        inlineVid.playbackRate = currentRate;
-        inlineVid.play().catch(() => {});
+        playSyncWithUiGuard();
       }
     }
 
     function closeInlineVideo() {
-      inlineVid.pause();
+      wantPlay = false;
+      hideLoadingState();
+      vidEl.pause();
       inlineDrawer.classList.add('hidden');
       if (toggleBtnLabel) toggleBtnLabel.textContent = '展开视频播放';
     }
 
     function openVideoModal(seekSec) {
-      const carryTime = typeof seekSec === 'number' ? seekSec : (inlineVid.currentTime || 0);
-      inlineVid.pause();
+      const wasPlaying = !vidEl.paused;
+      const carryTime = typeof seekSec === 'number' ? seekSec : (vidEl.currentTime || 0);
       modalEl.classList.remove('hidden');
       modalEl.classList.add('flex');
-      seekAndPlay(modalVid, carryTime);
+      stageBox.classList.add('max-h-[65vh]', 'max-w-4xl', 'mx-auto');
+      modalSlot.appendChild(stageBox);
+      vidEl.playbackRate = currentRate;
+      if (typeof seekSec === 'number' || wasPlaying || carryTime > 0) {
+        if (carryTime > 0.25 && vidEl.readyState >= 1) {
+          vidEl.currentTime = carryTime;
+        }
+        if (typeof seekSec === 'number' || wasPlaying) {
+          playSyncWithUiGuard();
+        }
+      } else {
+        playSyncWithUiGuard();
+      }
+    }
+
+    function closeVideoModal() {
+      const wasPlaying = !vidEl.paused;
+      const inlineVisible = !inlineDrawer.classList.contains('hidden');
+      stageBox.classList.remove('max-h-[65vh]', 'max-w-4xl', 'mx-auto');
+      inlineSlot.appendChild(stageBox);
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      if (!inlineVisible) {
+        wantPlay = false;
+        hideLoadingState();
+        vidEl.pause();
+      } else if (wasPlaying) {
+        vidEl.pause();
+      }
     }
 
     function applyPlaybackRate(rate) {
       currentRate = Number(rate) || 1;
-      inlineVid.playbackRate = currentRate;
-      modalVid.playbackRate = currentRate;
+      vidEl.playbackRate = currentRate;
       document.querySelectorAll('.video-rate-btn').forEach(btn => {
         const active = Number(btn.dataset.rate) === currentRate;
         const inModal = Boolean(btn.closest('#video-modal'));
@@ -2908,18 +3037,86 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
       });
     }
 
-    [inlineVid, modalVid].forEach(vid => {
-      vid.addEventListener('timeupdate', () => {
-        const idx = getChapterIdxByTime(vid.currentTime);
-        if (idx !== activeChapterIdx) {
-          activeChapterIdx = idx;
-          renderChapterButtons();
-        }
+    function applyQuality(qualityKey, preserveState) {
+      if (!STREAMS[qualityKey]) return;
+      const resumeTime = vidEl.currentTime || 0;
+      const shouldPlay = preserveState ? (!vidEl.paused || wantPlay) : false;
+      currentQuality = qualityKey;
+      document.querySelectorAll('.video-quality-btn').forEach(btn => {
+        const active = btn.dataset.quality === currentQuality;
+        btn.className = active
+          ? 'video-quality-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-[#1985FF] text-white transition'
+          : 'video-quality-btn px-2 py-0.5 rounded text-[11px] font-medium text-[#606266] hover:text-[#1985FF] transition';
       });
-      vid.addEventListener('play', () => {
-        const other = vid === inlineVid ? modalVid : inlineVid;
-        if (!other.paused) other.pause();
-      });
+      if (preserveState) {
+        pendingSeekSec = resumeTime > 0.25 ? resumeTime : null;
+        vidEl.src = STREAMS[currentQuality].url;
+        if (shouldPlay) playSyncWithUiGuard();
+      } else {
+        vidEl.src = STREAMS[currentQuality].url;
+      }
+    }
+
+    vidEl.addEventListener('loadedmetadata', () => {
+      vidEl.playbackRate = currentRate;
+      if (pendingSeekSec !== null && pendingSeekSec > 0) {
+        const sec = pendingSeekSec;
+        pendingSeekSec = null;
+        vidEl.currentTime = sec;
+      }
+    });
+
+    vidEl.addEventListener('progress', () => {
+      if (wantPlay && vidEl.readyState < 3 && loadingText) {
+        const pct = getBufferedPct();
+        loadingText.textContent = `正在缓冲${STREAMS[currentQuality].label}视频（${pct}%）…`;
+      }
+    });
+
+    vidEl.addEventListener('waiting', () => {
+      if (wantPlay) {
+        const pct = getBufferedPct();
+        showLoadingState(`正在缓冲${STREAMS[currentQuality].label}视频（${pct}%）…`, false);
+        startStallGuard();
+      }
+    });
+
+    vidEl.addEventListener('canplay', () => {
+      if (!vidEl.paused || vidEl.readyState >= 3) {
+        hideLoadingState();
+      }
+    });
+
+    vidEl.addEventListener('playing', () => {
+      wantPlay = true;
+      hideLoadingState();
+    });
+
+    vidEl.addEventListener('pause', () => {
+      if (!vidEl.seeking) {
+        wantPlay = false;
+        hideLoadingState();
+      }
+    });
+
+    vidEl.addEventListener('ended', () => {
+      wantPlay = false;
+      hideLoadingState();
+    });
+
+    vidEl.addEventListener('error', () => {
+      wantPlay = false;
+      clearStallTimer();
+      showLoadingState('视频连接中断，请点重连或切极速/下载版观看', true);
+    });
+
+    vidEl.addEventListener('timeupdate', () => {
+      if (vidEl.readyState >= 3 && !vidEl.paused) hideLoadingState();
+      const idx = getChapterIdxByTime(vidEl.currentTime);
+      if (idx !== activeChapterIdx) {
+        activeChapterIdx = idx;
+        renderChapterButtons();
+      }
     });
 
     document.getElementById('btn-toggle-inline-video').addEventListener('click', () => {
@@ -2930,6 +3127,19 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
     document.getElementById('btn-collapse-inline-video').addEventListener('click', closeInlineVideo);
     document.getElementById('btn-open-video-modal').addEventListener('click', () => openVideoModal());
     document.getElementById('btn-close-video-modal').addEventListener('click', closeVideoModal);
+
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        if (vidEl.error) vidEl.load();
+        playSyncWithUiGuard();
+      });
+    }
+    if (switchLiteBtn) {
+      switchLiteBtn.addEventListener('click', () => {
+        applyQuality('mobile', true);
+        toast('已切换至极速 540P（1.9MB 快启流）');
+      });
+    }
 
     modalEl.addEventListener('click', (e) => {
       if (e.target === modalEl) closeVideoModal();
@@ -2959,10 +3169,17 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
       });
     });
 
+    document.querySelectorAll('.video-quality-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyQuality(btn.dataset.quality, true);
+        toast(`已切换视频清晰度：${STREAMS[btn.dataset.quality].label}`);
+      });
+    });
+
     const pipBtn = document.getElementById('btn-video-pip');
     if (pipBtn) {
       pipBtn.addEventListener('click', async () => {
-        if (!document.pictureInPictureEnabled || typeof inlineVid.requestPictureInPicture !== 'function') {
+        if (!document.pictureInPictureEnabled || typeof vidEl.requestPictureInPicture !== 'function') {
           toast('当前浏览器环境暂不支持画中画小窗，可使用下方“影院大屏观看”', 'warn');
           return;
         }
@@ -2970,8 +3187,8 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
           if (document.pictureInPictureElement) {
             await document.exitPictureInPicture();
           } else {
-            if (inlineVid.paused) await inlineVid.play().catch(() => {});
-            await inlineVid.requestPictureInPicture();
+            if (vidEl.paused) await vidEl.play().catch(() => {});
+            await vidEl.requestPictureInPicture();
             toast('已开启画中画小窗，可边看讲解边实操下方工作台');
           }
         } catch (err) {
@@ -2992,6 +3209,7 @@ ${d.metrics.map(m => `- **${m.name}**（${m.owner}）：${m.definition}`).join('
     }
 
     renderChapterButtons();
+    applyQuality(currentQuality, false);
     applyPlaybackRate(1);
   })();
 
