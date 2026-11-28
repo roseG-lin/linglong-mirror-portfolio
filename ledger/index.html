@@ -531,6 +531,67 @@ td.c{font-weight:600;color:var(--ink)}
   font-family:var(--mono);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--sub)
 }
 
+/* ---------- 作品视频 / 剧场 ---------- */
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+  border:1px solid var(--hair);background:var(--surface0);padding:0;cursor:pointer;
+  -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.vthumb:hover img,.vthumb:active img{transform:scale(1.03)}
+.vthumb-veil{position:absolute;inset:0;background:rgba(10,10,10,.30);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.vthumb:hover .vthumb-veil{background:rgba(10,10,10,.12)}
+.vthumb-playbtn{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);color:#0a0a0a;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.45);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.vthumb:hover .vthumb-playbtn,.vthumb:active .vthumb-playbtn{transform:scale(1.08)}
+.vthumb-playbtn svg{margin-left:3px}
+.vthumb-dur{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:8px;
+  background:rgba(10,10,10,.78);color:#fff;font:600 11px var(--mono);letter-spacing:.02em;backdrop-filter:blur(6px)}
+.vthumb-tag{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:8px;
+  background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);
+  font-size:11px;font-weight:600;backdrop-filter:blur(6px)}
+.theater{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:center;padding:14px}
+.theater[hidden]{display:none}
+.theater-backdrop{position:absolute;inset:0;background:rgba(6,6,8,.92);backdrop-filter:blur(10px)}
+.theater-body{position:relative;max-width:920px;width:100%;margin:0 auto;animation:tIn .28s cubic-bezier(.22,.61,.36,1)}
+@keyframes tIn{from{transform:translateY(12px) scale(.985)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .theater-body{animation:none}
+  .vthumb img,.vthumb-playbtn{transition:none}
+}
+.theater-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.theater-title{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.theater-close{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;
+  border:1px solid var(--hair);background:var(--card);color:var(--sub);cursor:pointer;transition:color .2s,border-color .2s}
+.theater-close:hover{color:var(--ink);border-color:var(--hair-hi)}
+.theater-stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
+  border:1px solid var(--hair-hi);box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.theater-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.theater-loading{position:absolute;inset:0;z-index:2;background:rgba(10,10,10,.74);backdrop-filter:blur(2px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.theater-loading[hidden]{display:none}
+.tl-spin{width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);border-top-color:transparent;animation:tlSpin 1s linear infinite}
+@keyframes tlSpin{to{transform:rotate(360deg)}}
+.tl-text{font-size:12.5px;color:var(--ink-body);max-width:34em}
+.tl-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tl-actions[hidden]{display:none}
+.tl-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:10px;border:1px solid var(--accent-border);
+  background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;transition:filter .2s}
+.tl-btn:hover{filter:brightness(1.15)}
+.tl-btn.ghost{background:var(--fill);border-color:var(--hair);color:var(--ink-body)}
+.theater-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.tgrp{display:inline-flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:3px}
+.tgrp .lbl{font-size:10px;color:var(--faint);padding:0 6px}
+.tbtn{border:0;background:transparent;color:var(--sub);font-size:11px;font-weight:500;padding:4px 9px;border-radius:7px;
+  cursor:pointer;text-decoration:none;transition:color .2s,background .2s;-webkit-appearance:none;appearance:none}
+.tbtn:hover{color:var(--ink)}
+.tbtn.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+@media (max-width:420px){
+  .theater{padding:10px}
+  .theater-stage{border-radius:12px}
+  .theater-bar{justify-content:flex-start}
+}
+
 /* ---------- 空态 / 实测 / 外观 / 页脚 ---------- */
 .empty{background:var(--card);border:1px dashed var(--hair);border-radius:16px;padding:30px 18px;text-align:center}
 .empty b{display:block;font-size:15.5px;color:var(--ink);margin-top:8px}
@@ -647,6 +708,17 @@ footer a{color:var(--accent);text-decoration:none}
       <div class="source-bar" id="homeSourceBar"></div>
       <div class="rc-stats" id="entries"></div>
       <a class="runline" href="#/run" id="homeRunLink"></a>
+    </section>
+
+    <section>
+      <h2 class="sec-h">作品视频 · 48 秒</h2>
+      <div class="sec-sub">从客户现场到原型工作台，一支片讲完。支持双画质、倍速与画中画。</div>
+      <button class="vthumb" id="btnThumbPlay" type="button" title="点击播放 48 秒介绍视频" aria-label="播放 48 秒介绍与原型导览视频">
+        <img src="./assets/intro-poster.jpg" alt="48 秒介绍视频封面：林润基 · FDE" width="1280" height="720" loading="lazy">
+        <span class="vthumb-veil" aria-hidden="true"><i class="vthumb-playbtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i></span>
+        <span class="vthumb-dur">00:48 · 1080P</span>
+        <span class="vthumb-tag">先看 48 秒</span>
+      </button>
     </section>
 
     <section>
@@ -843,6 +915,50 @@ footer a{color:var(--accent);text-decoration:none}
 
 <div class="tabbar"><div class="in" id="tabs"><span class="leaf" id="tabLeaf"></span></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 作品视频剧场层（fixed 覆盖层，不参与视图路由） -->
+<div class="theater" id="theater" hidden>
+  <div class="theater-backdrop" id="theaterBackdrop"></div>
+  <div class="theater-body" role="dialog" aria-modal="true" aria-label="作品视频播放器">
+    <div class="theater-head">
+      <div class="theater-title">林润基 · 48 秒介绍与原型导览</div>
+      <button class="theater-close" id="btnTheaterClose" type="button" aria-label="关闭视频">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="theater-stage" id="theaterStage">
+      <video id="theaterVideo" playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" poster="./assets/intro-poster.jpg" controls>
+        您的浏览器暂不支持 HTML5 视频播放，可通过下方按钮下载离线观看。
+      </video>
+      <div class="theater-loading" id="theaterLoading" hidden>
+        <div class="tl-spin" aria-hidden="true"></div>
+        <div class="tl-text" id="theaterLoadingText">正在加载视频…</div>
+        <div class="tl-actions" id="theaterLoadingActions" hidden>
+          <button class="tl-btn" id="btnVideoRetry" type="button">立即播放</button>
+          <button class="tl-btn ghost" id="btnVideoSwitchLite" type="button" hidden>切极速 540P</button>
+          <a class="tl-btn ghost" id="btnVideoDownload" href="./assets/intro-video-mobile.mp4" download="林润基-FDE-48秒介绍-540P.mp4">下载离线看</a>
+        </div>
+      </div>
+    </div>
+    <div class="theater-bar">
+      <div class="tgrp" role="group" aria-label="清晰度">
+        <span class="lbl">画质</span>
+        <button class="tbtn video-quality-btn" data-quality="mobile" type="button">极速 540P</button>
+        <button class="tbtn video-quality-btn" data-quality="hd" type="button">高清 1080P</button>
+      </div>
+      <div class="tgrp" role="group" aria-label="倍速">
+        <span class="lbl">倍速</span>
+        <button class="tbtn video-rate-btn on" data-rate="1" type="button">1.0x</button>
+        <button class="tbtn video-rate-btn" data-rate="1.25" type="button">1.25x</button>
+        <button class="tbtn video-rate-btn" data-rate="1.5" type="button">1.5x</button>
+      </div>
+      <div class="tgrp" role="group" aria-label="更多操作">
+        <button class="tbtn" id="btnVideoPip" type="button" title="小窗悬浮播放">画中画</button>
+        <a class="tbtn" href="./assets/intro-video-hd.mp4" download="林润基-FDE-48秒介绍-1080P.mp4" title="下载 1080P 视频（8.7MB）">下载 8.7MB</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="data-bundle.js"></script>
 <script src="ledger_engine.js"></script>
@@ -2452,6 +2568,140 @@ footer a{color:var(--accent);text-decoration:none}
       setTimeout(positionLeaf, 80);
     }
     window.addEventListener('hashchange', route);
+
+    /* ---------- 作品视频剧场 ---------- */
+    (function initTheater(){
+      var STREAMS={
+        mobile:{url:'./assets/intro-video-mobile.mp4',label:'极速 540P'},
+        hd:{url:'./assets/intro-video-hd.mp4',label:'高清 1080P'}
+      };
+      try{
+        var th=document.getElementById('theater');
+        var vid=document.getElementById('theaterVideo');
+        var loadEl=document.getElementById('theaterLoading');
+        var loadText=document.getElementById('theaterLoadingText');
+        var loadActions=document.getElementById('theaterLoadingActions');
+        var retryBtn=document.getElementById('btnVideoRetry');
+        var liteBtn=document.getElementById('btnVideoSwitchLite');
+        var dlBtn=document.getElementById('btnVideoDownload');
+        var closeBtn=document.getElementById('btnTheaterClose');
+        var backdrop=document.getElementById('theaterBackdrop');
+        var pipBtn=document.getElementById('btnVideoPip');
+        var thumb=document.getElementById('btnThumbPlay');
+        if(!th||!vid||!thumb) return;
+
+        function fastDefault(){
+          var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
+          var narrow=window.matchMedia&&window.matchMedia('(max-width:640px)').matches;
+          var slow=Boolean(c.saveData)||/^(slow-)?2g|3g$/i.test(c.effectiveType||'');
+          return narrow||slow;
+        }
+        var curQ=fastDefault()?'mobile':'hd';
+        var curRate=1, wantPlay=false, pendSeek=null, stallTimer=null;
+
+        function bufferedPct(){
+          if(!vid.duration||!isFinite(vid.duration)||!vid.buffered||!vid.buffered.length) return 0;
+          try{ return Math.min(100,Math.max(0,Math.round(vid.buffered.end(vid.buffered.length-1)/vid.duration*100))); }catch(_){ return 0; }
+        }
+        function clearStall(){ if(stallTimer){ clearTimeout(stallTimer); stallTimer=null; } }
+        function showLoad(msg,actions){
+          if(!loadEl) return;
+          loadEl.hidden=false;
+          if(loadText) loadText.textContent=msg;
+          if(loadActions) loadActions.hidden=!actions;
+          if(liteBtn) liteBtn.hidden=(curQ==='mobile');
+          if(dlBtn) dlBtn.setAttribute('href',STREAMS[curQ].url);
+        }
+        function hideLoad(){ clearStall(); if(loadEl) loadEl.hidden=true; if(loadActions) loadActions.hidden=true; }
+        function stallGuard(){
+          clearStall();
+          stallTimer=setTimeout(function(){
+            if(wantPlay&&(vid.paused||vid.readyState<3)){
+              showLoad('网络缓冲较慢（'+STREAMS[curQ].label+' · 已缓冲 '+bufferedPct()+'%），可重连或切极速版',true);
+            }
+          },6000);
+        }
+        function syncPlay(){
+          wantPlay=true;
+          vid.playbackRate=curRate;
+          if(vid.readyState<3){ showLoad('正在缓冲'+STREAMS[curQ].label+'视频（'+bufferedPct()+'%）…',false); stallGuard(); }
+          else hideLoad();
+          try{
+            var p=vid.play();
+            if(p&&p.then) p.then(function(){ if(vid.readyState>=3) hideLoad(); })
+              .catch(function(err){ if(err&&err.name==='AbortError') return;
+                wantPlay=false; clearStall(); showLoad('请再轻点一次「立即播放」启动声音画面',true); });
+          }catch(_){ showLoad('请点击播放按钮或下载离线观看',true); }
+        }
+        function markQuality(){
+          var btns=document.querySelectorAll('.video-quality-btn');
+          for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',btns[i].getAttribute('data-quality')===curQ);
+          if(liteBtn) liteBtn.hidden=(curQ==='mobile');
+          if(dlBtn) dlBtn.setAttribute('href',STREAMS[curQ].url);
+        }
+        function setQuality(k,keep){
+          if(!STREAMS[k]) return;
+          var t=vid.currentTime||0;
+          var resume=keep?(!vid.paused||wantPlay):false;
+          curQ=k; markQuality();
+          if(keep){ pendSeek=t>0.25?t:null; vid.src=STREAMS[k].url; if(resume) syncPlay(); }
+          else vid.src=STREAMS[k].url;
+        }
+        function openTheater(){
+          th.hidden=false;
+          document.body.style.overflow='hidden';
+          if(!vid.getAttribute('src')) vid.src=STREAMS[curQ].url;
+          syncPlay();
+        }
+        function closeTheater(){
+          wantPlay=false; hideLoad(); vid.pause();
+          th.hidden=true;
+          document.body.style.overflow='';
+        }
+        vid.addEventListener('loadedmetadata',function(){
+          vid.playbackRate=curRate;
+          if(pendSeek!==null&&pendSeek>0){ var sc=pendSeek; pendSeek=null; vid.currentTime=sc; }
+        });
+        vid.addEventListener('progress',function(){
+          if(wantPlay&&vid.readyState<3&&loadText) loadText.textContent='正在缓冲'+STREAMS[curQ].label+'视频（'+bufferedPct()+'%）…';
+        });
+        vid.addEventListener('waiting',function(){ if(wantPlay){ showLoad('正在缓冲'+STREAMS[curQ].label+'视频（'+bufferedPct()+'%）…',false); stallGuard(); } });
+        vid.addEventListener('canplay',function(){ if(!vid.paused||vid.readyState>=3) hideLoad(); });
+        vid.addEventListener('playing',function(){ wantPlay=true; hideLoad(); });
+        vid.addEventListener('pause',function(){ if(!vid.seeking){ wantPlay=false; hideLoad(); } });
+        vid.addEventListener('ended',function(){ wantPlay=false; hideLoad(); });
+        vid.addEventListener('error',function(){ wantPlay=false; clearStall(); showLoad('视频连接中断，请重连或切极速/下载离线观看',true); });
+        vid.addEventListener('timeupdate',function(){ if(vid.readyState>=3&&!vid.paused) hideLoad(); });
+
+        thumb.addEventListener('click',openTheater);
+        if(closeBtn) closeBtn.addEventListener('click',closeTheater);
+        if(backdrop) backdrop.addEventListener('click',closeTheater);
+        document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!th.hidden) closeTheater(); });
+        if(retryBtn) retryBtn.addEventListener('click',function(){ if(vid.error) vid.load(); syncPlay(); });
+        if(liteBtn) liteBtn.addEventListener('click',function(){ setQuality('mobile',true); });
+        var qBtns=document.querySelectorAll('.video-quality-btn');
+        for(var i=0;i<qBtns.length;i++){
+          (function(b){ b.addEventListener('click',function(){ setQuality(b.getAttribute('data-quality'),true); }); })(qBtns[i]);
+        }
+        var rBtns=document.querySelectorAll('.video-rate-btn');
+        for(var j=0;j<rBtns.length;j++){
+          (function(b){ b.addEventListener('click',function(){
+            curRate=Number(b.getAttribute('data-rate'))||1;
+            vid.playbackRate=curRate;
+            for(var k=0;k<rBtns.length;k++) rBtns[k].classList.toggle('on',rBtns[k]===b);
+          }); })(rBtns[j]);
+        }
+        if(pipBtn){
+          if(document.pictureInPictureEnabled&&vid.requestPictureInPicture){
+            pipBtn.addEventListener('click',function(){
+              if(document.pictureInPictureElement){ document.exitPictureInPicture().catch(function(){}); }
+              else vid.requestPictureInPicture().catch(function(){});
+            });
+          } else pipBtn.hidden=true;
+        }
+        markQuality();
+      }catch(err){ /* 视频为增强功能，任何异常不影响台账主链路 */ }
+    })();
 
     /* ---------- 启动 ---------- */
     renderAll();
