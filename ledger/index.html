@@ -122,6 +122,9 @@ body{
 .nav-links button.on{background:var(--elevated);color:var(--ink);font-weight:600}
 
 .nav-right{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.nav-home{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--hair);background:var(--card2);color:var(--ink-body);font-size:12.5px;font-weight:500;text-decoration:none;white-space:nowrap;transition:border-color .18s ease,color .18s ease,background .18s ease,transform .18s ease}
+.nav-home:hover{border-color:var(--accent-border);color:var(--accent);background:var(--card);transform:translateY(-1px)}
+.nav-home svg{flex:none;opacity:.82}
 .parity-ok{font-size:11.5px;font-family:var(--mono);color:var(--green);white-space:nowrap}
 @media (max-width:960px){ .parity-ok{display:none} }
 
@@ -213,6 +216,7 @@ h2.sec-h .no{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-w
 @media (min-width:760px){ .nav-cta{display:inline-flex !important} }
 @media (max-width:560px){
   #navDataset{display:none}
+  .nav-home{padding:4px 9px;font-size:12px;gap:4px}
   .seg button{padding:5px 9px;font-size:12px}
   h2.sec-h{font-size:16.5px}
 }
@@ -683,6 +687,14 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="nav-right">
     <span class="parity-ok" id="navParity">对拍检测中…</span>
     <span class="badge" id="navDataset">全量样例</span>
+    <a class="nav-home" id="navPortfolio" href="https://www.remifei.cn/" title="返回个人作品集网站 (www.remifei.cn)" aria-label="返回个人作品集网站 www.remifei.cn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+      <span>作品集</span>
+    </a>
     <a class="btn small nav-cta" href="#/run" id="navQuickRun">录入记录</a>
   </div>
 </div></div>
