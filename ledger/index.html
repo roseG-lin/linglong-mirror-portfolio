@@ -2701,23 +2701,25 @@ footer a{color:var(--accent);text-decoration:none}
         }
         markQuality();
 
-        /* 可见即预热：视频区进入视口后静默拉流，点开即播（省流/2g 跳过） */
+        /* 预热：滚到即提前拉流（IO 快路径）+ 3 秒兜底定时器（IAB 等遮挡环境 IO 不触发，
+           实测探针实证）。守卫统一：saveData/2g 跳过；effectiveType 经代理常误报 3g，不可信。 */
         var warmed=false;
+        function warmNow(){
+          if(warmed) return; warmed=true;
+          var cn=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
+          if(cn.saveData||/^((slow-)?2g)$/i.test(cn.effectiveType||'')) return;
+          if(!vid.getAttribute('src')) vid.src=STREAMS[curQ].url;
+          vid.preload='auto';
+        }
         if('IntersectionObserver' in window){
           var io=new IntersectionObserver(function(es){
             for(var i=0;i<es.length;i++){
-              if(es[i].isIntersecting&&!warmed){
-                warmed=true; io.disconnect();
-                var cn=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
-                /* 只跳过 saveData/2g：effectiveType 经代理常悲观误报 3g，不可信 */
-                if(cn.saveData||/^((slow-)?2g)$/i.test(cn.effectiveType||'')) return;
-                if(!vid.getAttribute('src')) vid.src=STREAMS[curQ].url;
-                vid.preload='auto';
-              }
+              if(es[i].isIntersecting){ warmNow(); io.disconnect(); }
             }
           },{threshold:0.25,rootMargin:'160px'});
           io.observe(thumb);
         }
+        setTimeout(warmNow,3000);
       }catch(err){ /* 视频为增强功能，任何异常不影响台账主链路 */ }
     })();
 
