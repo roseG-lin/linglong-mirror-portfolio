@@ -69,7 +69,7 @@ function splitFlowChunk(lines) {
   // 兼容所有浏览器/IAB：不使用 lookbehind，通过标记换行再 split
   const marked = joined
     .replace(/([。；;])/g, "$1\n")
-    .replace(/([，,]\s*(?:下午|上午|晚上|随后|另外|此外|客户还|同时))/g, "\n$1");
+    .replace(/([，,]\s*(?:\d{1,2}[:：]\d{2}|下午|上午|晚上|随后|另外|此外|客户还|同时))/g, "\n$1");
   const parts = marked
     .split("\n")
     .map((p) => p.replace(/^[，,；;。\s]+|[，,；;。\s]+$/g, ""))
@@ -223,6 +223,7 @@ function assemble(events, customer, gate, issueType) {
         sourceFile: ev.sourceFile, sourceQuote: ev.sourceQuote,
         sourceQuotes: fullQuote ? [fullQuote] : [],
         pending: false, note: "", mergedCount: 1,
+        waitMin: null, slaState: "unknown",
       };
       if (ev.t0 === null) { it.pending = true; appendNote(it, "缺时间待确认"); }
       if (ev.sevDefault) appendNote(it, "默认定级");
@@ -301,12 +302,31 @@ function respMinOf(it) {
 
 function markTimeout(items, asOf, slaHours) {
   for (const it of items) {
-    if (!it.t0) continue;
-    const elapsedH = (asOf - it.t0) / 3600000;
+    if (!it.t0) {
+      it.waitMin = null;
+      it.slaState = "unknown";
+      continue;
+    }
     if (it.t1) {
-      if ((it.t1 - it.t0) / 3600000 > slaHours) appendNote(it, `首响超时（SLA${slaHours}h）`);
-    } else if (!it.t2 && elapsedH > slaHours) {
-      appendNote(it, `响应超时（超SLA${slaHours}h）`);
+      it.waitMin = null;
+      if ((it.t1 - it.t0) / 3600000 > slaHours) {
+        it.slaState = "first_over";
+        appendNote(it, `首响超时（SLA${slaHours}h）`);
+      } else {
+        it.slaState = "met";
+      }
+    } else if (it.t2) {
+      it.waitMin = null;
+      it.slaState = "closed_no_t1";
+    } else {
+      const elapsedMin = Math.max(0, Math.round((asOf - it.t0) / 60000));
+      it.waitMin = elapsedMin;
+      if (elapsedMin / 60 > slaHours) {
+        it.slaState = "timeout";
+        appendNote(it, `响应超时（超SLA${slaHours}h）`);
+      } else {
+        it.slaState = "ok_window";
+      }
     }
   }
 }
@@ -432,6 +452,8 @@ function serialize(result) {
     t1: fmtHM(it.t1),
     t2: fmtHM(it.t2),
     resp_min: respMinOf(it),
+    wait_min: it.waitMin,
+    sla_state: it.slaState || "unknown",
     module: it.module,
     severity: it.severity,
     status: statusOf(it),
