@@ -2709,12 +2709,13 @@ footer a{color:var(--accent);text-decoration:none}
               if(es[i].isIntersecting&&!warmed){
                 warmed=true; io.disconnect();
                 var cn=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
-                if(cn.saveData||/^(slow-)?2g$/i.test(cn.effectiveType||'')) return;
+                /* 只跳过 saveData/2g：effectiveType 经代理常悲观误报 3g，不可信 */
+                if(cn.saveData||/^((slow-)?2g)$/i.test(cn.effectiveType||'')) return;
                 if(!vid.getAttribute('src')) vid.src=STREAMS[curQ].url;
                 vid.preload='auto';
               }
             }
-          },{threshold:0.25});
+          },{threshold:0.25,rootMargin:'160px'});
           io.observe(thumb);
         }
       }catch(err){ /* 视频为增强功能，任何异常不影响台账主链路 */ }
