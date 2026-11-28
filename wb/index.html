@@ -2,181 +2,317 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="google" content="notranslate">
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WorkBuddy × 电声营销 · AI 落地工作台</title>
+  <title>WorkBuddy × 电声营销场景 · AI 落地定制工作台</title>
   <script src="./vendor/tailwind.js"></script>
   <script src="./vendor/lucide.min.js"></script>
   <script src="./data-bundle.js"></script>
   <style>
     :root {
-      --apple-bg: #F5F5F7;
-      --apple-card: #FFFFFF;
-      --apple-ink: #1D1D1F;
-      --apple-sub: #6E6E73;
-      --apple-hair: rgba(0, 0, 0, 0.08);
+      /* 实测提取自电声股份官网 · 仅用色板与排版风格，不冒用企业商标 Logo */
+      --bm-bg: #FFFFFF;
+      --bm-surface: #F5F7FA;
+      --bm-surface-alt: #F0F2F5;
+      --bm-ink: #303133;
+      --bm-regular: #606266;
+      --bm-sub: #909399;
+      --bm-border: #E4E7ED;
+      --bm-blue: #1985FF;
+      --bm-blue-primary: #409EFF;
+      --bm-blue-soft: #EBF5FF;
+      --bm-navy-deep: #091A47;
+      --bm-navy-mid: #133B8F;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background-color: var(--apple-bg);
-      color: var(--apple-ink);
+      font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+      background-color: var(--bm-bg);
+      color: var(--bm-ink);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-    .gemini-text {
-      background: linear-gradient(120deg, #1A73E8 0%, #6366F1 52%, #06B6D4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .bm-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
     }
-    .gemini-btn {
-      background: linear-gradient(135deg, #1A73E8 0%, #4F46E5 60%, #0284C7 100%);
-    }
-    .gemini-btn:hover {
-      filter: brightness(1.06);
-    }
-    .gemini-glow {
+    .bm-canvas {
       background:
-        radial-gradient(600px circle at 18% 0%, rgba(26, 115, 232, 0.09), transparent 60%),
-        radial-gradient(500px circle at 84% 10%, rgba(99, 102, 241, 0.08), transparent 55%),
-        #F5F5F7;
+        linear-gradient(180deg, #F5F8FC 0%, #FFFFFF 360px, #FFFFFF 100%);
     }
-    .apple-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--apple-hair);
-      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+    .bm-text-blue {
+      color: var(--bm-blue);
+    }
+    .bm-btn {
+      background: linear-gradient(135deg, #1985FF 0%, #409EFF 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(25, 133, 255, 0.22);
+    }
+    .bm-btn:hover {
+      background: linear-gradient(135deg, #0D6EFD 0%, #1985FF 100%);
+    }
+    .bm-card {
+      background: #FFFFFF;
+      border: 1px solid var(--bm-border);
+      box-shadow: 0 2px 12px rgba(0, 21, 41, 0.04);
+    }
+    .bm-surface-box {
+      background: var(--bm-surface);
+      border: 1px solid var(--bm-border);
+    }
+    /* 仿官网「2010 / 300805」大色块亮蓝视觉数字区块 */
+    .bm-milestone-block {
+      background: linear-gradient(135deg, #1985FF 0%, #409EFF 100%);
+      border-radius: 20px 20px 44px 20px;
+      color: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(25, 133, 255, 0.18);
+    }
+    /* 仿官网「我们的服务」rounded-[20px] 四列手风琴 */
+    .bm-service-rail {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--bm-border);
+      box-shadow: 0 6px 24px rgba(0, 21, 41, 0.06);
+    }
+    .bm-service-col {
+      position: relative;
+      transition: flex 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, transform 0.25s ease;
+    }
+    @media (min-width: 1024px) {
+      .bm-service-col {
+        flex: 1 1 0%;
+      }
+      .bm-service-col:hover,
+      .bm-service-col.is-active {
+        flex: 1.55 1 0%;
+      }
+    }
+    /* 仿官网「关于电声」紫蓝/亮蓝柔光圆形图标底 */
+    .bm-soft-orb {
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #EBF5FF 55%, #D6E9FF 100%);
+      border: 1px solid rgba(64, 158, 255, 0.22);
+      box-shadow: 0 6px 18px rgba(25, 133, 255, 0.10);
+    }
+    /* 仿官网「联系我们」深海夜蓝收尾横幅 */
+    .bm-footer-banner {
+      background:
+        radial-gradient(620px circle at 85% 20%, rgba(64, 158, 255, 0.28), transparent 60%),
+        linear-gradient(125deg, #091A47 0%, #0F2A6B 52%, #153E99 100%);
     }
     .tabular {
       font-variant-numeric: tabular-nums;
     }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .fade-up {
-      animation: fadeUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      animation: fadeUp 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="gemini-glow min-h-screen pb-20">
+<body class="bm-canvas min-h-screen flex flex-col">
 
-  <!-- Apple Frosted Top Navigation -->
-  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-black/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <!-- Gemini-inspired 4-point sparkle -->
-        <div class="w-8 h-8 rounded-full gemini-btn flex items-center justify-center shadow-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2C12.8 7.6 16.4 11.2 22 12C16.4 12.8 12.8 16.4 12 22C11.2 16.4 7.6 12.8 2 12C7.6 11.2 11.2 7.6 12 2Z" fill="white"/>
+  <!-- BrandMax-inspired Pure White Horizontal Header -->
+  <header class="sticky top-0 z-40 bm-header border-b border-[#E4E7ED]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1 md:flex-initial">
+        <!-- Custom Geometric Dual-Arc Badge (Strictly NOT copying official BrandMax Logo) -->
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bm-btn flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 15.5C6.8 9.2 12.2 6 19.5 6.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 18.5C9.5 14 14.5 12.2 20 13.5" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="19" cy="6.8" r="2.2" fill="white"/>
           </svg>
         </div>
-        <div>
-          <div class="text-sm font-semibold tracking-tight text-[#1D1D1F] leading-none">WorkBuddy × 电声营销</div>
-          <div class="text-[11px] text-[#6E6E73] mt-0.5">AI 内部落地工作台 · 前后端同源确定性引擎</div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-[15px] font-bold tracking-tight text-[#303133] leading-none flex items-center gap-2">
+            <span class="truncate">WorkBuddy × 电声营销</span>
+            <span class="hidden sm:inline-block shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/30">求职定制原型</span>
+          </div>
+          <div class="text-[10px] sm:text-[11px] text-[#909399] mt-1 truncate">蓝白官网风工作台 · 离线确定性引擎</div>
         </div>
       </div>
 
-      <!-- Apple Segmented Pill Navigation -->
-      <nav class="hidden md:flex items-center bg-[#EBEBF0]/80 p-1 rounded-full shrink-0">
-        <button type="button" data-view="audit" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">多城结案核查 Skill</button>
-        <button type="button" data-view="kit" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">推广弹药包 · 防编造门禁</button>
-        <button type="button" data-view="roadmap" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">落地全景 · 30/60/90</button>
+      <!-- BrandMax-style Borderless Text Menu with Bottom Blue Indicator -->
+      <nav class="hidden md:flex items-center h-full gap-7 shrink-0">
+        <button type="button" data-view="audit" class="nav-pill relative h-full inline-flex items-center px-1 text-[15px] font-bold transition whitespace-nowrap">多城结案核查</button>
+        <button type="button" data-view="kit" class="nav-pill relative h-full inline-flex items-center px-1 text-[15px] font-bold transition whitespace-nowrap">推广弹药包·门禁</button>
+        <button type="button" data-view="roadmap" class="nav-pill relative h-full inline-flex items-center px-1 text-[15px] font-bold transition whitespace-nowrap">30/60/90 全景</button>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="https://www.remifei.cn/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/50 hover:text-[#1A73E8] transition shrink-0" title="林润基个人作品集">作品集 remifei.cn ↗</a>
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          零外网 · 数据同源可复演
+        <a href="https://www.remifei.cn/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] hover:text-[#1985FF] transition shrink-0" title="林润基个人作品集">作品集 remifei.cn ↗</a>
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1985FF]"></span>
+          零外网 · 数据同源
         </span>
       </div>
     </div>
 
-    <!-- Mobile Pill Nav -->
-    <div class="md:hidden px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-      <button type="button" data-view="audit" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition">多城结案核查</button>
-      <button type="button" data-view="kit" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition">推广弹药包·门禁</button>
-      <button type="button" data-view="roadmap" class="nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition">30/60/90 全景</button>
+    <!-- Mobile Horizontal Underline Nav -->
+    <div class="md:hidden px-3 border-t border-[#F0F2F5] flex items-center gap-4 overflow-x-auto no-scrollbar bg-white">
+      <button type="button" data-view="audit" class="nav-pill-m relative py-2.5 shrink-0 text-xs font-bold transition">多城结案核查</button>
+      <button type="button" data-view="kit" class="nav-pill-m relative py-2.5 shrink-0 text-xs font-bold transition">推广弹药包·门禁</button>
+      <button type="button" data-view="roadmap" class="nav-pill-m relative py-2.5 shrink-0 text-xs font-bold transition">30/60/90 全景</button>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pb-12 space-y-7 sm:space-y-8 overflow-x-hidden">
+
+    <!-- ==================== BRANDMAX-INSPIRED 4-PILLAR BUSINESS ACCORDION RAIL ==================== -->
+    <section aria-label="电声四大业务场景与原型映射" class="space-y-2.5 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-1 h-4 rounded-full bg-[#1985FF] shrink-0"></span>
+          <h2 class="text-xs sm:text-[15px] font-bold text-[#303133] tracking-tight">电声股份四大核心业务 × WorkBuddy 靶点映射（点击直切对应模块）</h2>
+        </div>
+        <button id="btn-toggle-biz-rail" type="button" class="text-xs text-[#909399] hover:text-[#1985FF] transition shrink-0">收起业务导览 ▲</button>
+      </div>
+      <div id="bm-biz-rail" class="bm-service-rail grid grid-cols-2 lg:flex bg-[#0B1E4F] min-w-0">
+        <button type="button" data-biz="interactive" class="bm-service-col min-w-0 text-left p-3.5 sm:p-5 text-white border-b lg:border-b-0 border-r border-white/15 bg-gradient-to-br from-[#0B1E4F] to-[#13388A] hover:from-[#102B6D] hover:to-[#1985FF]/90 flex flex-col justify-between min-h-[112px] sm:min-h-[126px]">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-mono text-[#79BBFF]">01 · 互动展示</span>
+            <span class="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-white whitespace-nowrap">→ 14 工序</span>
+          </div>
+          <div class="mt-2 sm:mt-3">
+            <div class="text-sm sm:text-base font-bold tracking-tight">车展 / 路演 / 快闪策划</div>
+            <div class="text-[11px] text-white/75 mt-1 leading-snug hidden sm:block">brief 拆解、供应商比价核查、活动复盘全流程 AI 化</div>
+          </div>
+        </button>
+
+        <button type="button" data-biz="retail" class="bm-service-col is-active min-w-0 text-left p-3.5 sm:p-5 text-white border-b lg:border-b-0 lg:border-r border-white/15 bg-gradient-to-br from-[#0F2F7C] to-[#1985FF] flex flex-col justify-between min-h-[112px] sm:min-h-[126px]">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-mono text-[#EBF5FF]">02 · 零售终端管理</span>
+            <span class="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-white text-[#1985FF] font-semibold whitespace-nowrap">→ 结案核查</span>
+          </div>
+          <div class="mt-2 sm:mt-3">
+            <div class="text-sm sm:text-base font-bold tracking-tight">千城万店巡检与结案</div>
+            <div class="text-[11px] text-white/90 mt-1 leading-snug hidden sm:block">5 城异构表合表、8 道规则拦截、24h 整改催办派单</div>
+          </div>
+        </button>
+
+        <button type="button" data-biz="brand" class="bm-service-col min-w-0 text-left p-3.5 sm:p-5 text-white border-r border-white/15 bg-gradient-to-br from-[#0D2561] to-[#16459E] hover:from-[#12317C] hover:to-[#1985FF]/90 flex flex-col justify-between min-h-[112px] sm:min-h-[126px]">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-mono text-[#79BBFF]">03 · 品牌传播</span>
+            <span class="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-white whitespace-nowrap">→ 防编造门禁</span>
+          </div>
+          <div class="mt-2 sm:mt-3">
+            <div class="text-sm sm:text-base font-bold tracking-tight">传播物料与口径核对</div>
+            <div class="text-[11px] text-white/75 mt-1 leading-snug hidden sm:block">每条卖点与 FAQ 逐字溯源原文，超 30% 编造熔断拒稿</div>
+          </div>
+        </button>
+
+        <button type="button" data-biz="digital" class="bm-service-col min-w-0 text-left p-3.5 sm:p-5 text-white bg-gradient-to-br from-[#091A47] to-[#11317A] hover:from-[#102B6D] hover:to-[#1985FF]/90 flex flex-col justify-between min-h-[112px] sm:min-h-[126px]">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-mono text-[#79BBFF]">04 · 数字零售</span>
+            <span class="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-white whitespace-nowrap">→ 30/60/90</span>
+          </div>
+          <div class="mt-2 sm:mt-3">
+            <div class="text-sm sm:text-base font-bold tracking-tight">交付人效与双轨 ROI</div>
+            <div class="text-[11px] text-white/75 mt-1 leading-snug hidden sm:block">前后场 AI 协同边界 + 90 天可复制推广账本</div>
+          </div>
+        </button>
+      </div>
+    </section>
 
     <!-- ==================== VIEW 1: MULTI-CITY AUDIT SKILL ==================== -->
-    <section id="view-audit" class="view-section space-y-7 fade-up">
-      <!-- Minimalist Hero -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#1A73E8] mb-2">
-            <span>WorkBuddy 自定义技能原型 v2</span>
-            <span class="text-slate-300">·</span>
-            <span class="font-mono text-[#6E6E73]">promo-closeout-auditor</span>
-            <span class="text-slate-300">·</span>
-            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#1A73E8] text-[11px]">5 城 30 行同源样例</span>
+    <section id="view-audit" class="view-section space-y-6 fade-up min-w-0">
+      <!-- BrandMax Dual-Column Hero + Milestone Blue Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 min-w-0 flex flex-col justify-between gap-5">
+          <div>
+            <div class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-[#1985FF] mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#EBF5FF] border border-[#409EFF]/30 font-semibold">WorkBuddy 自定义技能原型 v2</span>
+              <span class="font-mono text-[#909399]">promo-closeout-auditor</span>
+              <span class="text-[#DCDFE6]">|</span>
+              <span class="text-[#606266]">5 城 30 行同源样例</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-[#303133] leading-tight">
+              多城促销数据，<span class="bm-text-blue">一秒核查与结案</span>
+            </h1>
+            <p class="text-sm sm:text-[15px] text-[#606266] mt-2.5 leading-relaxed">
+              告别命令行与手工合表。支持 5 城 30 行真实异构数据核查、中文非标准表头自动识别与一键脱敏视图，实时拦截行级异常与城市级作弊/偏离风险。
+            </p>
+            <p class="text-[11px] text-[#909399] mt-2 leading-relaxed">
+              口径说明：本页规则引擎已与后端 <span class="font-mono text-[#606266]">merge_and_audit.py</span> v2 对齐（含重复填报、照片合规、费用超标、客流冲突、高客单复核、空值/负数拦截及城市级 ROI 偏离/疑似做帐/连续低客流规则）。
+            </p>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] leading-tight">
-            多城促销数据，<span class="gemini-text">一秒核查与结案</span>
-          </h1>
-          <p class="text-sm sm:text-base text-[#6E6E73] mt-2 leading-relaxed">
-            告别命令行与手工合表。支持 5 城 30 行真实异构数据核查、中文非标准表头自动识别与一键脱敏视图，实时拦截行级异常与城市级作弊/偏离风险。
-          </p>
-          <p class="text-[11px] text-[#6E6E73] mt-2 leading-relaxed">
-            口径说明：本页规则引擎已与后端 <span class="font-mono">merge_and_audit.py</span> v2 对齐（含重复填报、照片合规、费用超标、客流冲突、高客单复核、空值/负数拦截及城市级 ROI 偏离/疑似做帐/连续低客流规则）。
-          </p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-anon-toggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] transition">
+              <span>🔒 脱敏视图：关</span>
+            </button>
+
+            <label for="csv-upload-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] hover:text-[#1985FF] transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-[#1985FF]"></i>
+              上传 CSV (支持中文表头)
+            </label>
+            <input id="csv-upload-input" type="file" accept=".csv" multiple class="hidden" />
+
+            <button id="btn-s5-toggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/35 hover:bg-[#DCEBFF] transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#1985FF]"></i>
+              <span>模拟 S5：成都 CD001 缺图</span>
+            </button>
+
+            <button id="btn-audit-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-[#909399] hover:text-[#303133] hover:bg-[#F5F7FA] transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              还原样例
+            </button>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-anon-toggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/40 shadow-xs transition">
-            <span>🔒 脱敏视图：关</span>
-          </button>
-
-          <label for="csv-upload-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:bg-slate-50 shadow-xs transition">
-            <i data-lucide="upload" class="w-3.5 h-3.5 text-[#1A73E8]"></i>
-            上传 CSV (支持中文表头)
-          </label>
-          <input id="csv-upload-input" type="file" accept=".csv" multiple class="hidden" />
-
-          <button id="btn-s5-toggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/40 hover:text-[#1A73E8] shadow-xs transition">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#6366F1]"></i>
-            <span>模拟 S5：成都 CD001 缺图</span>
-          </button>
-
-          <button id="btn-audit-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/5 transition">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            还原样例
-          </button>
+        <!-- BrandMax Homepage "2010 / 300805" Graphic Blue Block -->
+        <div class="lg:col-span-4 min-w-0 bm-milestone-block p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] font-medium text-white/85">
+            <span>原型实测里程碑 · 300805 场景适配</span>
+            <span class="font-mono px-2 py-0.5 rounded bg-white/15">ZERO-NET</span>
+          </div>
+          <div class="my-3 grid grid-cols-2 gap-3 items-end">
+            <div>
+              <div id="bm-hero-rows" class="text-4xl sm:text-5xl font-black tracking-tighter tabular leading-none">30</div>
+              <div class="text-xs text-white/85 mt-1.5 font-medium">实时核查门店行</div>
+            </div>
+            <div>
+              <div id="bm-hero-anom" class="text-4xl sm:text-5xl font-black tracking-tighter tabular leading-none">12</div>
+              <div class="text-xs text-white/85 mt-1.5 font-medium">规则硬拦截异常</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
+            <span>确定性 SHA-256 脱敏</span>
+            <span id="bm-hero-roi" class="font-mono font-bold tabular">ROI 7.11 · 17/17 绿</span>
+          </div>
         </div>
       </div>
 
       <!-- Quick Demo Presets (Same-source Backend Scenarios) -->
-      <div class="apple-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2 text-xs text-[#6E6E73]">
-          <i data-lucide="layers" class="w-4 h-4 text-[#1A73E8] shrink-0"></i>
-          <span class="font-medium text-[#1D1D1F]">一键切换后端实战场景：</span>
+      <div class="bm-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 text-xs text-[#606266]">
+          <i data-lucide="layers" class="w-4 h-4 text-[#1985FF] shrink-0"></i>
+          <span class="font-semibold text-[#303133]">一键切换后端实战场景：</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-preset="default" class="audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium border transition">标准样例 · 5 城 30 行</button>
-          <button type="button" data-preset="cn" class="audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium border transition">试跑：华东中文异构表头 (t12 · 自动适配)</button>
-          <button type="button" data-preset="multi" class="audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium border transition">试跑：多品牌隔离 + 跨日连续低客流 (t09+t11)</button>
+          <button type="button" data-preset="default" class="audit-preset-btn px-3 py-1 rounded-md text-[11px] font-medium border transition">标准样例 · 5 城 30 行</button>
+          <button type="button" data-preset="cn" class="audit-preset-btn px-3 py-1 rounded-md text-[11px] font-medium border transition">试跑：华东中文异构表头 (t12 · 自动适配)</button>
+          <button type="button" data-preset="multi" class="audit-preset-btn px-3 py-1 rounded-md text-[11px] font-medium border transition">试跑：多品牌隔离 + 跨日连续低客流 (t09+t11)</button>
         </div>
       </div>
 
       <!-- Schema Diagnostic / Exit 3 Guard Card -->
-      <div id="schema-diag-panel" class="hidden rounded-2xl p-4 border text-xs space-y-2.5"></div>
+      <div id="schema-diag-panel" class="hidden rounded-xl p-4 border text-xs space-y-2.5"></div>
 
       <!-- Anonymize Status Banner (Visible when enabled) -->
-      <div id="anon-status-banner" class="hidden rounded-2xl px-4 py-3 bg-indigo-50/90 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950">
+      <div id="anon-status-banner" class="hidden rounded-xl px-4 py-3 bg-[#EBF5FF] border border-[#409EFF]/40 flex flex-wrap items-center justify-between gap-2 text-xs text-[#0B3B75]">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white font-semibold text-[11px]">🔒 脱敏视图已开启</span>
+          <span class="px-2 py-0.5 rounded bg-[#1985FF] text-white font-semibold text-[11px]">🔒 脱敏视图已开启</span>
           <span>门店名已单向 SHA-256 哈希掩码（首字***-4位短码），促销员仅保留姓氏，金额经确定性 ±3% 微扰动且重算汇总自洽（与后端 Python 输出逐分一致）。</span>
         </div>
-        <span class="font-mono text-[11px] text-indigo-700">SHA-256 · 与后端 --anonymize 逐字同构</span>
+        <span class="font-mono text-[11px] text-[#1985FF] font-semibold">SHA-256 · 与后端 --anonymize 逐字同构</span>
       </div>
 
-      <!-- 4 Apple KPI Cards -->
+      <!-- 4 KPI Cards (BrandMax Clean Border + Top Blue Rule) -->
       <div id="audit-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Populated by JS -->
       </div>
@@ -184,68 +320,71 @@
       <!-- Main Split: Interactive Editable Table + Live Anomaly Inspector -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Left 7 cols: Live Editable Table -->
-        <div class="lg:col-span-7 apple-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="lg:col-span-7 min-w-0 bm-card rounded-2xl p-4 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-semibold text-[#1D1D1F]">多城原始执行表（支持现场直接点改）</h2>
-              <p class="text-xs text-[#6E6E73] mt-0.5">点击「照片状态」循环切换 OK / BLURRY / MISSING；点击费用或删除行实时重算</p>
+              <h2 class="text-base font-bold text-[#303133] flex items-center gap-2">
+                <span class="w-1 h-4 rounded-full bg-[#1985FF]"></span>
+                多城原始执行表（支持现场直接点改）
+              </h2>
+              <p class="text-xs text-[#909399] mt-0.5">点击「照片状态」循环切换 OK / BLURRY / MISSING；点击费用或删除行实时重算</p>
             </div>
-            <span id="audit-source-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#6E6E73]">5 城 30 行脱敏样例</span>
+            <span id="audit-source-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#F5F7FA] text-[#606266] border border-[#E4E7ED]">5 城 30 行脱敏样例</span>
             <div class="flex flex-wrap items-center gap-2 mt-1 sm:mt-0">
-              <label class="inline-flex items-center gap-1.5 text-[11px] text-[#6E6E73] bg-[#F5F5F7] px-2.5 py-1 rounded-full">
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-[#606266] bg-[#F5F7FA] border border-[#E4E7ED] px-2.5 py-1 rounded-md">
                 <span>费用红线 ¥</span>
-                <input id="cost-limit-input" type="number" value="2500" min="500" max="10000" step="100" class="w-16 bg-white border border-black/10 rounded-md px-1.5 py-0.5 text-xs font-mono text-[#1D1D1F] focus:outline-none focus:border-[#1A73E8]" />
+                <input id="cost-limit-input" type="number" value="2500" min="500" max="10000" step="100" class="w-16 bg-white border border-[#DCDFE6] rounded px-1.5 py-0.5 text-xs font-mono text-[#303133] focus:outline-none focus:border-[#1985FF]" />
               </label>
-              <button id="btn-toggle-add-row" type="button" class="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8] hover:bg-blue-100 transition">+ 现场录一条</button>
+              <button id="btn-toggle-add-row" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-md bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/30 hover:bg-[#DCEBFF] transition">+ 现场录一条</button>
             </div>
           </div>
 
-          <div id="add-row-panel" class="hidden p-3.5 rounded-2xl bg-[#F5F5F7] border border-black/8 space-y-2.5">
-            <div class="text-xs font-semibold text-[#1D1D1F]">现场录入一条门店数据（支持多项目隔离与即时规则核查）</div>
+          <div id="add-row-panel" class="hidden p-3.5 rounded-xl bg-[#F5F7FA] border border-[#E4E7ED] space-y-2.5">
+            <div class="text-xs font-semibold text-[#303133]">现场录入一条门店数据（支持多项目隔离与即时规则核查）</div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-              <input id="add-project" type="text" placeholder="项目ID (DEFAULT)" value="DEFAULT" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <input id="add-city" type="text" placeholder="城市 (如 上海)" value="上海" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <input id="add-store-id" type="text" placeholder="门店号 (如 SH001)" value="SH001" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <input id="add-store-name" type="text" placeholder="门店名" value="静安嘉里快闪" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <input id="add-date" type="text" placeholder="日期 (YYYY-MM-DD)" value="2026-11-26" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <select id="add-photo" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10">
+              <input id="add-project" type="text" placeholder="项目ID (DEFAULT)" value="DEFAULT" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <input id="add-city" type="text" placeholder="城市 (如 上海)" value="上海" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <input id="add-store-id" type="text" placeholder="门店号 (如 SH001)" value="SH001" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <input id="add-store-name" type="text" placeholder="门店名" value="静安嘉里快闪" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <input id="add-date" type="text" placeholder="日期 (YYYY-MM-DD)" value="2026-11-26" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <select id="add-photo" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]">
                 <option value="MISSING">照片: MISSING</option>
                 <option value="OK">照片: OK</option>
                 <option value="BLURRY">照片: BLURRY</option>
               </select>
-              <input id="add-footfall" type="number" placeholder="客流" value="280" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <input id="add-sales" type="number" placeholder="销售额(元)" value="15600" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <input id="add-cost" type="number" placeholder="费用(元)" value="2800" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10" />
-              <button id="btn-submit-add-row" type="button" class="gemini-btn text-white font-medium rounded-lg px-3 py-1.5 transition">加入并重算</button>
+              <input id="add-footfall" type="number" placeholder="客流" value="280" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <input id="add-sales" type="number" placeholder="销售额(元)" value="15600" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <input id="add-cost" type="number" placeholder="费用(元)" value="2800" class="px-2.5 py-1.5 rounded-md bg-white border border-[#DCDFE6]" />
+              <button id="btn-submit-add-row" type="button" class="bm-btn text-white font-medium rounded-md px-3 py-1.5 transition">加入并重算</button>
             </div>
           </div>
 
-          <!-- City & Anomaly Filter Pills -->
-          <div id="audit-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- City & Anomaly Filter Bar -->
+          <div id="audit-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-[#F0F2F5] max-w-full">
             <!-- Populated by JS -->
           </div>
 
           <div class="overflow-x-auto max-h-[440px] overflow-y-auto -mx-2 px-2">
             <table class="w-full text-left border-collapse text-xs">
-              <thead class="sticky top-0 bg-white/95 backdrop-blur-xs z-10">
-                <tr class="border-b border-black/8 text-[#6E6E73]">
-                  <th class="py-2.5 pr-2 font-medium">城市/门店</th>
-                  <th class="py-2.5 px-2 font-medium text-right">客流</th>
-                  <th class="py-2.5 px-2 font-medium text-right">销售额</th>
-                  <th class="py-2.5 px-2 font-medium text-right">费用(红线<span id="cost-limit-th">2500</span>)</th>
-                  <th class="py-2.5 px-2 font-medium text-center">照片状态</th>
-                  <th class="py-2.5 pl-2 font-medium text-right">操作</th>
+              <thead class="sticky top-0 bg-[#F5F7FA] z-10">
+                <tr class="border-b border-[#E4E7ED] text-[#606266]">
+                  <th class="py-2.5 px-2 font-semibold">城市/门店</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">客流</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">销售额</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">费用(红线<span id="cost-limit-th">2500</span>)</th>
+                  <th class="py-2.5 px-2 font-semibold text-center">照片状态</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">操作</th>
                 </tr>
               </thead>
-              <tbody id="audit-table-body" class="divide-y divide-black/5">
+              <tbody id="audit-table-body" class="divide-y divide-[#EBEEF5]">
                 <!-- Populated by JS -->
               </tbody>
             </table>
           </div>
 
           <!-- City Breakdown Mini Bars -->
-          <div class="pt-3 border-t border-black/5">
-            <div class="text-xs font-medium text-[#6E6E73] mb-3">分城市实时汇总（5 城确定性实算）</div>
+          <div class="pt-3 border-t border-[#EBEEF5]">
+            <div class="text-xs font-semibold text-[#606266] mb-3">分城市实时汇总（5 城确定性实算）</div>
             <div id="audit-city-bars" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
               <!-- Populated by JS -->
             </div>
@@ -253,14 +392,14 @@
         </div>
 
         <!-- Right 5 cols: Anomaly Intercepts + Human Sign-off + Export -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="lg:col-span-5 min-w-0 space-y-5">
+          <div class="bm-card rounded-2xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
-                <h2 class="text-base font-semibold text-[#1D1D1F]">确定性异常拦截清单</h2>
+                <h2 class="text-base font-bold text-[#303133]">确定性异常拦截清单</h2>
               </div>
-              <span id="anomaly-pill" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600">12 条待处理</span>
+              <span id="anomaly-pill" class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-rose-50 text-rose-600">12 条待处理</span>
             </div>
             <div id="audit-anomaly-list" class="space-y-3 max-h-[430px] overflow-y-auto pr-1">
               <!-- Populated by JS -->
@@ -268,24 +407,24 @@
           </div>
 
           <!-- Human-in-the-loop Sign-off + Export -->
-          <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="bm-card rounded-2xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-semibold text-[#1D1D1F]">需人工签字确认（AI 不替人承诺）</h3>
-              <span class="text-[11px] text-[#6E6E73]">发客户前必勾</span>
+              <h3 class="text-sm font-bold text-[#303133]">需人工签字确认（AI 不替人承诺）</h3>
+              <span class="text-[11px] text-[#909399]">发客户前必勾</span>
             </div>
-            <div id="signoff-list" class="space-y-2 text-xs text-[#1D1D1F]">
+            <div id="signoff-list" class="space-y-2 text-xs text-[#303133]">
               <!-- Populated by JS -->
             </div>
             <div class="pt-2 flex flex-wrap items-center gap-2">
-              <button id="btn-export-md" type="button" class="flex-1 min-w-[130px] gemini-btn text-white text-xs font-medium py-2.5 px-3.5 rounded-full shadow-sm transition inline-flex items-center justify-center gap-1.5">
+              <button id="btn-export-md" type="button" class="flex-1 min-w-[130px] bm-btn text-white text-xs font-semibold py-2.5 px-3.5 rounded-lg transition inline-flex items-center justify-center gap-1.5">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 导出结案初稿 (.md)
               </button>
-              <button id="btn-export-csv" type="button" class="px-3.5 py-2.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition inline-flex items-center gap-1">
+              <button id="btn-export-csv" type="button" class="px-3.5 py-2.5 rounded-lg text-xs font-medium bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/35 hover:bg-[#DCEBFF] transition inline-flex items-center gap-1">
                 <i data-lucide="table" class="w-3.5 h-3.5"></i>
                 导出清洗 CSV
               </button>
-              <button id="btn-preview-md" type="button" class="px-3.5 py-2.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] transition">
+              <button id="btn-preview-md" type="button" class="px-3.5 py-2.5 rounded-lg text-xs font-medium bg-[#F5F7FA] text-[#303133] border border-[#E4E7ED] hover:border-[#1985FF]/50 transition">
                 预览全文
               </button>
             </div>
@@ -295,61 +434,60 @@
     </section>
 
     <!-- ==================== VIEW 2: PROMOTION KIT & ANTI-HALLUCINATION GATE ==================== -->
-    <section id="view-kit" class="view-section hidden space-y-7 fade-up">
+    <section id="view-kit" class="view-section hidden space-y-6 fade-up min-w-0">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6366F1] mb-2">
-            <span>WorkBuddy 落地第一公里</span>
-            <span class="text-slate-300">·</span>
-            <span class="font-mono text-[#6E6E73]">kit.py 确定性防编造引擎</span>
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-[#1985FF] mb-2">
+            <span class="px-2.5 py-0.5 rounded bg-[#EBF5FF] border border-[#409EFF]/30 font-semibold">WorkBuddy 落地第一公里</span>
+            <span class="font-mono text-[#909399]">kit.py 确定性防编造引擎</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] leading-tight">
-            推广弹药包与<span class="gemini-text">防编造硬门禁</span>
+          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-[#303133] leading-tight">
+            推广弹药包与<span class="bm-text-blue">防编造硬门禁</span>
           </h1>
-          <p class="text-sm sm:text-base text-[#6E6E73] mt-2 leading-relaxed">
+          <p class="text-sm sm:text-[15px] text-[#606266] mt-2 leading-relaxed">
             输入官方文档逐字存档 + 业务条线工序，自动组装一页六件套推广物料。每条引用必须字面命中原文，AI 编造超 30% 系统直接拒稿。
           </p>
         </div>
 
-        <!-- Business Line Switcher -->
-        <div class="inline-flex bg-[#EBEBF0]/90 p-1 rounded-full self-start md:self-end shrink-0">
-          <button type="button" data-line="promo" class="line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">条线 1 · 体验式营销 (14 工序)</button>
-          <button type="button" data-line="hq" class="line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition">条线 2 · 总部职能 (9 工序 · 零改码)</button>
+        <!-- Business Line Switcher (BrandMax Underline Style Container) -->
+        <div class="flex flex-wrap sm:inline-flex border-b border-[#E4E7ED] gap-4 sm:gap-6 self-start md:self-end max-w-full">
+          <button type="button" data-line="promo" class="line-btn relative pb-2.5 whitespace-nowrap text-xs sm:text-sm font-bold transition">条线 1 · 体验式营销 (14 工序)</button>
+          <button type="button" data-line="hq" class="line-btn relative pb-2.5 whitespace-nowrap text-xs sm:text-sm font-bold transition">条线 2 · 总部职能 (9 工序 · 零改码)</button>
         </div>
       </div>
 
       <!-- Stress Test Selector Bar -->
-      <div class="apple-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="bm-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-[#F5F5F7] flex items-center justify-center shrink-0">
-            <i data-lucide="shield-check" class="w-5 h-5 text-[#1A73E8]"></i>
+          <div class="w-10 h-10 rounded-xl bm-soft-orb flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5 text-[#1985FF]"></i>
           </div>
           <div>
-            <div class="text-sm font-semibold text-[#1D1D1F]">现场红队压力测试（一键演示门禁不是摆设）</div>
-            <div class="text-xs text-[#6E6E73]">点击切换不同质量的上游 AI 拆解输入，观察规则引擎如何放行、净化或熔断拒稿</div>
+            <div class="text-sm font-bold text-[#303133]">现场红队压力测试（一键演示门禁不是摆设）</div>
+            <div class="text-xs text-[#909399]">点击切换不同质量的上游 AI 拆解输入，观察规则引擎如何放行、净化或熔断拒稿</div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-mode="clean" class="kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition">正常输入 · 0% 编造</button>
-          <button type="button" data-mode="mild" class="kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition">轻度编造 · 净化剔除</button>
-          <button type="button" data-mode="reject" class="kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition">重度编造 · 超30%拒稿 (Exit 5)</button>
+          <button type="button" data-mode="clean" class="kit-mode-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition">正常输入 · 0% 编造</button>
+          <button type="button" data-mode="mild" class="kit-mode-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition">轻度编造 · 净化剔除</button>
+          <button type="button" data-mode="reject" class="kit-mode-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition">重度编造 · 超30%拒稿 (Exit 5)</button>
         </div>
       </div>
 
       <!-- Action Buttons -->
       <div class="flex flex-wrap items-center justify-end gap-2.5">
-        <button id="btn-open-skill-gen" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#6366F1]/50 hover:text-[#6366F1] shadow-xs transition">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#6366F1]"></i>
+        <button id="btn-open-skill-gen" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] hover:text-[#1985FF] transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#1985FF]"></i>
           一键生成 SKILL.md 骨架 + 企微推广文案
         </button>
-        <button id="btn-export-kit-md" type="button" class="gemini-btn text-white inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium shadow-sm transition">
+        <button id="btn-export-kit-md" type="button" class="bm-btn text-white inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           导出完整弹药包 (.md)
         </button>
       </div>
 
       <!-- Gate Status Banner -->
-      <div id="kit-status-banner" class="rounded-3xl p-5 border transition">
+      <div id="kit-status-banner" class="rounded-2xl p-5 border transition">
         <!-- Populated by JS -->
       </div>
 
@@ -361,58 +499,72 @@
 
     <!-- ==================== VIEW 3: 30/60/90 ROADMAP & HONEST BOUNDARIES ==================== -->
     <section id="view-roadmap" class="view-section hidden space-y-7 fade-up">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#0284C7] mb-2">
-          <span>商业洞察与落地路线</span>
-          <span class="text-slate-300">·</span>
-          <span class="text-[#6E6E73]">面向业务总监的一页汇报</span>
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-[#1985FF] mb-2">
+          <span class="px-2.5 py-0.5 rounded bg-[#EBF5FF] border border-[#409EFF]/30 font-semibold">商业洞察与落地路线</span>
+          <span class="text-[#909399]">面向业务总监的一页汇报</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] leading-tight">
-          自有 AI 管一线，<span class="gemini-text">WorkBuddy 管办公室</span>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-[#303133] leading-tight">
+          自有 AI 管一线，<span class="bm-text-blue">WorkBuddy 管办公室</span>
         </h1>
-        <p class="text-sm sm:text-base text-[#6E6E73] mt-2 leading-relaxed">
+        <p class="text-sm sm:text-[15px] text-[#606266] mt-2.5 leading-relaxed">
           基于电声股份（300805.SZ）2026 年三季报公开数据（营收 22.16 亿 +19.96%，归母净利 2,221 万 -33.87%，净利率约 1.00%；以公司正式披露口径为准），在 300+ 地级市、近 1400 个县域执行网络下，后端策划、多城合表与结案人效是直接影响利润的核心杠杆。
         </p>
       </div>
 
       <!-- Architecture Complementary Strip -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="apple-card rounded-3xl p-6 space-y-3">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">电声既有 AI 产品线</div>
-          <h2 class="text-lg font-semibold text-[#1D1D1F]">主攻：一线现场执行与督导</h2>
-          <p class="text-sm text-[#6E6E73] leading-relaxed">智能语音工牌、AI 活动及合规检查、AI 智能数据处理工作流、客服质检陪练——聚焦终端门店促销员与 300+ 城现场巡检采集。</p>
+        <div class="bm-card rounded-2xl p-6 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold bg-[#F5F7FA] text-[#606266] border border-[#E4E7ED]">电声既有 AI 产品线</div>
+          <h2 class="text-lg font-bold text-[#303133]">主攻：一线现场执行与督导</h2>
+          <p class="text-sm text-[#606266] leading-relaxed">智能语音工牌、AI 活动及合规检查、AI 智能数据处理工作流、客服质检陪练——聚焦终端门店促销员与 300+ 城现场巡检采集。</p>
         </div>
-        <div class="apple-card rounded-3xl p-6 space-y-3 border-[#1A73E8]/25">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-[#1A73E8]">本岗位 · WorkBuddy + RPA 靶区</div>
-          <h2 class="text-lg font-semibold text-[#1D1D1F]">主攻：办公室策划、多城合表与结案复用</h2>
-          <p class="text-sm text-[#6E6E73] leading-relaxed">承接一线产出的数据，依托自定义 Skill（多城审计 + Schema 异构表头自适应 + 确定性脱敏）、企微结果推送与资料库，将重复性表格合并与结案报告压缩至分钟级。</p>
+        <div class="bm-card rounded-2xl p-6 space-y-3 border-[#409EFF]/45 bg-[#F8FBFF]">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/30">本岗位 · WorkBuddy + RPA 靶区</div>
+          <h2 class="text-lg font-bold text-[#303133]">主攻：办公室策划、多城合表与结案复用</h2>
+          <p class="text-sm text-[#606266] leading-relaxed">承接一线产出的数据，依托自定义 Skill（多城审计 + Schema 异构表头自适应 + 确定性脱敏）、企微结果推送与资料库，将重复性表格合并与结案报告压缩至分钟级。</p>
         </div>
       </div>
 
-      <!-- 30 / 60 / 90 Cards -->
+      <!-- 30 / 60 / 90 Cards (BrandMax "About" Soft Orb 3-Column Rhythm) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="apple-card rounded-3xl p-6 space-y-3">
-          <div class="text-xs font-mono font-semibold text-[#1A73E8]">DAY 01 — 30</div>
-          <h3 class="text-lg font-semibold text-[#1D1D1F]">单线打样 · 立基线</h3>
-          <ul class="text-sm text-[#6E6E73] space-y-2 list-disc pl-4">
+        <div class="bm-card rounded-2xl p-6 space-y-3.5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bm-soft-orb flex items-center justify-center font-mono text-xs font-black text-[#1985FF] shrink-0">30D</div>
+            <div>
+              <div class="text-[11px] font-mono font-semibold text-[#1985FF]">DAY 01 — 30</div>
+              <h3 class="text-base font-bold text-[#303133]">单线打样 · 立基线</h3>
+            </div>
+          </div>
+          <ul class="text-sm text-[#606266] space-y-2 list-disc pl-4">
             <li>蹲点 1 条最忙的快消/零售线，用真实表头与 5 城 30 行多城审计范式校准技能包；</li>
             <li>找 2 位种子骨干按 Day 1–5 试点剧本跑通「多城合表 + 异常核查」样板；</li>
             <li>对接 WorkBuddy 企业版效能平台，立好活跃与采纳率基线。</li>
           </ul>
         </div>
-        <div class="apple-card rounded-3xl p-6 space-y-3">
-          <div class="text-xs font-mono font-semibold text-[#6366F1]">DAY 31 — 60</div>
-          <h3 class="text-lg font-semibold text-[#1D1D1F]">企微推送 · 跨线复制</h3>
-          <ul class="text-sm text-[#6E6E73] space-y-2 list-disc pl-4">
+        <div class="bm-card rounded-2xl p-6 space-y-3.5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bm-soft-orb flex items-center justify-center font-mono text-xs font-black text-[#1985FF] shrink-0">60D</div>
+            <div>
+              <div class="text-[11px] font-mono font-semibold text-[#1985FF]">DAY 31 — 60</div>
+              <h3 class="text-base font-bold text-[#303133]">企微推送 · 跨线复制</h3>
+            </div>
+          </div>
+          <ul class="text-sm text-[#606266] space-y-2 list-disc pl-4">
             <li>沉淀高频卡点入 FAQ 预答库与团队资料库（经防编造逐字核对）；</li>
             <li>结合定时任务与企微机器人结果推送，降低近 1400 县域协同阻力；</li>
             <li>零改码复制到总部职能等第 2 条业务线。</li>
           </ul>
         </div>
-        <div class="apple-card rounded-3xl p-6 space-y-3">
-          <div class="text-xs font-mono font-semibold text-[#0284C7]">DAY 61 — 90</div>
-          <h3 class="text-lg font-semibold text-[#1D1D1F]">双轨 ROI · 规模沉淀</h3>
-          <ul class="text-sm text-[#6E6E73] space-y-2 list-disc pl-4">
+        <div class="bm-card rounded-2xl p-6 space-y-3.5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bm-soft-orb flex items-center justify-center font-mono text-xs font-black text-[#1985FF] shrink-0">90D</div>
+            <div>
+              <div class="text-[11px] font-mono font-semibold text-[#1985FF]">DAY 61 — 90</div>
+              <h3 class="text-base font-bold text-[#303133]">双轨 ROI · 规模沉淀</h3>
+            </div>
+          </div>
+          <ul class="text-sm text-[#606266] space-y-2 list-disc pl-4">
             <li>输出「后台活跃 + 业务产出采纳率 + 中位数省时」三层账本；</li>
             <li>沉淀 3–5 个企业级高频 Skill 入公司技能市场；</li>
             <li>形成可复制的跨部门推广 SOP 与季度降本复盘。</li>
@@ -422,91 +574,136 @@
 
       <!-- Verified vs Pending Capability Matrix + Front/Back Boundary (Doc 18) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="apple-card rounded-3xl p-6 space-y-3.5">
+        <div class="bm-card rounded-2xl p-6 space-y-3.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-[#1D1D1F]">WorkBuddy 能力诚实分级（不冒充装过企业版）</h3>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-[#6E6E73]">入职第 1 周 8 问清</span>
+            <h3 class="text-sm font-bold text-[#303133]">WorkBuddy 能力诚实分级（不冒充装过企业版）</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F5F7FA] border border-[#E4E7ED] text-[#606266]">入职第 1 周 8 问清</span>
           </div>
           <div class="space-y-2 text-xs">
-            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-2">
+            <div class="p-3 rounded-xl bg-emerald-50/75 border border-emerald-200 flex items-start gap-2">
               <span class="font-bold text-emerald-700 shrink-0">✓ 已核实</span>
               <span class="text-emerald-950/90 leading-relaxed">自定义技能上传（SKILL.md 格式）、腾讯乐享知识库连接器、定时任务结果推送企微机器人、默认权限 + 隔离沙箱 + 删除保护（个人版 5.3.8 已实操上传）。</span>
             </div>
-            <div class="p-3 rounded-2xl bg-amber-50/75 border border-amber-200/80 flex items-start gap-2">
+            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-2">
               <span class="font-bold text-amber-800 shrink-0">⚠ 待核对</span>
               <span class="text-amber-950/90 leading-relaxed">企业版效能运营平台（使用率后台自动采集）、企微会话直接派活、DLP 敏感拦截与 AgentID 审计——公开文档未见逐字原文，入职首周与 IT 逐条核实开通档位。</span>
             </div>
           </div>
         </div>
 
-        <div class="apple-card rounded-3xl p-6 space-y-3.5">
+        <div class="bm-card rounded-2xl p-6 space-y-3.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-[#1D1D1F]">前场 AI × 后场 WorkBuddy × RPA 协同边界</h3>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-50 text-[#1A73E8]">不越界抢盘子</span>
+            <h3 class="text-sm font-bold text-[#303133]">前场 AI × 后场 WorkBuddy × RPA 协同边界</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/25">不越界抢盘子</span>
           </div>
-          <div class="space-y-2 text-xs text-[#6E6E73] leading-relaxed">
-            <div class="p-2.5 rounded-xl bg-[#F5F5F7]"><strong class="text-[#1D1D1F]">① 一线采集（已有 AI）</strong>：智能语音工牌录音转写、AI 活动及合规检查输出初筛状态（OK / BLURRY / MISSING）。</div>
-            <div class="p-2.5 rounded-xl bg-[#F5F5F7]"><strong class="text-[#1D1D1F]">② 跨系统搬运（RPA 适用）</strong>：多城市 OA/考勤机/ERP 定时无人工干预机械导表与系统回填。</div>
-            <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/60"><strong class="text-[#1A73E8]">③ 办公室判断与交付（WorkBuddy 靶区）</strong>：承接前端与 RPA 导出的异构表格（CSV / XLSX），执行 Schema 适配、多城审计、推广弹药生成与结案汇报初稿。</div>
+          <div class="space-y-2 text-xs text-[#606266] leading-relaxed">
+            <div class="p-2.5 rounded-lg bg-[#F5F7FA] border border-[#E4E7ED]"><strong class="text-[#303133]">① 一线采集（已有 AI）</strong>：智能语音工牌录音转写、AI 活动及合规检查输出初筛状态（OK / BLURRY / MISSING）。</div>
+            <div class="p-2.5 rounded-lg bg-[#F5F7FA] border border-[#E4E7ED]"><strong class="text-[#303133]">② 跨系统搬运（RPA 适用）</strong>：多城市 OA/考勤机/ERP 定时无人工干预机械导表与系统回填。</div>
+            <div class="p-2.5 rounded-lg bg-[#EBF5FF] border border-[#409EFF]/35"><strong class="text-[#1985FF]">③ 办公室判断与交付（WorkBuddy 靶区）</strong>：承接前端与 RPA 导出的异构表格（CSV / XLSX），执行 Schema 适配、多城审计、推广弹药生成与结案汇报初稿。</div>
           </div>
         </div>
       </div>
 
-      <!-- Honest Boundaries -->
-      <div class="apple-card rounded-3xl p-6 space-y-3">
+      <!-- Honest Boundaries (Soft Orb Style) -->
+      <div class="bm-card rounded-2xl p-6 space-y-4">
         <div class="flex items-center gap-2">
-          <i data-lucide="info" class="w-4 h-4 text-[#6E6E73]"></i>
-          <h3 class="text-sm font-semibold text-[#1D1D1F]">诚实边界与数据声明</h3>
+          <i data-lucide="info" class="w-4 h-4 text-[#1985FF]"></i>
+          <h3 class="text-sm font-bold text-[#303133]">诚实边界与数据声明</h3>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#6E6E73] leading-relaxed">
-          <div><strong class="text-[#1D1D1F] block mb-1">公开资料推演</strong>所有业务工序（14 工序 / 9 工序）与 5 城 30 行促销样例表均为基于公开资料与行业通识构造的脱敏演示数据，非任何公司内部 SOP 或真实经营记录。</div>
-          <div><strong class="text-[#1D1D1F] block mb-1">官方规范封装</strong>技能包严格按 WorkBuddy 官方自定义 Skill 格式封装，待拿到贵司企业版租户后即可现场验证上传路径与企业版能力开通范围。</div>
-          <div><strong class="text-[#1D1D1F] block mb-1">人工最终签版</strong>AI 与规则引擎仅负责整理初稿与异常拦截；凡涉及费用扣减、对外报价与合规承诺，强制交由人工签字确认。</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs text-[#606266] leading-relaxed">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bm-soft-orb flex items-center justify-center text-[#1985FF] font-bold shrink-0">01</div>
+            <div><strong class="text-[#303133] block mb-1">公开资料推演</strong>所有业务工序（14 工序 / 9 工序）与 5 城 30 行促销样例表均为基于公开资料与行业通识构造的脱敏演示数据，非任何公司内部 SOP 或真实经营记录。</div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bm-soft-orb flex items-center justify-center text-[#1985FF] font-bold shrink-0">02</div>
+            <div><strong class="text-[#303133] block mb-1">官方规范封装</strong>技能包严格按 WorkBuddy 官方自定义 Skill 格式封装，待拿到贵司企业版租户后即可现场验证上传路径与企业版能力开通范围。</div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bm-soft-orb flex items-center justify-center text-[#1985FF] font-bold shrink-0">03</div>
+            <div><strong class="text-[#303133] block mb-1">人工最终签版</strong>AI 与规则引擎仅负责整理初稿与异常拦截；凡涉及费用扣减、对外报价与合规承诺，强制交由人工签字确认。</div>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- BrandMax-inspired Deep Navy Bottom Banner -->
+  <section class="bm-footer-banner text-white py-10 px-4 sm:px-6 mt-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <div class="text-xl sm:text-2xl font-bold tracking-tight">把一线「自然发热」的经验，变成办公室分钟级可复用的确定性系统</div>
+        <p class="text-xs sm:text-sm text-white/80 leading-relaxed">我负责需求拆解、规则边界定义、防编造门禁与多端验收；AI 负责生成实现与繁杂工序整理——欢迎随时切换任一视图实测。</p>
+        <div class="flex flex-wrap items-center gap-5 pt-2 text-xs sm:text-sm font-medium">
+          <button type="button" data-jump-view="audit" class="bm-quick-jump inline-flex items-center gap-2 text-white hover:opacity-80 transition">
+            <span class="w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center text-[10px]">→</span>
+            <span>实测多城结案核查</span>
+          </button>
+          <button type="button" data-jump-view="kit" class="bm-quick-jump inline-flex items-center gap-2 text-white hover:opacity-80 transition">
+            <span class="w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center text-[10px]">→</span>
+            <span>压测防编造门禁</span>
+          </button>
+          <a href="https://www.remifei.cn/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-white hover:opacity-80 transition">
+            <span class="w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center text-[10px]">→</span>
+            <span>查看完整作品集 remifei.cn</span>
+          </a>
+        </div>
+      </div>
+      <div class="text-left md:text-right shrink-0 space-y-1 text-xs text-white/75 border-t md:border-t-0 md:border-l border-white/15 pt-4 md:pt-0 md:pl-6">
+        <div class="font-semibold text-white">候选人：林润基（求职定向验证）</div>
+        <div>目标岗位：AI 产品经理 · WorkBuddy 方向</div>
+        <div class="font-mono text-[11px] text-[#79BBFF]">30/30 后端测试 · 48/48 原文零编造</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal White Compliance Footer -->
+  <footer class="bg-white border-t border-[#E4E7ED] py-5 px-4 sm:px-6 text-center text-[11px] text-[#909399]">
+    <div class="max-w-6xl mx-auto">
+      求职定向验证原型 · 界面色板（#FFFFFF / #1985FF / #409EFF / #091A47）与功能排版节奏致敬电声股份官网公开风格，严禁且未冒用任何企业商标 Logo · 数据均为公开资料构造的脱敏模拟样例
+    </div>
+  </footer>
+
   <!-- Markdown Preview Modal -->
-  <div id="md-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden fade-up">
-      <div class="px-6 py-4 border-b border-black/5 flex items-center justify-between">
-        <div class="text-sm font-semibold text-[#1D1D1F]">结案报告初稿预览（closeout_draft_preview.md · 演示层）</div>
-        <button id="btn-close-md" type="button" class="p-1.5 rounded-full hover:bg-black/5 text-[#6E6E73] transition">
+  <div id="md-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#091A47]/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[82vh] flex flex-col shadow-2xl border border-[#E4E7ED] overflow-hidden fade-up">
+      <div class="px-6 py-4 border-b border-[#E4E7ED] flex items-center justify-between">
+        <div class="text-sm font-bold text-[#303133]">结案报告初稿预览（closeout_draft_preview.md · 演示层）</div>
+        <button id="btn-close-md" type="button" class="p-1.5 rounded-lg hover:bg-[#F5F7FA] text-[#909399] hover:text-[#303133] transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <pre id="md-preview-content" class="p-6 text-xs font-mono text-[#1D1D1F] bg-[#F5F5F7] overflow-y-auto whitespace-pre-wrap leading-relaxed"></pre>
-      <div class="px-6 py-3.5 border-t border-black/5 flex justify-end gap-2 bg-white">
-        <button id="btn-modal-download" type="button" class="gemini-btn text-white text-xs font-medium px-4 py-2 rounded-full transition">下载 Markdown 文件</button>
+      <pre id="md-preview-content" class="p-6 text-xs font-mono text-[#303133] bg-[#F5F7FA] overflow-y-auto whitespace-pre-wrap leading-relaxed"></pre>
+      <div class="px-6 py-3.5 border-t border-[#E4E7ED] flex justify-end gap-2 bg-white">
+        <button id="btn-modal-download" type="button" class="bm-btn text-white text-xs font-semibold px-4 py-2 rounded-lg transition">下载 Markdown 文件</button>
       </div>
     </div>
   </div>
 
   <!-- SKILL.md & WeCom Copy Modal -->
-  <div id="skill-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-up">
-      <div class="px-6 py-4 border-b border-black/5 flex items-center justify-between">
-        <div class="text-sm font-semibold text-[#1D1D1F]">v2 进阶产出：半成品 SKILL.md 骨架 + 企微群推广文案</div>
-        <button id="btn-close-skill-modal" type="button" class="p-1.5 rounded-full hover:bg-black/5 text-[#6E6E73] transition">
+  <div id="skill-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#091A47]/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-[#E4E7ED] overflow-hidden fade-up">
+      <div class="px-6 py-4 border-b border-[#E4E7ED] flex items-center justify-between">
+        <div class="text-sm font-bold text-[#303133]">v2 进阶产出：半成品 SKILL.md 骨架 + 企微群推广文案</div>
+        <button id="btn-close-skill-modal" type="button" class="p-1.5 rounded-lg hover:bg-[#F5F7FA] text-[#909399] hover:text-[#303133] transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="p-6 overflow-y-auto space-y-4 bg-[#F5F5F7]">
-        <div class="bg-white rounded-2xl p-4 border border-black/8 space-y-2">
+      <div class="p-6 overflow-y-auto space-y-4 bg-[#F5F7FA]">
+        <div class="bg-white rounded-xl p-4 border border-[#E4E7ED] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[#1A73E8]">企业微信群推广短文案（直接发业务试点群）</span>
-            <button id="btn-copy-wecom" type="button" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8] hover:bg-blue-100 transition">一键复制文案</button>
+            <span class="text-xs font-bold text-[#1985FF]">企业微信群推广短文案（直接发业务试点群）</span>
+            <button id="btn-copy-wecom" type="button" class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#EBF5FF] text-[#1985FF] hover:bg-[#DCEBFF] transition">一键复制文案</button>
           </div>
-          <div id="wecom-copy-box" class="text-xs text-[#1D1D1F] leading-relaxed whitespace-pre-wrap"></div>
+          <div id="wecom-copy-box" class="text-xs text-[#303133] leading-relaxed whitespace-pre-wrap"></div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-black/8 space-y-2">
+        <div class="bg-white rounded-xl p-4 border border-[#E4E7ED] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[#6366F1]">WorkBuddy 半成品 SKILL.md 骨架（可直接传技能市场）</span>
-            <button id="btn-download-skill-md" type="button" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-[#6366F1] hover:bg-indigo-100 transition">下载 SKILL.md</button>
+            <span class="text-xs font-bold text-[#1985FF]">WorkBuddy 半成品 SKILL.md 骨架（可直接传技能市场）</span>
+            <button id="btn-download-skill-md" type="button" class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#EBF5FF] text-[#1985FF] hover:bg-[#DCEBFF] transition">下载 SKILL.md</button>
           </div>
-          <pre id="skill-md-box" class="text-[11px] font-mono text-[#1D1D1F] bg-[#F5F5F7] p-3.5 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+          <pre id="skill-md-box" class="text-[11px] font-mono text-[#303133] bg-[#F5F7FA] p-3.5 rounded-lg border border-[#E4E7ED] overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
         </div>
       </div>
     </div>
@@ -616,8 +813,8 @@
       wrap.firstElementChild.remove();
     }
     const el = document.createElement('div');
-    const cls = type === 'warn' ? 'bg-rose-600 text-white' : 'bg-[#1D1D1F] text-white';
-    el.className = `${cls} text-xs font-medium px-4 py-2.5 rounded-full shadow-lg fade-up`;
+    const cls = type === 'warn' ? 'bg-rose-600 text-white' : 'bg-[#091A47] text-white border border-[#409EFF]/35';
+    el.className = `${cls} text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg fade-up`;
     el.textContent = msg;
     wrap.appendChild(el);
     setTimeout(() => {
@@ -753,7 +950,24 @@
     return rounded.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
   }
 
-  // ==================== VIEW SWITCHING ====================
+  // ==================== VIEW SWITCHING & BRANDMAX BIZ RAIL ====================
+  function updateBizRailActive() {
+    let activeBiz = 'retail';
+    if (state.view === 'roadmap') activeBiz = 'digital';
+    else if (state.view === 'kit') {
+      activeBiz = (state.kitTab === 'faq' || state.kitMode === 'reject') ? 'brand' : 'interactive';
+    }
+    document.querySelectorAll('.bm-service-col').forEach(col => {
+      const hit = col.dataset.biz === activeBiz;
+      col.classList.toggle('is-active', hit);
+      if (hit) {
+        col.classList.add('ring-2', 'ring-inset', 'ring-[#79BBFF]');
+      } else {
+        col.classList.remove('ring-2', 'ring-inset', 'ring-[#79BBFF]');
+      }
+    });
+  }
+
   function renderView() {
     ['audit', 'kit', 'roadmap'].forEach(v => {
       document.getElementById(`view-${v}`).classList.toggle('hidden', state.view !== v);
@@ -761,15 +975,16 @@
     document.querySelectorAll('.nav-pill').forEach(btn => {
       const active = btn.dataset.view === state.view;
       btn.className = active
-        ? 'nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] shadow-xs transition'
-        : 'nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition';
+        ? 'nav-pill relative h-full inline-flex items-center px-1 text-[15px] font-bold text-[#1985FF] border-b-[3px] border-[#1985FF] transition whitespace-nowrap'
+        : 'nav-pill relative h-full inline-flex items-center px-1 text-[15px] font-bold text-[#303133] hover:text-[#1985FF] border-b-[3px] border-transparent transition whitespace-nowrap';
     });
     document.querySelectorAll('.nav-pill-m').forEach(btn => {
       const active = btn.dataset.view === state.view;
       btn.className = active
-        ? 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white transition'
-        : 'nav-pill-m shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#EBEBF0] text-[#6E6E73] transition';
+        ? 'nav-pill-m relative py-2.5 shrink-0 text-xs font-bold text-[#1985FF] border-b-2 border-[#1985FF] transition'
+        : 'nav-pill-m relative py-2.5 shrink-0 text-xs font-bold text-[#606266] border-b-2 border-transparent transition';
     });
+    updateBizRailActive();
   }
 
   document.querySelectorAll('.nav-pill, .nav-pill-m').forEach(btn => {
@@ -779,6 +994,48 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+
+  document.querySelectorAll('.bm-service-col').forEach(col => {
+    col.addEventListener('click', () => {
+      const biz = col.dataset.biz;
+      if (biz === 'retail') {
+        state.view = 'audit';
+      } else if (biz === 'interactive') {
+        state.view = 'kit';
+        state.kitLine = 'promo';
+        state.kitTab = 'matrix';
+        state.kitMode = 'clean';
+        renderKit();
+      } else if (biz === 'brand') {
+        state.view = 'kit';
+        state.kitLine = 'promo';
+        state.kitTab = 'faq';
+        renderKit();
+      } else if (biz === 'digital') {
+        state.view = 'roadmap';
+      }
+      renderView();
+      const targetEl = document.getElementById(`view-${state.view}`);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  document.querySelectorAll('.bm-quick-jump').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.jumpView || 'audit';
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const bizRailToggleBtn = document.getElementById('btn-toggle-biz-rail');
+  const bizRailEl = document.getElementById('bm-biz-rail');
+  if (bizRailToggleBtn && bizRailEl) {
+    bizRailToggleBtn.addEventListener('click', () => {
+      const hidden = bizRailEl.classList.toggle('hidden');
+      bizRailToggleBtn.textContent = hidden ? '展开业务导览 ▼' : '收起业务导览 ▲';
+    });
+  }
 
   // ==================== VIEW 1: AUDIT ENGINE (v2 ALIGNED) ====================
   function parseNumberField(rawVal, fieldName, rowRef, rowAnomalies, anonymize) {
@@ -1072,11 +1329,11 @@
     }
     panel.classList.remove('hidden');
     if (diag.errorMsg) {
-      panel.className = 'rounded-2xl p-4 border border-rose-300 bg-rose-50/90 text-xs space-y-2';
+      panel.className = 'rounded-xl p-4 border border-rose-300 bg-rose-50/90 text-xs space-y-2';
       panel.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 font-semibold text-rose-900">
-            <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[11px]">EXIT 3 · 缺必填列拦截</span>
+            <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-mono text-[11px]">EXIT 3 · 缺必填列拦截</span>
             <span>${escapeHtml(diag.errorMsg)}</span>
           </div>
           <button type="button" id="btn-close-schema-diag" class="text-rose-700 hover:text-rose-950 font-medium">收起</button>
@@ -1084,20 +1341,20 @@
         <div class="text-rose-800">为守住确定性边界，缺少必填字段时不猜测、不补造数据。请检查 CSV 表头或配合 <span class="font-mono">--field-map</span> 映射后重试。</div>
       `;
     } else {
-      panel.className = 'rounded-2xl p-4 border border-blue-200 bg-blue-50/80 text-xs space-y-2.5';
+      panel.className = 'rounded-xl p-4 border border-[#409EFF]/40 bg-[#EBF5FF] text-xs space-y-2.5';
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-[#1A73E8] text-white font-mono text-[11px]">U1 Schema 自动识别</span>
-            <span class="font-semibold text-[#1D1D1F]">来源「${escapeHtml(diag.fileLabel)}」：自动完成 ${diag.adaptedItems.length} 个异构表头映射（对齐后端 <span class="font-mono">--check-schema</span>）</span>
+            <span class="px-2 py-0.5 rounded bg-[#1985FF] text-white font-mono text-[11px]">U1 Schema 自动识别</span>
+            <span class="font-semibold text-[#303133]">来源「${escapeHtml(diag.fileLabel)}」：自动完成 ${diag.adaptedItems.length} 个异构表头映射（对齐后端 <span class="font-mono">--check-schema</span>）</span>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-dl-fieldmap" class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[#1A73E8] font-medium hover:bg-blue-50 transition">下载 field_map.json</button>
-            <button type="button" id="btn-close-schema-diag" class="text-[#6E6E73] hover:text-[#1D1D1F] font-medium">收起</button>
+            <button type="button" id="btn-dl-fieldmap" class="px-2.5 py-1 rounded-md bg-white border border-[#409EFF]/40 text-[#1985FF] font-medium hover:bg-blue-50 transition">下载 field_map.json</button>
+            <button type="button" id="btn-close-schema-diag" class="text-[#909399] hover:text-[#303133] font-medium">收起</button>
           </div>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          ${diag.adaptedItems.map(it => `<span class="px-2.5 py-1 rounded-lg bg-white border border-black/8 font-mono text-[11px] text-[#1D1D1F]">“${escapeHtml(it.source)}” → <strong class="text-[#1A73E8]">${escapeHtml(it.target)}</strong> <span class="text-[#6E6E73]">[${escapeHtml(it.reason)}]</span></span>`).join('')}
+          ${diag.adaptedItems.map(it => `<span class="px-2.5 py-1 rounded-md bg-white border border-[#E4E7ED] font-mono text-[11px] text-[#303133]">“${escapeHtml(it.source)}” → <strong class="text-[#1985FF]">${escapeHtml(it.target)}</strong> <span class="text-[#909399]">[${escapeHtml(it.reason)}]</span></span>`).join('')}
         </div>
       `;
       const dlBtn = document.getElementById('btn-dl-fieldmap');
@@ -1121,11 +1378,18 @@
     const res = runDeterministicAudit(state.rows);
     document.getElementById('audit-source-badge').textContent = state.sourceLabel;
 
+    const heroRowsEl = document.getElementById('bm-hero-rows');
+    const heroAnomEl = document.getElementById('bm-hero-anom');
+    const heroRoiEl = document.getElementById('bm-hero-roi');
+    if (heroRowsEl) heroRowsEl.textContent = String(state.rows.length);
+    if (heroAnomEl) heroAnomEl.textContent = String(res.anomalies.length);
+    if (heroRoiEl) heroRoiEl.textContent = `ROI ${res.roi} · ${state.anonymize ? '已脱敏重算' : '17/17 绿'}`;
+
     document.querySelectorAll('.audit-preset-btn').forEach(btn => {
       const active = btn.dataset.preset === state.presetKey;
       btn.className = active
-        ? 'audit-preset-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1D1D1F] text-white border border-[#1D1D1F] transition'
-        : 'audit-preset-btn px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#6E6E73] border border-black/10 hover:text-[#1D1D1F] transition';
+        ? 'audit-preset-btn px-3 py-1 rounded-md text-[11px] font-semibold bg-[#1985FF] text-white border border-[#1985FF] transition'
+        : 'audit-preset-btn px-3 py-1 rounded-md text-[11px] font-medium bg-white text-[#606266] border border-[#DCDFE6] hover:border-[#1985FF] hover:text-[#1985FF] transition';
     });
     renderSchemaDiagCard();
 
@@ -1133,41 +1397,46 @@
     const anonBtn = document.getElementById('btn-anon-toggle');
     const anonBanner = document.getElementById('anon-status-banner');
     if (state.anonymize) {
-      anonBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-xs transition';
+      anonBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#1985FF] text-white shadow-xs transition';
       anonBtn.innerHTML = '<span>🔒 脱敏视图：开</span>';
       anonBanner.classList.remove('hidden');
     } else {
-      anonBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium bg-white text-[#1D1D1F] border border-black/10 hover:border-[#1A73E8]/40 shadow-xs transition';
+      anonBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white text-[#303133] border border-[#DCDFE6] hover:border-[#1985FF] transition';
       anonBtn.innerHTML = '<span>🔒 脱敏视图：关</span>';
       anonBanner.classList.add('hidden');
     }
 
-    // KPI Cards
+    // KPI Cards (BrandMax Top Accent Bar + Clean Border)
     const anomColor = res.anomalies.length === 0 ? 'text-emerald-600' : 'text-rose-600';
+    const anomBar = res.anomalies.length === 0 ? 'bg-emerald-500' : 'bg-rose-500';
     document.getElementById('audit-kpi-grid').innerHTML = `
-      <div class="apple-card rounded-3xl p-5">
-        <div class="text-xs font-medium text-[#6E6E73]">合并门店记录</div>
-        <div class="text-3xl font-semibold tracking-tight tabular text-[#1D1D1F] mt-1.5">${state.rows.length}</div>
-        <div class="text-xs text-[#6E6E73] mt-1">覆盖 ${Object.keys(res.byCity).length} 个城市 · 客流 ${res.totalFootfall.toLocaleString()}</div>
+      <div class="bm-card rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 bg-[#1985FF]"></div>
+        <div class="text-xs font-medium text-[#909399]">合并门店记录</div>
+        <div class="text-3xl font-black tracking-tight tabular text-[#303133] mt-1.5">${state.rows.length}</div>
+        <div class="text-xs text-[#606266] mt-1">覆盖 ${Object.keys(res.byCity).length} 个城市 · 客流 ${res.totalFootfall.toLocaleString()}</div>
       </div>
-      <div class="apple-card rounded-3xl p-5">
-        <div class="text-xs font-medium text-[#6E6E73]">累计核销销售额${state.anonymize ? ' (脱敏微扰)' : ''}</div>
-        <div class="text-3xl font-semibold tracking-tight tabular text-[#1A73E8] mt-1.5">¥${formatMoney(res.totalSales)}</div>
-        <div class="text-xs text-[#6E6E73] mt-1">费销比 ROI ${res.roi}</div>
+      <div class="bm-card rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 bg-[#409EFF]"></div>
+        <div class="text-xs font-medium text-[#909399]">累计核销销售额${state.anonymize ? ' (脱敏微扰)' : ''}</div>
+        <div class="text-3xl font-black tracking-tight tabular text-[#1985FF] mt-1.5">¥${formatMoney(res.totalSales)}</div>
+        <div class="text-xs text-[#606266] mt-1">费销比 ROI ${res.roi}</div>
       </div>
-      <div class="apple-card rounded-3xl p-5">
-        <div class="text-xs font-medium text-[#6E6E73]">现场照片合规率</div>
-        <div class="text-3xl font-semibold tracking-tight tabular ${Number(res.photoPct) === 100 ? 'text-emerald-600' : 'text-amber-600'} mt-1.5">${res.photoPct}%</div>
-        <div class="text-xs text-[#6E6E73] mt-1">点击表格照片徽章可改状态</div>
+      <div class="bm-card rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 ${Number(res.photoPct) === 100 ? 'bg-emerald-500' : 'bg-amber-500'}"></div>
+        <div class="text-xs font-medium text-[#909399]">现场照片合规率</div>
+        <div class="text-3xl font-black tracking-tight tabular ${Number(res.photoPct) === 100 ? 'text-emerald-600' : 'text-amber-600'} mt-1.5">${res.photoPct}%</div>
+        <div class="text-xs text-[#606266] mt-1">点击表格照片徽章可改状态</div>
       </div>
-      <div class="apple-card rounded-3xl p-5">
-        <div class="text-xs font-medium text-[#6E6E73]">拦截异常条目</div>
-        <div class="text-3xl font-semibold tracking-tight tabular ${anomColor} mt-1.5">${res.anomalies.length}</div>
-        <div class="text-xs text-[#6E6E73] mt-1">${res.anomalies.length === 0 ? '已全部清零，可签版' : `行级 ${res.rowAnomalies.length} 条 + 城市/跨日 ${res.cityAnomalies.length} 条`}</div>
+      <div class="bm-card rounded-2xl p-5 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 ${anomBar}"></div>
+        <div class="text-xs font-medium text-[#909399]">拦截异常条目</div>
+        <div class="text-3xl font-black tracking-tight tabular ${anomColor} mt-1.5">${res.anomalies.length}</div>
+        <div class="text-xs text-[#606266] mt-1">${res.anomalies.length === 0 ? '已全部清零，可签版' : `行级 ${res.rowAnomalies.length} 条 + 城市/跨日 ${res.cityAnomalies.length} 条`}</div>
       </div>
     `;
 
-    // Filter Bar (All / Anomaly Only / Cities)
+    // Filter Bar (BrandMax Clean Underline/Chip Hybrid)
     const cityNames = Object.keys(res.byCity);
     if (state.filterKey !== 'ALL' && state.filterKey !== 'ANOMALY' && !res.byCity[state.filterKey]) {
       state.filterKey = 'ALL';
@@ -1181,9 +1450,9 @@
     filterBar.innerHTML = filterItems.map(it => {
       const active = state.filterKey === it.key;
       const cls = active
-        ? (it.key === 'ANOMALY' ? 'bg-rose-600 text-white' : 'bg-[#1D1D1F] text-white')
-        : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]';
-      return `<button type="button" data-filter="${escapeHtml(it.key)}" class="audit-filter-btn shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition ${cls}">${escapeHtml(it.label)}</button>`;
+        ? (it.key === 'ANOMALY' ? 'bg-rose-600 text-white border-rose-600' : 'bg-[#1985FF] text-white border-[#1985FF]')
+        : 'bg-[#F5F7FA] text-[#606266] border-[#E4E7ED] hover:border-[#1985FF] hover:text-[#1985FF]';
+      return `<button type="button" data-filter="${escapeHtml(it.key)}" class="audit-filter-btn shrink-0 px-3 py-1 rounded-md border text-[11px] font-medium transition ${cls}">${escapeHtml(it.label)}</button>`;
     }).join('');
 
     filterBar.querySelectorAll('.audit-filter-btn').forEach(btn => {
@@ -1203,7 +1472,7 @@
     const tbody = document.getElementById('audit-table-body');
     const limitVal = Number(state.costLimit) || 2500;
     if (filteredRows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-[#6E6E73]">当前筛选条件下无匹配门店记录</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-[#909399]">当前筛选条件下无匹配门店记录</td></tr>`;
     } else {
       tbody.innerHTML = filteredRows.map(dr => {
         const idx = dr.origIdx;
@@ -1212,28 +1481,28 @@
           : dr.photo === 'BLURRY'
             ? 'bg-amber-50 text-amber-700 border-amber-200'
             : 'bg-rose-50 text-rose-700 border-rose-200';
-        const costCls = dr.rawCost > limitVal ? 'text-rose-600 font-semibold' : 'text-[#1D1D1F]';
-        const rowHighlight = dr.hasAnomaly ? 'bg-rose-50/25 hover:bg-rose-50/45' : 'hover:bg-[#F5F5F7]/70';
+        const costCls = dr.rawCost > limitVal ? 'text-rose-600 font-semibold' : 'text-[#303133]';
+        const rowHighlight = dr.hasAnomaly ? 'bg-rose-50/35 hover:bg-rose-50/60' : 'hover:bg-[#F5F7FA]';
         return `
           <tr class="${rowHighlight} transition">
-            <td class="py-2.5 pr-2">
-              <div class="font-medium text-[#1D1D1F] flex flex-wrap items-center gap-1.5">
+            <td class="py-2.5 px-2">
+              <div class="font-semibold text-[#303133] flex flex-wrap items-center gap-1.5">
                 <span>${escapeHtml(dr.city)} · ${escapeHtml(dr.storeId)}</span>
-                ${dr.projectId !== 'DEFAULT' ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-mono border border-indigo-200/70">${escapeHtml(dr.projectId)}</span>` : ''}
+                ${dr.projectId !== 'DEFAULT' ? `<span class="px-1.5 py-0.5 rounded bg-[#EBF5FF] text-[#1985FF] text-[10px] font-mono border border-[#409EFF]/35">${escapeHtml(dr.projectId)}</span>` : ''}
                 ${dr.hasAnomaly ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" title="存在异常"></span>' : ''}
               </div>
-              <div class="text-[11px] text-[#6E6E73]">${escapeHtml(dr.dispStoreName)} · ${escapeHtml(dr.dispPromoter)}${dr.dateStr ? ` · ${escapeHtml(dr.dateStr)}` : ''}</div>
+              <div class="text-[11px] text-[#909399]">${escapeHtml(dr.dispStoreName)} · ${escapeHtml(dr.dispPromoter)}${dr.dateStr ? ` · ${escapeHtml(dr.dateStr)}` : ''}</div>
             </td>
-            <td class="py-2.5 px-2 text-right tabular ${dr.footfall <= 0 ? 'text-rose-600 font-semibold' : 'text-[#1D1D1F]'}">${dr.footfall}</td>
-            <td class="py-2.5 px-2 text-right tabular text-[#1D1D1F]">¥${formatMoney(dr.dispSales)}</td>
+            <td class="py-2.5 px-2 text-right tabular ${dr.footfall <= 0 ? 'text-rose-600 font-semibold' : 'text-[#303133]'}">${dr.footfall}</td>
+            <td class="py-2.5 px-2 text-right tabular text-[#303133]">¥${formatMoney(dr.dispSales)}</td>
             <td class="py-2.5 px-2 text-right tabular ${costCls}">
-              <button type="button" data-cost-idx="${idx}" class="cost-toggle-btn underline decoration-dotted hover:text-[#1A73E8] transition" title="点击在超标/正常费用间切换">¥${formatMoney(dr.dispCost)}</button>
+              <button type="button" data-cost-idx="${idx}" class="cost-toggle-btn underline decoration-dotted hover:text-[#1985FF] transition" title="点击在超标/正常费用间切换">¥${formatMoney(dr.dispCost)}</button>
             </td>
             <td class="py-2.5 px-2 text-center">
-              <button type="button" data-photo-idx="${idx}" class="photo-toggle-btn px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border transition ${photoCls}">${escapeHtml(dr.photo)}</button>
+              <button type="button" data-photo-idx="${idx}" class="photo-toggle-btn px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium border transition ${photoCls}">${escapeHtml(dr.photo)}</button>
             </td>
-            <td class="py-2.5 pl-2 text-right">
-              <button type="button" data-del-idx="${idx}" class="del-row-btn text-[#6E6E73] hover:text-rose-600 transition p-1" title="删除此行">
+            <td class="py-2.5 px-2 text-right">
+              <button type="button" data-del-idx="${idx}" class="del-row-btn text-[#909399] hover:text-rose-600 transition p-1" title="删除此行">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5 inline"></i>
               </button>
             </td>
@@ -1279,16 +1548,16 @@
       const cPhoto = c.records > 0 ? Math.round((c.photoOk / c.records) * 100) : 0;
       const isLowRoi = Number(res.roi) > 0 && c.cost > 0 && ((c.sales / c.cost) < Number(res.roi) * 0.5 || (c.sales / c.cost) > Number(res.roi) * 1.5);
       return `
-        <div class="p-3 rounded-2xl ${isLowRoi ? 'bg-rose-50/70 border border-rose-200/70' : 'bg-[#F5F5F7]'} space-y-1.5">
+        <div class="p-3 rounded-xl border ${isLowRoi ? 'bg-rose-50/70 border-rose-200' : 'bg-[#F5F7FA] border-[#E4E7ED]'} space-y-1.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-[#1D1D1F]">${escapeHtml(city)}</span>
-            <span class="font-mono ${isLowRoi ? 'text-rose-600 font-semibold' : 'text-[#1A73E8]'}">ROI ${cRoi}</span>
+            <span class="font-bold text-[#303133]">${escapeHtml(city)}</span>
+            <span class="font-mono font-semibold ${isLowRoi ? 'text-rose-600' : 'text-[#1985FF]'}">ROI ${cRoi}</span>
           </div>
-          <div class="text-[11px] text-[#6E6E73] tabular">¥${formatMoney(c.sales)} · ${c.records}条</div>
-          <div class="w-full h-1.5 rounded-full bg-black/8 overflow-hidden">
-            <div class="h-full ${isLowRoi ? 'bg-rose-500' : 'bg-[#1A73E8]'} rounded-full transition-all duration-300" style="width:${cPhoto}%"></div>
+          <div class="text-[11px] text-[#606266] tabular">¥${formatMoney(c.sales)} · ${c.records}条</div>
+          <div class="w-full h-1.5 rounded-full bg-[#E4E7ED] overflow-hidden">
+            <div class="h-full ${isLowRoi ? 'bg-rose-500' : 'bg-[#1985FF]'} rounded-full transition-all duration-300" style="width:${cPhoto}%"></div>
           </div>
-          <div class="text-[11px] text-[#6E6E73]">照片合规 ${cPhoto}%</div>
+          <div class="text-[11px] text-[#909399]">照片合规 ${cPhoto}%</div>
         </div>
       `;
     }).join('');
@@ -1299,8 +1568,8 @@
       ? '0 条异常 · 通过'
       : `${res.anomalies.length} 条（行级 ${res.rowAnomalies.length} + 城/跨日 ${res.cityAnomalies.length}）`;
     pill.className = res.anomalies.length === 0
-      ? 'text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700'
-      : 'text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600';
+      ? 'text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-700'
+      : 'text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded bg-rose-50 text-rose-600';
 
     function renderAnomCard(a, idx) {
       const badge = a.tone === 'rose'
@@ -1308,36 +1577,36 @@
         : a.tone === 'amber'
           ? 'bg-amber-100 text-amber-800'
           : a.tone === 'purple'
-            ? 'bg-purple-100 text-purple-700'
-            : 'bg-blue-100 text-blue-700';
+            ? 'bg-[#EBF5FF] text-[#1985FF]'
+            : 'bg-blue-100 text-[#1985FF]';
       return `
-        <div class="p-2.5 rounded-2xl bg-[#F5F5F7] flex items-start gap-2 text-xs">
-          <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold ${badge}">${escapeHtml(a.tag)}</span>
-          <span class="text-[#1D1D1F] leading-relaxed">${idx + 1}. ${escapeHtml(a.text)}</span>
+        <div class="p-2.5 rounded-xl bg-[#F5F7FA] border border-[#E4E7ED] flex items-start gap-2 text-xs">
+          <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-semibold ${badge}">${escapeHtml(a.tag)}</span>
+          <span class="text-[#303133] leading-relaxed">${idx + 1}. ${escapeHtml(a.text)}</span>
         </div>
       `;
     }
 
     const listEl = document.getElementById('audit-anomaly-list');
     if (res.anomalies.length === 0) {
-      listEl.innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-xs text-emerald-800 font-medium">全部核查规则通过！当前数据无重复、无缺图、无超标、无城市级异常，可交项目经理签字发客户。</div>`;
+      listEl.innerHTML = `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">全部核查规则通过！当前数据无重复、无缺图、无超标、无城市级异常，可交项目经理签字发客户。</div>`;
     } else {
       listEl.innerHTML = `
-        <details open class="group rounded-2xl border border-black/6 bg-white/60 p-3 space-y-2">
-          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-semibold text-[#1D1D1F]">
+        <details open class="group rounded-xl border border-[#E4E7ED] bg-white p-3 space-y-2">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-bold text-[#303133]">
             <span>① 逐条门店异常（${res.rowAnomalies.length} 条）</span>
-            <span class="text-[11px] font-mono text-[#6E6E73] group-open:hidden">展开</span>
-            <span class="text-[11px] font-mono text-[#6E6E73] hidden group-open:inline">收起</span>
+            <span class="text-[11px] font-mono text-[#909399] group-open:hidden">展开</span>
+            <span class="text-[11px] font-mono text-[#909399] hidden group-open:inline">收起</span>
           </summary>
           <div class="space-y-2 pt-1">
             ${res.rowAnomalies.length ? res.rowAnomalies.map((a, i) => renderAnomCard(a, i)).join('') : '<div class="text-xs text-emerald-700 py-1">无逐条门店异常</div>'}
           </div>
         </details>
-        <details open class="group rounded-2xl border border-purple-200/70 bg-purple-50/30 p-3 space-y-2">
-          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-semibold text-[#1D1D1F]">
+        <details open class="group rounded-xl border border-[#409EFF]/35 bg-[#F7FAFF] p-3 space-y-2">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-bold text-[#303133]">
             <span>② 城市级与跨日汇总异常（${res.cityAnomalies.length} 条）</span>
-            <span class="text-[11px] font-mono text-purple-700 group-open:hidden">展开</span>
-            <span class="text-[11px] font-mono text-purple-700 hidden group-open:inline">收起</span>
+            <span class="text-[11px] font-mono text-[#1985FF] group-open:hidden">展开</span>
+            <span class="text-[11px] font-mono text-[#1985FF] hidden group-open:inline">收起</span>
           </summary>
           <div class="space-y-2 pt-1">
             ${res.cityAnomalies.length ? res.cityAnomalies.map((a, i) => renderAnomCard(a, i)).join('') : '<div class="text-xs text-emerald-700 py-1">无城市级或跨日异常</div>'}
@@ -1349,9 +1618,9 @@
     // Signoff checklist
     const signBox = document.getElementById('signoff-list');
     signBox.innerHTML = SIGNOFF_ITEMS.map(item => `
-      <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F5F5F7] cursor-pointer hover:bg-[#EBEBF0]/80 transition">
-        <input type="checkbox" data-sign="${item.id}" ${state.signoffs[item.id] ? 'checked' : ''} class="sign-chk mt-0.5 accent-[#1A73E8] rounded" />
-        <span class="${state.signoffs[item.id] ? 'line-through text-[#6E6E73]' : 'text-[#1D1D1F]'} leading-snug">${item.text}</span>
+      <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F5F7FA] border border-[#E4E7ED] cursor-pointer hover:border-[#1985FF]/50 transition">
+        <input type="checkbox" data-sign="${item.id}" ${state.signoffs[item.id] ? 'checked' : ''} class="sign-chk mt-0.5 accent-[#1985FF] rounded" />
+        <span class="${state.signoffs[item.id] ? 'line-through text-[#909399]' : 'text-[#303133]'} leading-snug">${item.text}</span>
       </label>
     `).join('');
     signBox.querySelectorAll('.sign-chk').forEach(chk => {
@@ -1824,8 +2093,8 @@
     document.querySelectorAll('.line-btn').forEach(btn => {
       const active = btn.dataset.line === state.kitLine;
       btn.className = active
-        ? 'line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] shadow-xs transition'
-        : 'line-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition';
+        ? 'line-btn relative pb-2.5 whitespace-nowrap text-xs sm:text-sm font-bold text-[#1985FF] border-b-2 border-[#1985FF] transition'
+        : 'line-btn relative pb-2.5 whitespace-nowrap text-xs sm:text-sm font-medium text-[#606266] hover:text-[#1985FF] border-b-2 border-transparent transition';
     });
 
     document.querySelectorAll('.kit-mode-btn').forEach(btn => {
@@ -1835,9 +2104,11 @@
         ? (active ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50')
         : m === 'mild'
           ? (active ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-amber-800 border-amber-200 hover:bg-amber-50')
-          : (active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50');
-      btn.className = `kit-mode-btn px-3.5 py-2 rounded-full text-xs font-medium border transition ${tone}`;
+          : (active ? 'bg-[#1985FF] text-white border-[#1985FF]' : 'bg-white text-[#1985FF] border-[#409EFF]/40 hover:bg-[#EBF5FF]');
+      btn.className = `kit-mode-btn px-3.5 py-2 rounded-lg text-xs font-medium border transition ${tone}`;
     });
+
+    if (typeof updateBizRailActive === 'function') updateBizRailActive();
 
     const banner = document.getElementById('kit-status-banner');
     const body = document.getElementById('kit-main-body');
@@ -1845,32 +2116,32 @@
     if (state.kitMode === 'reject') {
       const totalQ = data.stats.totalQuotes || 23;
       const rejectPct = ((8 / totalQ) * 100).toFixed(1);
-      banner.className = 'rounded-3xl p-5 border border-rose-200 bg-rose-50/90 flex flex-wrap items-center justify-between gap-3';
+      banner.className = 'rounded-2xl p-5 border border-rose-200 bg-rose-50/90 flex flex-wrap items-center justify-between gap-3';
       banner.innerHTML = `
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-mono text-xs font-semibold">EXIT 5 · 门禁拒稿</span>
-          <div class="text-sm font-semibold text-rose-950">剔除率 ${rejectPct}% 超过 30% 红线 — AI 拆解不可信，系统拒绝出稿</div>
+          <span class="px-3 py-1 rounded bg-rose-600 text-white font-mono text-xs font-semibold">EXIT 5 · 门禁拒稿</span>
+          <div class="text-sm font-bold text-rose-950">剔除率 ${rejectPct}% 超过 30% 红线 — AI 拆解不可信，系统拒绝出稿</div>
         </div>
         <span class="text-xs font-mono text-rose-700">${totalQ} 条引用中 8 条未命中原文</span>
       `;
       body.innerHTML = `
-        <div class="apple-card rounded-3xl p-6 sm:p-8 border-rose-200/80 space-y-5 fade-up">
+        <div class="bm-card rounded-2xl p-6 sm:p-8 border-rose-200 space-y-5 fade-up">
           <div class="max-w-xl">
-            <h2 class="text-xl font-semibold text-[#1D1D1F]">宁可不出稿，绝不把 AI 编造的功能发给业务团队</h2>
-            <p class="text-sm text-[#6E6E73] mt-1.5 leading-relaxed">确定性规则引擎逐字比对了 WorkBuddy 官方文档存档（workbuddy-doc.md），以下 8 条 AI 摘录均未在原文中出现，触发 30% 熔断机制并阻止生成推广物料。</p>
+            <h2 class="text-xl font-bold text-[#303133]">宁可不出稿，绝不把 AI 编造的功能发给业务团队</h2>
+            <p class="text-sm text-[#606266] mt-1.5 leading-relaxed">确定性规则引擎逐字比对了 WorkBuddy 官方文档存档（workbuddy-doc.md），以下 8 条 AI 摘录均未在原文中出现，触发 30% 熔断机制并阻止生成推广物料。</p>
           </div>
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-mono">
               <span class="text-rose-700 font-semibold">当前编造剔除率：${rejectPct}%</span>
-              <span class="text-[#6E6E73]">熔断红线：30.0%</span>
+              <span class="text-[#909399]">熔断红线：30.0%</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden relative">
+            <div class="w-full h-2.5 bg-[#E4E7ED] rounded-full overflow-hidden relative">
               <div class="h-full bg-rose-600 rounded-full" style="width:${Math.min(100, Number(rejectPct))}%"></div>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${FAKE_CLAIMS.map((c, i) => `
-              <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-200/60 text-xs text-rose-950 flex items-start gap-2">
+              <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 text-xs text-rose-950 flex items-start gap-2">
                 <span class="font-mono font-bold text-rose-600">✗</span>
                 <span>${i + 1}. ${c}</span>
               </div>
@@ -1884,22 +2155,22 @@
     const gv = getKitGateViewData(data);
 
     if (gv.mildActive) {
-      banner.className = 'rounded-3xl p-5 border border-amber-200 bg-amber-50/90 flex flex-wrap items-center justify-between gap-3';
+      banner.className = 'rounded-2xl p-5 border border-amber-200 bg-amber-50/90 flex flex-wrap items-center justify-between gap-3';
       banner.innerHTML = `
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 rounded-full bg-amber-500 text-white font-mono text-xs font-semibold">EXIT 0 · 净化放行</span>
-          <div class="text-sm font-semibold text-amber-950">拦截并剔除 ${gv.droppedQuotes} 条未命中原文的 AI 发挥（剔除率 ${gv.dropRatePct}% &le; 30%），剩余条目 100% 有原文依据</div>
+          <span class="px-3 py-1 rounded bg-amber-500 text-white font-mono text-xs font-semibold">EXIT 0 · 净化放行</span>
+          <div class="text-sm font-bold text-amber-950">拦截并剔除 ${gv.droppedQuotes} 条未命中原文的 AI 发挥（剔除率 ${gv.dropRatePct}% &le; 30%），剩余条目 100% 有原文依据</div>
         </div>
         <span class="text-xs font-mono text-amber-800">能力 ${gv.capsCount} · 矩阵 ${gv.matrixRows.length} · FAQ ${gv.faqs.length} · 预估周省时 约 ${gv.weeklyHoursLow.toFixed(1)}–${gv.weeklyHoursHigh.toFixed(1)}h/周</span>
       `;
     } else {
-      banner.className = 'rounded-3xl p-5 border border-emerald-200 bg-emerald-50/80 flex flex-wrap items-center justify-between gap-3';
+      banner.className = 'rounded-2xl p-5 border border-[#409EFF]/35 bg-[#EBF5FF] flex flex-wrap items-center justify-between gap-3';
       banner.innerHTML = `
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-mono text-xs font-semibold">EXIT 0 · 核验全过</span>
-          <div class="text-sm font-semibold text-emerald-950">${escapeHtml(data.name)}：${data.stats.totalQuotes}/${data.stats.totalQuotes} 条引用逐字命中官方原文，0 编造剔除</div>
+          <span class="px-3 py-1 rounded bg-[#1985FF] text-white font-mono text-xs font-semibold">EXIT 0 · 核验全过</span>
+          <div class="text-sm font-bold text-[#0B3B75]">${escapeHtml(data.name)}：${data.stats.totalQuotes}/${data.stats.totalQuotes} 条引用逐字命中官方原文，0 编造剔除</div>
         </div>
-        <span class="text-xs font-mono text-emerald-800">能力 ${gv.capsCount} · 矩阵 ${gv.matrixRows.length} · FAQ ${gv.faqs.length} · 预估周省时 约 ${gv.weeklyHoursLow.toFixed(1)}–${gv.weeklyHoursHigh.toFixed(1)}h/周</span>
+        <span class="text-xs font-mono text-[#1985FF] font-semibold">能力 ${gv.capsCount} · 矩阵 ${gv.matrixRows.length} · FAQ ${gv.faqs.length} · 预估周省时 约 ${gv.weeklyHoursLow.toFixed(1)}–${gv.weeklyHoursHigh.toFixed(1)}h/周</span>
       `;
     }
 
@@ -1919,73 +2190,76 @@
       const selRow = matrixRows[selIdx] || { step: '-', cap: '-', fit: '不适用', how: '-', why: '-', time_saved: '-', quote: '-' };
       tabContent = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-7 space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
+          <div class="lg:col-span-7 min-w-0 space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
             ${gv.mildActive ? `
-              <div class="p-3 rounded-2xl bg-amber-50/80 border border-dashed border-amber-300 text-xs text-amber-950 flex items-start gap-2">
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-dashed border-amber-300 text-xs text-amber-950 flex items-start gap-2">
                 <span class="font-mono font-bold shrink-0 text-amber-700">✗ 已剔除</span>
                 <span>能力「${escapeHtml(gv.droppedCap.name)}」及关联工序（${gv.droppedRows.map(r => escapeHtml(r.step)).join('、')}）＋ 1 条 FAQ —— 引用未逐字命中官方存档，规则门禁已整行拦截（对应负向测试 t01）</span>
               </div>
             ` : ''}
             ${matrixRows.map((row, idx) => `
-              <button type="button" data-midx="${idx}" class="matrix-row-btn w-full text-left p-4 rounded-2xl border transition ${
-                idx === selIdx ? 'bg-blue-50/70 border-[#1A73E8]/45 shadow-xs' : 'bg-[#F5F5F7]/75 border-transparent hover:bg-[#F5F5F7]'
+              <button type="button" data-midx="${idx}" class="matrix-row-btn w-full text-left p-4 rounded-xl border transition ${
+                idx === selIdx ? 'bg-[#EBF5FF] border-[#1985FF] shadow-xs' : 'bg-[#F5F7FA] border-[#E4E7ED] hover:border-[#409EFF]/50 hover:bg-white'
               }">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-semibold text-[#1D1D1F]">${escapeHtml(row.step)}</span>
+                  <span class="text-sm font-bold text-[#303133]">${escapeHtml(row.step)}</span>
                   <div class="flex items-center gap-1.5">
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/90 border border-black/8 text-[#6E6E73]">${escapeHtml(compactTimeBadge(row.time_saved))}</span>
-                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${levelBadgeClass(row.fit)}">${escapeHtml(row.fit)}</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white border border-[#E4E7ED] text-[#606266]">${escapeHtml(compactTimeBadge(row.time_saved))}</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded ${levelBadgeClass(row.fit)}">${escapeHtml(row.fit)}</span>
                   </div>
                 </div>
-                <div class="text-xs text-[#1A73E8] font-medium mt-1">对应能力：${escapeHtml(row.cap)}（${escapeHtml(row.capability)}）</div>
-                <div class="text-xs text-[#6E6E73] mt-1 leading-relaxed">${escapeHtml(row.how)}</div>
+                <div class="text-xs text-[#1985FF] font-semibold mt-1">对应能力：${escapeHtml(row.cap)}（${escapeHtml(row.capability)}）</div>
+                <div class="text-xs text-[#606266] mt-1 leading-relaxed">${escapeHtml(row.how)}</div>
               </button>
             `).join('')}
           </div>
-          <div class="lg:col-span-5 lg:sticky lg:top-24 p-5 rounded-2xl bg-[#1D1D1F] text-white space-y-3.5">
+          <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-24 p-5 rounded-2xl bg-gradient-to-br from-[#091A47] to-[#11317A] border border-[#1985FF]/35 text-white space-y-3.5 shadow-lg">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono text-emerald-400">✓ 官方原文逐字核对通过</span>
-              <span class="text-[11px] font-mono text-slate-400">workbuddy-doc.md</span>
+              <span class="text-[11px] font-mono text-[#79BBFF]">✓ 官方原文逐字核对通过</span>
+              <span class="text-[11px] font-mono text-white/60">workbuddy-doc.md</span>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-sm font-semibold">${escapeHtml(selRow.step)} × ${escapeHtml(selRow.cap)}</div>
-              <span class="text-[11px] px-2 py-0.5 rounded-full ${selRow.fit === '适用' ? 'bg-emerald-500/20 text-emerald-300' : selRow.fit === '部分' ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-500/30 text-slate-300'}">${escapeHtml(selRow.fit)}</span>
+              <div class="text-sm font-bold">${escapeHtml(selRow.step)} × ${escapeHtml(selRow.cap)}</div>
+              <span class="text-[11px] px-2 py-0.5 rounded ${selRow.fit === '适用' ? 'bg-emerald-500/20 text-emerald-300' : selRow.fit === '部分' ? 'bg-amber-500/20 text-amber-300' : 'bg-white/15 text-white/80'}">${escapeHtml(selRow.fit)}</span>
             </div>
             <div class="space-y-2.5 text-xs">
-              <div class="p-3 rounded-xl bg-white/5 space-y-1">
-                <div class="text-[11px] font-semibold text-sky-300">这一步怎么用</div>
-                <div class="text-slate-200 leading-relaxed">${escapeHtml(selRow.how)}</div>
+              <div class="p-3 rounded-xl bg-white/8 border border-white/10 space-y-1">
+                <div class="text-[11px] font-semibold text-[#79BBFF]">这一步怎么用</div>
+                <div class="text-white/90 leading-relaxed">${escapeHtml(selRow.how)}</div>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 space-y-1">
-                <div class="text-[11px] font-semibold text-indigo-300">匹配依据（为什么这样定）</div>
-                <div class="text-slate-200 leading-relaxed">${escapeHtml(selRow.why)}</div>
+              <div class="p-3 rounded-xl bg-white/8 border border-white/10 space-y-1">
+                <div class="text-[11px] font-semibold text-[#B3D8FF]">匹配依据（为什么这样定）</div>
+                <div class="text-white/90 leading-relaxed">${escapeHtml(selRow.why)}</div>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 flex items-center justify-between gap-2">
+              <div class="p-3 rounded-xl bg-white/8 border border-white/10 flex items-center justify-between gap-2">
                 <span class="text-[11px] font-semibold text-amber-300 shrink-0">预估省时（推测）</span>
-                <span class="text-[11px] font-mono text-slate-200 text-right">${escapeHtml(selRow.time_saved || '-')}</span>
+                <span class="text-[11px] font-mono text-white/90 text-right">${escapeHtml(selRow.time_saved || '-')}</span>
               </div>
             </div>
             <div class="space-y-1">
-              <div class="text-[11px] font-mono text-emerald-400">逐字原文出处：</div>
-              <blockquote class="p-3.5 rounded-xl bg-white/10 text-xs text-slate-100 leading-relaxed border-l-2 border-[#60A5FA]">
+              <div class="text-[11px] font-mono text-[#79BBFF]">逐字原文出处：</div>
+              <blockquote class="p-3.5 rounded-xl bg-white/12 text-xs text-white leading-relaxed border-l-2 border-[#409EFF]">
                 “${escapeHtml(selRow.quote)}”
               </blockquote>
             </div>
-            <button id="btn-copy-step-prompt" type="button" class="w-full py-2 px-3 rounded-xl bg-[#1A73E8] hover:bg-[#155EC1] text-white text-xs font-medium transition flex items-center justify-center gap-1.5">
+            <button id="btn-copy-step-prompt" type="button" class="w-full py-2.5 px-3 rounded-lg bg-[#1985FF] hover:bg-[#409EFF] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm">
               <span>📋 复制此工序的 WorkBuddy 实战对话指令</span>
             </button>
-            <div class="text-[11px] text-slate-400">注：省时为基于条线频次测算的推测区间，待与条线主管校准，不作为承诺。</div>
+            <div class="text-[11px] text-white/65">注：省时为基于条线频次测算的推测区间，待与条线主管校准，不作为承诺。</div>
           </div>
         </div>
       `;
     } else if (state.kitTab === 'training') {
       tabContent = `
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          ${data.training.map(t => `
-            <div class="p-5 rounded-2xl bg-[#F5F5F7] space-y-2.5">
-              <div class="text-xs font-semibold text-[#1A73E8]">${escapeHtml(t.focus)}</div>
-              <h3 class="text-base font-semibold text-[#1D1D1F]">${escapeHtml(t.role)}</h3>
-              <ul class="text-xs text-[#6E6E73] space-y-2 leading-relaxed list-disc pl-4">
+          ${data.training.map((t, idx) => `
+            <div class="p-5 rounded-xl bg-[#F5F7FA] border border-[#E4E7ED] space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bm-soft-orb flex items-center justify-center text-[11px] font-mono font-bold text-[#1985FF] shrink-0">0${idx + 1}</div>
+                <div class="text-xs font-bold text-[#1985FF]">${escapeHtml(t.focus)}</div>
+              </div>
+              <h3 class="text-base font-bold text-[#303133]">${escapeHtml(t.role)}</h3>
+              <ul class="text-xs text-[#606266] space-y-2 leading-relaxed list-disc pl-4">
                 ${t.items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}
               </ul>
             </div>
@@ -1995,41 +2269,41 @@
     } else if (state.kitTab === 'faq') {
       tabContent = `
         <div class="space-y-4">
-          <div class="p-4 rounded-2xl bg-blue-50/60 border border-[#1A73E8]/20 space-y-2.5">
+          <div class="p-4 rounded-xl bg-[#EBF5FF] border border-[#409EFF]/35 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#1A73E8]">v2 闭环演示：真实员工卡点反哺 FAQ（现场核对官方文档原文）</span>
+              <span class="text-xs font-bold text-[#1985FF]">v2 闭环演示：真实员工卡点反哺 FAQ（现场核对官方文档原文）</span>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-sample-q="员工在企微群里怎么直接接收任务结果？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-[#1D1D1F] hover:border-[#1A73E8]">试一试：合法问题</button>
-                <button type="button" data-sample-q="能看后台全员使用率统计吗？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-amber-800 hover:bg-amber-50">试一试：企业版待核对</button>
-                <button type="button" data-sample-q="WorkBuddy 能直接自动给促销员发工资吗？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-rose-200 text-rose-700 hover:bg-rose-50">试一试：越界假需求</button>
+                <button type="button" data-sample-q="员工在企微群里怎么直接接收任务结果？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded bg-white border border-[#DCDFE6] text-[#303133] hover:border-[#1985FF] hover:text-[#1985FF]">试一试：合法问题</button>
+                <button type="button" data-sample-q="能看后台全员使用率统计吗？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded bg-white border border-amber-200 text-amber-800 hover:bg-amber-50">试一试：企业版待核对</button>
+                <button type="button" data-sample-q="WorkBuddy 能直接自动给促销员发工资吗？" class="faq-sample-btn text-[11px] px-2.5 py-0.5 rounded bg-white border border-rose-200 text-rose-700 hover:bg-rose-50">试一试：越界假需求</button>
               </div>
             </div>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="faq-feedback-input" type="text" placeholder="输入试点群里员工问的新卡点（如：企微推送、上传技能、表格清洗、使用率统计、发工资）..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-black/10 text-xs focus:outline-none focus:border-[#1A73E8]" />
-              <button id="btn-verify-faq" type="button" class="gemini-btn text-white text-xs font-medium px-4 py-2 rounded-xl shrink-0 transition">原文核验并入库</button>
+              <input id="faq-feedback-input" type="text" placeholder="输入试点群里员工问的新卡点（如：企微推送、上传技能、表格清洗、使用率统计、发工资）..." class="flex-1 px-3.5 py-2 rounded-lg bg-white border border-[#DCDFE6] text-xs focus:outline-none focus:border-[#1985FF]" />
+              <button id="btn-verify-faq" type="button" class="bm-btn text-white text-xs font-semibold px-4 py-2 rounded-lg shrink-0 transition">原文核验并入库</button>
             </div>
-            <div id="faq-verify-msg" class="${state.faqFeedback ? escapeHtml(state.faqFeedback.cls) : 'hidden text-xs p-2.5 rounded-xl'}">${state.faqFeedback ? escapeHtml(state.faqFeedback.text) : ''}</div>
+            <div id="faq-verify-msg" class="${state.faqFeedback ? escapeHtml(state.faqFeedback.cls) : 'hidden text-xs p-2.5 rounded-lg'}">${state.faqFeedback ? escapeHtml(state.faqFeedback.text) : ''}</div>
           </div>
           ${gv.mildActive ? `
-            <div class="p-3 rounded-2xl bg-amber-50/80 border border-dashed border-amber-300 text-xs text-amber-950 flex items-center gap-2">
+            <div class="p-3 rounded-xl bg-amber-50/80 border border-dashed border-amber-300 text-xs text-amber-950 flex items-center gap-2">
               <span class="font-mono font-bold shrink-0 text-amber-700">✗ 已剔除</span>
               <span>轻度编造模拟：1 条 FAQ（${escapeHtml(gv.droppedFaq.q.slice(0, 26))}…）因未逐字命中官方存档已被门禁剔除</span>
             </div>
           ` : ''}
           ${gv.faqs.some(f => f.isNew) ? `
             <div class="flex justify-end">
-              <button type="button" id="btn-reset-faq-added" class="text-[11px] text-[#6E6E73] hover:text-rose-600 underline">清空现场新增 FAQ</button>
+              <button type="button" id="btn-reset-faq-added" class="text-[11px] text-[#909399] hover:text-rose-600 underline">清空现场新增 FAQ</button>
             </div>
           ` : ''}
           <div class="space-y-3">
             ${gv.faqs.map((f, idx) => `
-              <div class="p-4 rounded-2xl bg-[#F5F5F7] space-y-2">
+              <div class="p-4 rounded-xl bg-[#F5F7FA] border border-[#E4E7ED] space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-semibold text-[#1D1D1F]">Q${idx + 1}：${escapeHtml(f.q)}</span>
-                  <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">${f.isNew ? '✓ 现场反哺入库' : '✓ 原文已核对'}</span>
+                  <span class="text-sm font-bold text-[#303133]">Q${idx + 1}：${escapeHtml(f.q)}</span>
+                  <span class="text-[11px] font-mono text-[#1985FF] bg-[#EBF5FF] border border-[#409EFF]/35 px-2 py-0.5 rounded">${f.isNew ? '✓ 现场反哺入库' : '✓ 原文已核对'}</span>
                 </div>
-                <div class="text-xs text-[#1D1D1F] leading-relaxed">A：${escapeHtml(f.a)}</div>
-                <div class="text-[11px] text-[#6E6E73] border-l-2 border-black/15 pl-2.5">官方原文：“${escapeHtml(f.quote)}”</div>
+                <div class="text-xs text-[#303133] leading-relaxed">A：${escapeHtml(f.a)}</div>
+                <div class="text-[11px] text-[#909399] border-l-2 border-[#409EFF]/50 pl-2.5">官方原文：“${escapeHtml(f.quote)}”</div>
               </div>
             `).join('')}
           </div>
@@ -2039,12 +2313,12 @@
       tabContent = `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${data.metrics.map(m => `
-            <div class="p-5 rounded-2xl bg-[#F5F5F7] space-y-2 flex flex-col justify-between">
+            <div class="p-5 rounded-xl bg-[#F5F7FA] border border-[#E4E7ED] space-y-2 flex flex-col justify-between">
               <div class="space-y-2">
-                <div class="text-sm font-semibold text-[#1D1D1F]">${escapeHtml(m.name)}</div>
-                <div class="text-xs text-[#6E6E73] leading-relaxed">${escapeHtml(m.definition)}</div>
+                <div class="text-sm font-bold text-[#303133]">${escapeHtml(m.name)}</div>
+                <div class="text-xs text-[#606266] leading-relaxed">${escapeHtml(m.definition)}</div>
               </div>
-              <div class="pt-2 border-t border-black/5 text-[11px] font-medium text-[#1A73E8]">责任岗位：${escapeHtml(m.owner)}</div>
+              <div class="pt-2 border-t border-[#E4E7ED] text-[11px] font-semibold text-[#1985FF]">责任岗位：${escapeHtml(m.owner)}</div>
             </div>
           `).join('')}
         </div>
@@ -2053,23 +2327,23 @@
       tabContent = `
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
-              <div class="font-semibold text-emerald-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>绿灯 · 一线可直接用</div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+              <div class="font-bold text-emerald-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>绿灯 · 一线可直接用</div>
               <p class="text-emerald-950/80 leading-relaxed">脱敏后的多城促销表合并、巡检照片合规预查、标准促销话术问答、会议纪要整理。</p>
             </div>
-            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">
-              <div class="font-semibold text-amber-900 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>黄灯 · 需主管审批接入</div>
+            <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2">
+              <div class="font-bold text-amber-900 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>黄灯 · 需主管审批接入</div>
               <p class="text-amber-950/80 leading-relaxed">团队资料库分权目录接入、企业版技能市场自定义 Skill 上传与企微机器人绑定。</p>
             </div>
-            <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200/80 space-y-2">
-              <div class="font-semibold text-rose-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>红灯 · 严禁 AI 拍板或出域</div>
+            <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-2">
+              <div class="font-bold text-rose-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>红灯 · 严禁 AI 拍板或出域</div>
               <p class="text-rose-950/80 leading-relaxed">品牌方最终结算报价单、违约扣款裁决、员工薪酬与未脱敏个人信息直发公网模型。</p>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${data.confirm.map((c, i) => `
-              <div class="p-3.5 rounded-2xl bg-[#F5F5F7] flex items-start gap-3 text-xs text-[#1D1D1F] font-medium leading-relaxed">
-                <span class="w-6 h-6 rounded-full bg-white text-[#1A73E8] font-mono flex items-center justify-center shadow-xs shrink-0">${i + 1}</span>
+              <div class="p-3.5 rounded-xl bg-[#F5F7FA] border border-[#E4E7ED] flex items-start gap-3 text-xs text-[#303133] font-medium leading-relaxed">
+                <span class="w-6 h-6 rounded-full bg-white border border-[#409EFF]/35 text-[#1985FF] font-mono font-bold flex items-center justify-center shrink-0">${i + 1}</span>
                 <span>${escapeHtml(c)}</span>
               </div>
             `).join('')}
@@ -2083,26 +2357,26 @@
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 px-1">
             <div>
-              <h3 class="text-sm font-semibold text-[#1D1D1F]">首周入职试点执行剧本（Day 1–5 · 待与条线主管校准）</h3>
-              <p class="text-xs text-[#6E6E73] mt-0.5">把抽象方法论拆成入职前 5 天每天「找谁、干什么、用哪个弹药包模块、交出什么文档」</p>
+              <h3 class="text-sm font-bold text-[#303133]">首周入职试点执行剧本（Day 1–5 · 待与条线主管校准）</h3>
+              <p class="text-xs text-[#909399] mt-0.5">把抽象方法论拆成入职前 5 天每天「找谁、干什么、用哪个弹药包模块、交出什么文档」</p>
             </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-blue-50 text-[#1A73E8]">共 ${playbook.length} 天闭环节奏</span>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-[#EBF5FF] text-[#1985FF] border border-[#409EFF]/30">共 ${playbook.length} 天闭环节奏</span>
           </div>
           <div class="space-y-3">
             ${playbook.map((p, idx) => `
-              <div class="p-4 sm:p-5 rounded-2xl bg-[#F5F5F7] border border-black/5 flex flex-col md:flex-row md:items-start gap-4">
+              <div class="p-4 sm:p-5 rounded-xl bg-[#F5F7FA] border border-[#E4E7ED] flex flex-col md:flex-row md:items-start gap-4">
                 <div class="flex items-center gap-3 md:w-44 shrink-0">
-                  <div class="w-10 h-10 rounded-2xl gemini-btn text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">${escapeHtml(p.day)}</div>
+                  <div class="w-10 h-10 rounded-xl bm-btn text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">${escapeHtml(p.day)}</div>
                   <div>
-                    <div class="text-[11px] text-[#6E6E73]">对接角色</div>
-                    <div class="text-xs font-semibold text-[#1D1D1F]">${escapeHtml(p.target_role)}</div>
+                    <div class="text-[11px] text-[#909399]">对接角色</div>
+                    <div class="text-xs font-bold text-[#303133]">${escapeHtml(p.target_role)}</div>
                   </div>
                 </div>
                 <div class="flex-1 space-y-2 text-xs">
-                  <div class="text-[#1D1D1F] font-medium leading-relaxed">${escapeHtml(p.action)}</div>
+                  <div class="text-[#303133] font-medium leading-relaxed">${escapeHtml(p.action)}</div>
                   <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <span class="px-2.5 py-1 rounded-lg bg-white border border-black/8 text-[#1A73E8] font-medium">调用模块：${escapeHtml(p.kit_module)}</span>
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-emerald-800 font-medium">当天产出：${escapeHtml(p.deliverable)}</span>
+                    <span class="px-2.5 py-1 rounded bg-white border border-[#DCDFE6] text-[#1985FF] font-semibold">调用模块：${escapeHtml(p.kit_module)}</span>
+                    <span class="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">当天产出：${escapeHtml(p.deliverable)}</span>
                   </div>
                 </div>
               </div>
@@ -2113,11 +2387,13 @@
     }
 
     body.innerHTML = `
-      <div class="apple-card rounded-3xl p-5 sm:p-6 space-y-5 fade-up">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div class="bm-card rounded-2xl p-5 sm:p-6 space-y-5 fade-up">
+        <div class="flex items-center gap-5 overflow-x-auto no-scrollbar border-b border-[#E4E7ED]">
           ${tabs.map(t => `
-            <button type="button" data-ktab="${t.id}" class="kit-tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
-              state.kitTab === t.id ? 'bg-[#1D1D1F] text-white' : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]'
+            <button type="button" data-ktab="${t.id}" class="kit-tab-btn relative shrink-0 pb-3 text-xs sm:text-[13px] font-bold transition whitespace-nowrap ${
+              state.kitTab === t.id
+                ? 'text-[#1985FF] border-b-2 border-[#1985FF]'
+                : 'text-[#606266] hover:text-[#1985FF] border-b-2 border-transparent'
             }">${t.label}</button>
           `).join('')}
         </div>
